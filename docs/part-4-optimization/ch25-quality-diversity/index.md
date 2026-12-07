@@ -143,7 +143,7 @@ matters when you read the repertoire as a trade-off curve ([Chapter 27](../ch27-
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. Implement MAP-Elites in NumPy for the line-switching problem of the [Chapter 24](../ch24-evolutionary-algorithms/index.md)
    lab with descriptors "number of switched lines" (0–3) and "maximum N-0 loading after switching" binned into

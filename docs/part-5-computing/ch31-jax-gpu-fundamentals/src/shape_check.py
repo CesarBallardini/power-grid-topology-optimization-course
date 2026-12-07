@@ -1,6 +1,6 @@
 """Shape annotations checked at run time with jaxtyping and beartype (Chapter 31, Exercise 6).
 
-jaxtyping and beartype are in ToOp's environment, not in the course one: run this file with ToOp's interpreter.
+jaxtyping and beartype are in the course environment's labs group (with JAX) and in ToOp's environment.
 """
 
 import jax

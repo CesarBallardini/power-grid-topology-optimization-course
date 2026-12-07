@@ -5,7 +5,9 @@ The code is in the chapter's `src` folder: [`metrics.py`](src/metrics.py) (the D
 [`security57_toop.py`](src/security57_toop.py) (Lab Part A, ToOp), [`ac_n1_toop.py`](src/ac_n1_toop.py) (Lab Part B,
 ToOp), [`backend_compare.py`](src/backend_compare.py) (Lab Part B, step 5), [`case7.py`](src/case7.py) (SciPy and
 pandapower) and [`case7_toop.py`](src/case7_toop.py) (ToOp), [`metric_design.py`](src/metric_design.py)
-(Exercises 1–4 and 6) and [`matpower_n1_metrics.m`](src/matpower_n1_metrics.m) (Exercise 5, Octave + MATPOWER).
+(Exercises 1–4 and 6), [`matpower_n1_metrics.m`](src/matpower_n1_metrics.m) (Exercise 5, Octave + MATPOWER) and
+[`corridor_limits.py`](src/corridor_limits.py) with [`corridor_limits.m`](src/corridor_limits.m) (Exercise 11, NumPy
+and pandapower, no ToOp).
 Each module's `main()` prints the numbers quoted below; the ToOp numbers were produced with ToOp `ba1874e` on
 CPU, the Octave ones with Octave 11.3 and MATPOWER 8.1. `python case7.py` prints every number of the Part C
 answers and of Exercise 10 (a) and (c); `python case7_toop.py <folder>` prints those of Exercises 7–10 (b).
@@ -382,3 +384,82 @@ can lengthen or shorten; it is powerless when the line is the only path, as at b
 ([Chapter 28](../../part-4-optimization/ch28-topology-optimization/index.md)). The AC check shows the price of the
 thin DC margin: the split topology's worst AC N-1 loading is 116 % on L3-4, so this remedial action passes
 ToOp's DC stage and fails its AC validation, which is the reason the two stages exist.
+
+## Exercise 11
+
+**(a) One line.** For a lossless line with series reactance $x$ and shunt susceptance $b = \omega c$ per kilometre,
+the surge impedance and the phase constant are
+
+$$
+Z_c = \sqrt{x / b} = 252.6\ \Omega, \qquad \beta = \sqrt{x\, b} = 1.0552 \times 10^{-3}\ \text{rad/km},
+$$
+
+so a 300 km line is $\beta \ell = 0.3166$ rad long. Its exact π equivalent has the series reactance
+$X' = Z_c \sin(\beta \ell) = 78.6\ \Omega$, a little below the nominal $x \ell = 80.0\ \Omega$. The shunt branches of
+a lossless π draw no active power, so the transfer between the two ends is exactly
+
+$$
+P = \frac{V_s V_r}{X'} \sin\delta .
+$$
+
+By heat, each line carries $\sqrt 3 \cdot 400\ \text{kV} \cdot 2.5\ \text{kA} = 1\,732$ MW. By angle, it carries
+$1.0 \cdot 0.95 \cdot 400^2 \sin 35^\circ / 78.6 = 1\,109$ MW. At 300 km the angle is the binding limit, well below
+the thermal one.
+
+**(b) The corridor.** With identical lines in parallel both limits scale with the number of lines in service:
+
+| | by heat | by angle |
+|---|---:|---:|
+| N-0 (3 lines) | 5 196 MW | 3 327 MW |
+| N-1 (2 lines) | 3 464 MW | 2 218 MW |
+
+**(c) The 2 800 MW schedule.** With all three lines in, each carries 933 MW at $28.9^\circ$, so the base case is
+fine. The DC N-1 check sees the outage of any line as 1 400 MW on each of the other two (identical reactances
+share the flow equally). `dc_n1_flows` builds that $(1, 3, 3)$ flow matrix and the chapter's own
+`metrics.overload_energy_n1` and `metrics.critical_branch_count_n1` give 0 MW and 0 branches, with a worst
+loading of 80.8 %. The schedule passes. The angle criterion with one line out does not:
+
+$$
+\delta = \arcsin \frac{1\,400 \cdot 78.6}{0.95 \cdot 400^2} = 46.4^\circ > 35^\circ .
+$$
+
+2 800 MW is above the 2 218 MW of N-1 capability by angle, and no flow-based metric can see it: the DC flows are
+right, but the only limit the DC check knows is the thermal one. The $35^\circ$ is a stand-in for what the DC
+model leaves out, the margin to the steady-state limit ($90^\circ$) and the reactive power needed to hold the
+receiving end at 0.95 pu, both of which grow fast with the angle.
+
+**(d) Where heat takes over.** The two limits meet when $V_s V_r \sin 35^\circ / X' = 1\,732$ MW, at
+$X' = 50.3\ \Omega$, that is $\ell = \arcsin(X'/Z_c)/\beta = 190.1$ km. Shorter lines are limited by heat, longer
+ones by angle; this is the shape of the practical loadability curve of [§5.6](book:ps/5.6). With 150 km lines the
+same outage leaves 1 400 MW per line, 80.8 % of the thermal limit, at only $21.5^\circ$: both criteria pass, and
+here the thermal DC check gives the right answer.
+
+**(e) pandapower.** `pandapower_corridor` puts the slack at the sending end (1.0 pu) and a generator with no active
+power at the receiving end that holds 0.95 pu (a reactive power source), with the 2 800 MW load beside it;
+`pandapower_n1` takes each line out in turn and reads the angle between the two buses. Every outage gives the same
+result:
+
+| length | sections per line | angle, one line out | worst line loading |
+|---|---:|---:|---:|
+| 300 km | 1 | $47.4^\circ$ | 89.0 % |
+| 300 km | 10 | $46.4^\circ$ | 89.3 % |
+| 150 km | 1 | $21.6^\circ$ | 85.1 % |
+| 150 km | 10 | $21.5^\circ$ | 85.1 % |
+
+pandapower models a line as one nominal π, with the series reactance $x \ell = 80.0\ \Omega$ instead of $X'$, so one
+section per line overstates the angle; ten sections in series approach the distributed line and give the $46.4^\circ$
+of (c). The AC loadings are higher than the DC 80.8 %, because the receiving end sits at 0.95 pu and the lines also
+carry reactive current, but they stay below 100 %: the AC thermal check passes too, and AC `overload_energy_n_1`
+is zero. Only a check on the angle catches this corridor. The AC acceptance of this chapter has one, the
+angle-difference count (> 20°), but it runs only with `enable_critical_voltage_rejection=True`; with the default
+settings, a topology that leaves this corridor at $46^\circ$ after an outage passes both stages.
+
+```python title="corridor_limits.py"
+--8<-- "docs/part-3-power-systems/ch19-operational-security/src/corridor_limits.py"
+```
+
+```octave title="corridor_limits.m"
+--8<-- "docs/part-3-power-systems/ch19-operational-security/src/corridor_limits.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch19-operational-security/src){ target="_blank" } to see or download all the files of this chapter.

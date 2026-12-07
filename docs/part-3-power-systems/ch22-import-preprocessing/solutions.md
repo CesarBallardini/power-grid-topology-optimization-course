@@ -154,7 +154,7 @@ makes `chi2_analysis` return `True`; the largest normalized residual is that mea
 next one is −3.1), and `remove_bad_data(rn_max_threshold=3)` drops exactly measurement 42, after which the test
 passes again. The topology error opens line 8 (buses 5–11) in the model while the measurements still describe
 it in service: chi2 is `True` and the six largest normalized residuals all touch the opened line: its own p and q
-measurements (48.9 and 25.5: the estimator predicts zero flow on a line it believes open, the meters say 7.6 MW),
+measurements (49.0 and 25.5: the estimator predicts zero flow on a line it believes open, the meters say 7.6 MW),
 the injections at bus 11 (37.2 and 13.0) and the flows of line 13 (12–13; 30.1 and 11.9), the path that now has
 to feed bus 11 in the model. A single bad meter produces one dominant residual; a wrong breaker status produces a
 cluster of residuals around one station, which is how topology errors are told from bad data. The pandapower

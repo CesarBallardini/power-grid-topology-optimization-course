@@ -43,7 +43,12 @@
     <https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/pages/readings/>.
 - Free texts: Kuphaldt Vol. II AC <https://www.ibiblio.org/kuphaldt/electricCircuits/AC/>; Ulaby et al. (open
   access).
-- Textbooks: the sinusoidal steady-state and AC power chapters of the circuit books in [Chapter 8](../ch08-dc-circuits/index.md).
+- Textbooks:
+  - The sinusoidal steady-state and AC power chapters of the circuit books in [Chapter 8](../ch08-dc-circuits/index.md).
+  - Glover & Sarma, *Sistemas de potencia: análisis y diseño* (ES, 3rd ed.; editions and access in
+    [Chapter 14](../../part-3-power-systems/ch14-component-models/index.md)), [Ch. 2](book:ps/2):
+    [§2.1](book:ps/2.1) phasors, [§2.2](book:ps/2.2) instantaneous power, [§2.3](book:ps/2.3) complex power,
+    [§2.4](book:ps/2.4) network equations (nodal analysis in matrix form).
 - Documentation and tools: GeoGebra Classic <https://www.geogebra.org/classic> and the "Complex Numbers"
   manual page <https://geogebra.github.io/docs/manual/en/Complex_Numbers/>; GNU Octave "Complex Arithmetic"
   <https://docs.octave.org/latest/Complex-Arithmetic.html>.
@@ -87,7 +92,7 @@ $$
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. A series RL load, $R = 10\ \Omega$ and $L = 50$ mH, is fed by 230 V at 50 Hz. Compute $Z$, $I$, $S$ and the power
@@ -124,3 +129,7 @@ All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked ex
    limit overestimate the admissible active power? *(Pen and paper)* *Answer:* about 5.3%.
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+Further reading: Glover & Sarma [§6.7](book:ps/6.7) applies this chapter's $P$–$\delta$ and
+$Q$–$|V|$ relations to a generator behind its reactance: the prime mover sets $P$, the
+excitation sets $Q$.

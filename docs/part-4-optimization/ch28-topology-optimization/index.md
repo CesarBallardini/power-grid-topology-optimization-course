@@ -242,7 +242,7 @@ non-trivial.
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. Derive a valid big-M for a switchable line in a network where the line lies on a cycle of $m$ other lines with
    known ratings and susceptances. Why is a bound over all topologies harder? *(pen and paper)*

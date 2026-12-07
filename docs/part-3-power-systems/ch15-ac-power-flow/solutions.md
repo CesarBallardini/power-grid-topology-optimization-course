@@ -4,8 +4,10 @@ Solutions of the Lab and the Exercises of [Chapter 15](index.md). Try each task 
 code is in the chapter's `src` folder: [`ac_jacobian.py`](src/ac_jacobian.py) (the Jacobian blocks of the worked
 example), [`nr_power_flow.py`](src/nr_power_flow.py) (the five-bus Newton–Raphson of the Lab, steps 1–4),
 [`powsybl_slack.py`](src/powsybl_slack.py) (Lab step 5 and Exercise 6), [`two_bus.py`](src/two_bus.py)
-(Exercises 1 and 2), [`jacobian_timing.py`](src/jacobian_timing.py) (Exercise 3) and
-[`pf_algorithms.m`](src/pf_algorithms.m) (Exercise 4, Octave + MATPOWER). Every `main()` prints the numbers quoted
+(Exercises 1 and 2), [`jacobian_timing.py`](src/jacobian_timing.py) (Exercise 3),
+[`pf_algorithms.m`](src/pf_algorithms.m) (Exercise 4, Octave + MATPOWER), [`q_limits.py`](src/q_limits.py)
+(Exercise 7) and [`parallel_taps.py`](src/parallel_taps.py) (Exercise 8), the last two with an Octave + MATPOWER
+version next to them. Every `main()` prints the numbers quoted
 below; the timings are from one laptop and vary from run to run. The Lab steps are also in
 [lab.ipynb](src/lab.ipynb) and the exercise statements in [exercises.ipynb](src/exercises.ipynb).
 
@@ -256,3 +258,138 @@ buses 3, 6 and 8, which have a 0 MW target, pick up nothing: OpenLoadFlow leaves
 power out of the distribution. This is why ToOp's CGMES and UCTE parameter sets, with `PROPORTIONAL_TO_GENERATION_P`,
 make the AC flows follow the dispatch pattern, while the `P_MAX` variant of `POWSYBL_LOADFLOW_PARAM_PF` moves
 more of the balance to the units with the largest ratings whatever their current output.
+
+## Exercise 7
+
+`q_limits.solve_q_limited` wraps `nr_power_flow.newton_pf` in the outer loop of the statement. After each converged
+inner solve, `generator_q` computes the reactive output of every bus as its injection plus its own reactive load
+($Q_G = Q_\text{inj} + Q_D$), and every PV bus outside $[Q_\text{min}, Q_\text{max}]$ becomes a PQ bus with
+$Q^\text{spec} = (Q_\text{limit} - Q_D)/S_\text{base}$; Newton–Raphson then restarts from the last solution, not
+from a flat start. A switched bus stays PQ, as in MATPOWER's `pf.enforce_q_lims`; a production solver also checks
+the reverse (a PQ bus whose voltage rises above its set point goes back to PV), which can make the outer loop
+oscillate near the limit. `with_q_limits(CASE5, 2, 40.0)` sets the generator at bus 2 to $Q_\text{max} = 40$ Mvar.
+
+At nominal load the generator produces $Q_{G2} = 25.1$ Mvar, inside the limit, and the outer loop stops after one
+solve with the voltages of Lab step 1.
+
+(a) With the unlimited generator, $Q_{G2}$ grows with the load: `limit_multiple` finds the root of
+$Q_{G2}(\lambda) - 40$ with `scipy.optimize.brentq` at $\lambda = 1.153$. From 15 % above nominal load on, bus 2
+can no longer hold 1.045 pu.
+
+(b) With every load doubled, the unlimited generator would have to produce 147.3 Mvar. With the limit, the outer
+loop switches bus 2 to PQ at 40 Mvar and converges:
+
+| Bus | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| $\lvert V\rvert$ without the limit (pu) | 1.06 | 1.045 | 0.981 | 0.980 | 0.972 |
+| $\lvert V\rvert$ with $Q_\text{max} = 40$ Mvar (pu) | 1.06 | 0.988 | 0.934 | 0.931 | 0.913 |
+
+The reactive power that bus 2 can no longer produce now comes from the slack at bus 1, through lines whose
+reactance is three times their resistance: every bus but the slack drops by about 0.05 pu, and bus 5, the largest
+load and two lines away from bus 1, falls to 0.913 pu, close to the usual 0.9 pu lower limit. The solver without the limit reports a healthy grid that the generator
+cannot deliver.
+
+(c) `max_loading_q_limited`, the loop of `max_loading` with the limited solver, gives 3.05. The three cases of the
+same grid:
+
+| Generator at bus 2 | largest load multiple |
+|---|---|
+| holds 1.045 pu, unlimited $Q$ (Lab step 3) | 5.20 |
+| $Q_\text{max} = 40$ Mvar (this exercise) | 3.05 |
+| $Q_G = 0$, no voltage support (Lab step 3) | 2.95 |
+
+Near the nose the generator has long been at its limit, so the grid behaves like the case without support plus a
+fixed 40 Mvar injection: the limit buys only 0.10 of load multiple over $Q_G = 0$, while unlimited support would
+buy 2.25. What decides loadability is the reactive reserve of the voltage-controlled buses, which is why a power
+flow that ignores reactive limits overestimates how far a grid can be loaded.
+
+(d) `pandapower_q_limited` builds the same grid with `nr_power_flow.pandapower_net`, sets `max_q_mvar` and
+`min_q_mvar` on the generator and calls `runpp(net, enforce_q_lims=True)`: the voltages of (b) agree with the
+outer loop to $1.1 \times 10^{-9}$ pu. In Octave, `q_limits.m` solves the same data with MATPOWER's `runpf`
+without and with `pf.enforce_q_lims`; its tests check the same voltages and $Q_{G2} = 40$ Mvar.
+
+```python title="q_limits.py"
+--8<-- "docs/part-3-power-systems/ch15-ac-power-flow/src/q_limits.py"
+```
+
+```octave title="q_limits.m"
+--8<-- "docs/part-3-power-systems/ch15-ac-power-flow/src/q_limits.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch15-ac-power-flow/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 8
+
+`parallel_taps.two_transformers` builds the grid with `create_transformer_from_parameters` (`pfe_kw=0`,
+`i0_percent=0`); the first transformer, T1, gets `tap_side='hv'` and either `tap_changer_type='Ratio'` with
+`tap_step_percent=1.25` or `tap_changer_type='Ideal'` with `tap_step_degree=1.5`. `tap_table` runs `runpp` for
+each step and reads $P$ and $Q$ at the 220 kV side of each unit from `net.res_trafo`. At the neutral position the
+two identical units share the load equally, 75.1 MW + 28.9 Mvar each; together they draw 0.2 MW and 7.8 Mvar more than the
+load, their losses.
+
+(a) Ratio tap on T1:
+
+| Step | $P_1$ (MW) | $Q_1$ (Mvar) | $P_2$ (MW) | $Q_2$ (Mvar) | $\lvert V\rvert$ 110 kV (pu) |
+|---|---|---|---|---|---|
+| $-4$ | 78.2 | 75.6 | 72.1 | $-15.9$ | 1.009 |
+| $-3$ | 77.4 | 63.0 | 72.8 | $-4.3$ | 1.002 |
+| $-2$ | 76.6 | 51.1 | 73.6 | 7.1 | 0.996 |
+| $-1$ | 75.8 | 39.7 | 74.4 | 18.1 | 0.989 |
+| 0 | 75.1 | 28.9 | 75.1 | 28.9 | 0.983 |
+| $+1$ | 74.4 | 18.6 | 75.8 | 39.4 | 0.976 |
+| $+2$ | 73.7 | 8.8 | 76.5 | 49.7 | 0.970 |
+| $+3$ | 73.0 | $-0.5$ | 77.2 | 59.7 | 0.964 |
+| $+4$ | 72.3 | $-9.4$ | 77.9 | 69.5 | 0.958 |
+
+A step changes the magnitude of T1's no-load voltage on the 110 kV side, not its angle. The two units then drive
+a reactive current around the loop they form: $Q_1$ swings by $+46.7$ and $-38.3$ Mvar at steps $-4$ and $+4$,
+around the estimate $\Delta t/(x_1 + x_2) = 0.05/0.12$ pu $= 41.7$ Mvar, while $P_1$ moves by at most 3.1 MW. At
+step $+4$ the two units carry $-9.4$ and $69.5$ Mvar: T2 supplies the load's reactive power and T1's share
+besides. The voltage at 110 kV follows the average ratio of the pair, from 1.009 to 0.958 pu (more turns on the
+220 kV side, lower voltage on the 110 kV side).
+
+(b) Phase tap on T1:
+
+| Step | $P_1$ (MW) | $Q_1$ (Mvar) | $P_2$ (MW) | $Q_2$ (Mvar) | $\lvert V\rvert$ 110 kV (pu) |
+|---|---|---|---|---|---|
+| $-4$ | 160.8 | 35.2 | $-10.4$ | 31.7 | 0.981 |
+| $-3$ | 139.4 | 32.8 | 10.9 | 30.1 | 0.982 |
+| $-2$ | 118.0 | 30.9 | 32.3 | 29.2 | 0.982 |
+| $-1$ | 96.5 | 29.6 | 53.7 | 28.7 | 0.982 |
+| 0 | 75.1 | 28.9 | 75.1 | 28.9 | 0.983 |
+| $+1$ | 53.7 | 28.7 | 96.5 | 29.6 | 0.982 |
+| $+2$ | 32.3 | 29.2 | 118.0 | 30.9 | 0.982 |
+| $+3$ | 10.9 | 30.1 | 139.4 | 32.8 | 0.982 |
+| $+4$ | $-10.4$ | 31.7 | 160.8 | 35.2 | 0.981 |
+
+Now the step rotates T1's voltage: $P_1$ swings by $+85.7$ and $-85.5$ MW at steps $-4$ and $+4$, about 21 MW per
+step, and at $+4$ T1 even sends 10.4 MW back to the 220 kV bus while T2 carries 160.8 MW, more than the whole
+load. $Q_1$ moves by at most 6.3 Mvar, mostly upwards (the circulating current adds $I^2X$ reactive losses in both
+units), and the voltage at 110 kV stays between 0.981 and 0.983 pu. In pandapower 3 a positive phase step
+moves active power out of the tapped unit; MATPOWER's `SHIFT` column takes the same sign (`parallel_taps.m`).
+
+(c) The worked example of [Chapter 11](../../part-2-circuits/ch11-transformers-psts-hvdc/index.md) gives the
+circulating part of the flow as $\alpha/(x_a + x_b)$. Here $\alpha = 4 \times 1.5^\circ = 0.1047$ rad and each
+transformer has $x \approx v_k = 0.12$ pu on its 200 MVA rating, 0.06 pu on the 100 MVA system base, so the
+prediction is $0.1047/0.12 = 0.873$ pu $= 87.3$ MW. The AC swings of 85.7 and 85.5 MW are 0.981 of it on average:
+the AC loop flow is roughly proportional to $|V_\text{220}||V_\text{110}|\sin\alpha$, and with $|V_\text{110}| = 0.98$ pu the DC assumption
+of 1 pu everywhere overestimates it by 2 %, a small instance of the AC–DC mismatch that ToOp corrects for
+([Chapter 17](../ch17-sensitivity-factors-1/index.md)).
+
+(d) Against an overload, the phase tap: it moves 21 MW per step from one path to the other at almost constant
+voltage. Against a low voltage, the ratio tap, but on both units together: tapping one unit of a parallel pair
+moved the voltage by 0.025 pu for a 5 % ratio change, half of it, and spent the rest on circulating reactive
+power, which loads both units (at step $+4$, 38.3 of the 69.5 Mvar through T2 go round the loop instead of to
+the load). This is why the tap changers of parallel units are driven together (master–follower) or so as to
+minimize the circulating current, and why a PST, unlike an OLTC, is a remedial action
+for flows.
+
+```python title="parallel_taps.py"
+--8<-- "docs/part-3-power-systems/ch15-ac-power-flow/src/parallel_taps.py"
+```
+
+```octave title="parallel_taps.m"
+--8<-- "docs/part-3-power-systems/ch15-ac-power-flow/src/parallel_taps.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch15-ac-power-flow/src){ target="_blank" } to see or download all the files of this chapter.

@@ -164,7 +164,7 @@ across several different instances.
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. A paper reports "our method found the best topology in 1 of 20 runs; the baseline never did" and compares only
    the best run of each method. List three things wrong with this report and propose a better table.

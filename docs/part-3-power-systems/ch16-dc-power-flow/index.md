@@ -139,7 +139,7 @@ before comparing two tools.
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. Starting from $p_f = \frac{|V_f||V_t|}{x}\sin(\theta_f - \theta_t)$, bound the relative error of the DC flow

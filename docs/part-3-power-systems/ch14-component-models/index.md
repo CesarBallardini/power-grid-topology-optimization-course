@@ -57,7 +57,12 @@
   - Glover, Sarma, Overbye & Birchfield, *Power System Analysis and Design* (12 syllabi; 7th ed. 2023
     current). Recent editions **PRINT-DISABLED**; 1st ed. 1987 **BORROW**
     [`powersystemanaly0000glov`](https://archive.org/details/powersystemanaly0000glov).
-    ES: *Sistemas de potencia: análisis y diseño* (Thomson, 3rd ed. 2004).
+    ES: *Sistemas de potencia: análisis y diseño* (Thomson, 3rd ed. 2004). In the Spanish 3rd ed.:
+    [Ch. 4](book:ps/4) line parameters ([§4.2–4.7](book:ps/4.2) series impedance, [§4.9–4.11](book:ps/4.9)
+    shunt admittance, [§4.13](book:ps/4.13) parallel circuits), [§5.1–5.3](book:ps/5.1) short, medium and
+    long line models and the π equivalent, [§3.8](book:ps/3.8) off-nominal transformers, and
+    [§6.4](book:ps/6.4), which builds $Y_\text{bus}$ from line and transformer data
+    ([Example 6.9](book:ps/ex6.9)).
   - Gómez-Expósito, Conejo & Cañizares (eds.), *Electric Energy Systems: Analysis and Operation* (8 syllabi;
     the European choice). **NOT ON IA**. ES (original): *Análisis y operación de sistemas de energía
     eléctrica* (McGraw-Hill, 2002).
@@ -140,7 +145,7 @@ The same construction in NumPy against `pandapower.pypower.makeYbus.makeYbus(bas
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. Build $Y_\text{bus}$ by inspection for a three-bus ring with series impedances $j0.1$, $j0.2$, $j0.25$ p.u.
    and charging $b_c = 0.02$ p.u. on each line. Check that every row sums to the bus's total shunt admittance.
@@ -168,3 +173,36 @@ All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked ex
    series admittance.
 
     **Solution:** [Exercise 5](solutions.md#exercise-5).
+
+6. *(Jupyter: NumPy + pandapower)* From tower geometry to per-kilometre parameters. A 380 kV, 50 Hz
+   single-circuit line has its three phases in a horizontal row, 10 m apart, fully transposed; each sub-conductor
+   is 30.6 mm across. (a) Compute the geometric mean distance between phases and, for one conductor per phase, a
+   pair (0.4 m apart) and a square bundle of four (0.4 m side), the geometric mean radius, the series reactance
+   in $\Omega$/km and the capacitance in nF/km. (b) For each case compute the surge impedance and the surge
+   impedance loading at 380 kV. Why do high-voltage lines sit near 0.25–0.3 $\Omega$/km? (c) Load pandapower's line type
+   `"490-AL1/64-ST1A 380.0"` with `pandapower.std_types.load_std_type`, compare its `x_ohm_per_km` and
+   `c_nf_per_km` with yours, and name two assumptions that could explain the difference. Then compute the wave
+   speed $1/\sqrt{LC}$ of your lines and of the pandapower type: what does it tell you about the type?
+   See Glover & Sarma [§4.6](book:ps/4.6), [§4.10](book:ps/4.10), [Example 4.5](book:ps/ex4.5) and
+   [§5.4](book:ps/5.4).
+
+    **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+7. *(Jupyter: NumPy + pandapower; Octave for (a)–(c))* A line or a cable left open at one end. Take the
+   four-conductor line of Exercise 6 as lossless, 200 km long, energized at 400 kV from one end and open at the
+   other. (a) Compute the open-end voltage with the exact long-line relation and the reactive power the source
+   absorbs. (b) Size the shunt reactor at the open end that brings that voltage back to 400 kV. (c) Repeat (a) for
+   a 40 km, 400 kV cable with $x = 0.12\ \Omega/\text{km}$ and $c = 200$ nF/km. (d) Check (a) in pandapower: one
+   line of 200 km with nothing at its far bus, then the same line as 20 sections of 10 km. Why do cables, not
+   overhead lines, set the size of reactor banks? See Glover & Sarma [§5.4](book:ps/5.4),
+   [§5.7](book:ps/5.7) and [Example 5.9](book:ps/ex5.9).
+
+    **Solution:** [Exercise 7](solutions.md#exercise-7).
+
+Further practice: Glover & Sarma [Examples 4.4–4.5](book:ps/ex4.4) and
+[Example 4.7](book:ps/ex4.7) (reactance and charging of three-phase and bundled lines);
+[Examples 5.1–5.6](book:ps/ex5.1) with problems 5.1–5.5, 5.8–5.12, 5.15–5.17, 5.19–5.22,
+5.24–5.28 and 5.30 in [Ch. 5](book:ps/5) (line models, lossless lines, maximum power flow);
+problems 5.42, 5.44, 5.46 and 5.48–5.51 (shunt and series compensation,
+[§5.7](book:ps/5.7)); and problems 6.22–6.25 in [Ch. 6](book:ps/6) ($Y_\text{bus}$ by
+inspection, after [Example 6.9](book:ps/ex6.9)).

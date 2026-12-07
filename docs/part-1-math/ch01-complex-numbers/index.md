@@ -136,7 +136,7 @@ libraries) and in Octave:
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. By hand, compute $\dfrac{(3 + 4j)(1 - j)}{2j}$ in rectangular and polar form. *Answer:* $0.5 - j3.5 =
    3.536\angle -81.87^\circ$.
@@ -168,3 +168,6 @@ All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked ex
    *(GeoGebra)*
 
     **Solution:** [Exercise 5](solutions.md#exercise-5).
+
+Further practice: Glover & Sarma problems 8.1–8.2 in [Ch. 8](book:ps/8), powers and sums of the
+operator $a$ ([§8.1](book:ps/8.1)).

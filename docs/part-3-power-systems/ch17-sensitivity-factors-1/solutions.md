@@ -221,7 +221,7 @@ F^{(1,2)}_\ell = \bigl[\text{DC flow without } k_1, k_2\bigr]_\ell
 $$
 
 The DC part is exact: `double_outage` applies the two steps on IEEE 14 (branches 2 and 9) and matches a DC power
-flow without both branches to $8.5 \times 10^{-14}$ MW, in either order. The correction part is the base-case
+flow without both branches to $1.1 \times 10^{-13}$ MW or better, in either order. The correction part is the base-case
 mismatch pushed through the two LODFs as if it were power, which is what "constant offset" means: the AC–DC
 gap of each branch is treated as a fixed injection pattern that the outages redistribute like any other flow,
 never recomputed from an AC solution of the new topology.

@@ -4,8 +4,10 @@ Solutions of the Lab and the Exercises of [Chapter 20](index.md). Try each task 
 The code is in the chapter's `src` folder: [`fault_levels.py`](src/fault_levels.py) (the hand calculation,
 sequence networks and $Z_\text{bus}$), [`station_sc.py`](src/station_sc.py) (Lab Part A with pandapower),
 [`rx_plane.py`](src/rx_plane.py) (Lab Part B and Exercise 5), [`case9_sc.py`](src/case9_sc.py) (Exercise 3),
-[`switching_sequence.py`](src/switching_sequence.py) (Exercise 4) and [`va_diff_toop.py`](src/va_diff_toop.py)
-(Exercise 6, ToOp). Each module's `main()` prints the numbers quoted below; pandapower 3.5.6 produced the
+[`switching_sequence.py`](src/switching_sequence.py) (Exercise 4), [`va_diff_toop.py`](src/va_diff_toop.py)
+(Exercise 6, ToOp), [`zbus_outages.py`](src/zbus_outages.py) (Exercise 7), [`zero_sequence.py`](src/zero_sequence.py)
+(Exercise 8) and [`fault_voltages.py`](src/fault_voltages.py) (Exercise 9), the last three with an Octave
+version of their numeric core. Each module's `main()` prints the numbers quoted below; pandapower 3.5.6 produced the
 short-circuit values, ToOp `ba1874e` on CPU the angle differences. The notebooks
 [examples.ipynb](src/examples.ipynb), [lab.ipynb](src/lab.ipynb) and [exercises.ipynb](src/exercises.ipynb)
 import these modules. GeoGebra steps are described, not run: matplotlib or the NumPy functions of `rx_plane.py`
@@ -268,6 +270,198 @@ turn a routine reclosing into a torque shock on nearby machines, and that is wha
 
 ```python title="va_diff_toop.py"
 --8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/va_diff_toop.py"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 7
+
+**(a) The update.** Take branch $\ell$ from bus $i$ to bus $j$, with incidence column $a$ ($+1$ at $i$, $-1$ at
+$j$, zeros elsewhere). Its admittance enters $Y_\text{bus}$ as $a a^\top / z_\ell$, so the outage leaves
+$Y' = Y - u v^\top$ with $u = a / z_\ell$ and $v = a$. Sherman–Morrison, with $Z = Y^{-1}$ symmetric:
+
+$$
+Z' = Z + \frac{Z u\, v^\top Z}{1 - v^\top Z u}
+   = Z + \frac{(Za)(Za)^\top / z_\ell}{1 - a^\top Z a / z_\ell}
+   = Z + \frac{(Za)(Za)^\top}{z_\ell - a^\top Z a}.
+$$
+
+Here $a^\top Z a = Z_{ii} + Z_{jj} - 2 Z_{ij}$ is the Thevenin impedance between the two ends of the branch
+with the branch in service: $z_\ell$ in parallel with $z_\text{rest}$, the impedance of every other path
+between $i$ and $j$, ground included. So the denominator is
+$z_\ell - z_\ell z_\text{rest} / (z_\ell + z_\text{rest}) = z_\ell^2 / (z_\ell + z_\text{rest})$, positive, and
+zero only when $z_\text{rest}$ is infinite: the branch is a bridge, as in
+[Chapter 4, Exercise 2](../../part-1-math/ch04-numerical-linear-algebra/index.md#exercises).
+
+**(b) Every outage.** `zbus_outages.RADIAL` is `fault_levels.FIVE_BUS` plus the $15\ \Omega$ line 4–6. Its base
+fault levels are 38.47, 12.84, 12.37, 12.86, 27.02 and 3.42 kA at buses 1 to 6: buses 1–5 are those of
+Exercise 2, because a line that leads to no source adds no path to ground and leaves every other Thevenin
+impedance as it was, and bus 6 sees bus 4's impedance plus $15\ \Omega$. `outage_screen` updates $Z_\text{bus}$
+for each outage and compares it with a fresh inversion of the reduced $Y_\text{bus}$; the largest difference over
+the six non-bridge outages is $7.1 \times 10^{-15}\ \Omega$, round-off. $I''_k$ in kA after each outage:
+
+| Line out | $z_\ell - a^\top Z a$ ($\Omega$) | Bus 1 | Bus 2 | Bus 3 | Bus 4 | Bus 5 | Bus 6 |
+|---|---|---|---|---|---|---|---|
+| 1–2 | 3.55 | 37.48 | 6.96 | 9.54 | 10.16 | 25.94 | 3.19 |
+| 2–3 | 2.45 | 38.42 | 10.61 | 9.85 | 12.70 | 26.96 | 3.41 |
+| 3–4 | 2.29 | 37.56 | 12.59 | 9.54 | 10.33 | 26.02 | 3.21 |
+| 4–5 | 2.95 | 34.93 | 9.47 | 8.64 | 6.51 | 23.29 | 2.71 |
+| 2–4 | 5.68 | 37.91 | 11.15 | 12.37 | 11.18 | 26.40 | 3.29 |
+| 1–3 | 7.20 | 37.79 | 11.23 | 8.48 | 10.87 | 26.26 | 3.26 |
+| 4–6 | $3.6 \times 10^{-15}$ | – | – | – | – | – | – |
+
+The 2–3 row is Exercise 2's split seen from the other side: bus 3 left on 3–4 and 1–3 is the split's new node
+(9.85 kA), and bus 2 loses 2–3 in both cases (10.61 kA).
+
+**(c) The worst cases.** For each bus, the outage that lowers its fault level most (`worst_outage_per_bus`):
+bus 4 with line 4–5 out, −49.4 % to 6.51 kA; bus 2 with line 1–2 out, −45.8 % to 6.96 kA; bus 3 with line 1–3
+out, −31.5 % to 8.48 kA; bus 6 follows bus 4 (−20.6 %, line 4–5); the infeed buses lose least, bus 5 −13.8 %
+and bus 1 −9.2 %, both with line 4–5 out. The pattern: a bus loses most when the branch to its strongest nearby
+source goes, and line 4–5 is the only link of infeed 2 to the mesh, so it is the worst outage for four buses;
+bus 5 is then left with its own $3\ \Omega$ source, 23.29 kA. No outage raises a fault level: removing a path
+never lowers an impedance. Line 2–4 barely matters for bus 3 (it keeps 12.37 kA): the update of $Z_{33}$ is
+$(Z_{32} - Z_{34})^2 / (z_\ell - a^\top Z a)$, and buses 2 and 4 sit at almost the same voltage during a bus 3
+fault (Exercise 9). The radial line's denominator is $3.6 \times 10^{-15}\ \Omega$, zero to round-off: bus 6
+has no path to ground except through 4–6, so $a^\top Z a = z_\ell$, the new $Y_\text{bus}$ is singular, and
+bus 6 is left with no source and no fault current. `outage_update` returns no matrix for it instead of
+dividing by round-off; a screen must catch this case, just as an LODF screen must catch the outages that
+island a bus.
+
+**(d) The count.** $a$ has two non-zeros, so $Za = Z_{:,i} - Z_{:,j}$ costs $n$ subtractions and
+$a^\top Z a$ two more; the rank-one correction costs $n^2$ multiply-adds, and the diagonal alone, which is all
+the fault levels need, $n$ more. A dense re-inversion costs about $n^3$ (`operation_counts`). For $n = 6$
+that is 42 against 216; for $n = 10\,000$ it is $10^8$ against $10^{12}$, ten thousand times fewer, and
+$2 \times 10^4$ for the fault levels alone. Screening thousands of topologies then stacks the vectors $Za$ of
+all outages as the columns of one matrix $ZA$, and the new diagonals are
+$\operatorname{diag} Z + (ZA)^{\circ 2} \operatorname{diag}(d)^{-1}$, with $d$ the denominators: one matrix
+product and an element-wise square, the same shape as the LODF screen of flows that ToOp runs on a GPU. A busbar
+split moves several branch ends at once, a low-rank change that Woodbury handles the same way
+([Chapter 4](../../part-1-math/ch04-numerical-linear-algebra/index.md), Exercise 3).
+
+```python title="zbus_outages.py"
+--8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/zbus_outages.py"
+```
+
+```octave title="zbus_outages.m"
+--8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/zbus_outages.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 8
+
+**(a) The networks.** Positive sequence: the external grid is
+$Z_Q = c\,U_n^2 / S''_k = 1.1 \cdot 220^2 / 10\,000 = 5.324\ \Omega$ in series with $60 \cdot 0.4 = 24\ \Omega$ of
+line, so $Z_1 = j29.32\ \Omega$ from bus 2 to the reference. The transformer leads only to a passive load,
+which the short-circuit calculation neglects, so $Z_1$ is the same with the transformer in or out. Zero
+sequence: $j8\ \Omega$ of external grid plus $60 \cdot j1.2 = j72\ \Omega$ of line, $j80\ \Omega$ to the
+reference. The YNd transformer adds a second branch to the reference at bus 2: zero-sequence currents in the
+grounded 220 kV star induce currents that circulate inside the 20 kV delta, so the 220 kV side sees the leakage
+reactance to ground, $0.12 \cdot 220^2 / 250 = 23.232\ \Omega$, and no zero-sequence current reaches the 20 kV
+side. With the transformer, $Z_0 = j80 \parallel j23.232 = j18.00\ \Omega$; without it, $j80.00\ \Omega$.
+
+**(b) The currents** (`zero_sequence.fault_currents`). Three-phase, $I''_{k3} = c\,U_n / (\sqrt3\,|Z_1|)$ =
+4.765 kA in both states. Single line-to-ground, Exercise 1's $3E/(Z_1 + Z_2 + Z_0)$ with
+$E = c\,U_n/\sqrt3$ and $Z_2 = Z_1$, i.e. $I''_{k1} = \sqrt3\,c\,U_n / |2 Z_1 + Z_0|$:
+
+| Transformer | $Z_1$ ($\Omega$) | $Z_0$ ($\Omega$) | $I''_{k3}$ (kA) | $I''_{k1}$ (kA) | $I''_{k1} / I''_{k3}$ |
+|---|---|---|---|---|---|
+| out of service | 29.32 | 80.00 | 4.765 | 3.02 | 0.63 |
+| YNd | 29.32 | 18.00 | 4.765 | 5.47 | 1.15 |
+| YNyn, 20 kV neutral ungrounded | 29.32 | 80.00 | 4.765 | 3.02 | 0.63 |
+
+Switching the transformer in leaves the three-phase level where it was and multiplies the single
+line-to-ground current by 1.81, from below to above the three-phase value: $Z_0$ falls below $Z_1$, as
+Exercise 1 predicts.
+
+**(c) YNyn with an ungrounded 20 kV neutral.** A zero-sequence current in the 220 kV star needs an equal
+zero-sequence current in the 20 kV winding to balance its ampere-turns, and with the 20 kV neutral isolated
+there is no return for it: the transformer is open in zero sequence (its zero-sequence magnetizing impedance
+aside, which the hand model and the pandapower check below take as infinite). $Z_0$ is back to 80 $\Omega$ and
+the single line-to-ground current to 3.02 kA, as with the transformer out of service. Only the vector group,
+not the switch state alone, decides whether a transformer counts in the zero-sequence network.
+
+**(d) pandapower.** `pandapower_net` builds the same grid: external grid with `s_sc_max_mva=10000`,
+`x0x_max` $= 8 / 5.324$ and no resistance; the line with `x0_ohm_per_km=1.2`; the transformer with its vector
+group, `vk0_percent=12`, a zero-sequence magnetizing impedance practically open (`mag0_percent=1e6`) and
+`power_station_unit=False`. `calc_sc(net, fault="1ph", case="max")` at bus 2 gives 4.765 kA three-phase in every
+case, 3.02 kA single line-to-ground without the transformer or with a YNy one, and 5.49 kA with the YNd one,
+not 5.47. The difference is the correction factor that the short-circuit standard applies to network
+transformers in the maximum case, $K_T = 0.95\,c_\text{max} / (1 + 0.6\,x_T) = 0.9748$: it shrinks the
+transformer's reactance to 22.65 $\Omega$ and $Z_0$ to 17.65 $\Omega$, and the hand formula with those values
+gives 5.49 kA too. pandapower also reports no single-phase current at the 20 kV bus, which has no
+zero-sequence path to ground behind the delta (scipy warns that the zero-sequence matrix is ill-conditioned
+for that reason; the module silences only that warning).
+
+A topology screen built on positive-sequence $Z_\text{bus}$ alone would see nothing here: $Z_1$ does not move,
+while the earth-fault current at bus 2 changes by 81 %. Earth-fault levels need the zero-sequence
+$Z_\text{bus}$, built with its own rules (vector groups, grounding, $z_0 \approx 3 z_1$ on lines), and a split
+that separates a grounded transformer from a line changes it in ways the positive sequence does not show.
+
+```python title="zero_sequence.py"
+--8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/zero_sequence.py"
+```
+
+```octave title="zero_sequence.m"
+--8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/zero_sequence.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 9
+
+**(a) Retained voltages.** With no load current every bus is at $V_\text{pre}$ before the fault, and the fault
+at bus $k$ adds the injection $-I''_k$ at that bus alone. Superposition gives the change of every bus voltage
+from column $k$ of $Z_\text{bus}$, $\Delta V_i = -Z_{ik}\,I''_k$, and with $I''_k = V_\text{pre} / Z_{kk}$:
+
+$$
+V_i = V_\text{pre} \left(1 - \frac{Z_{ik}}{Z_{kk}}\right).
+$$
+
+For the fault at bus 3 (`fault_voltages.retained_voltages`), the retained voltages at buses 1 to 5 are 0.76,
+0.33, 0, 0.35 and 0.82 of the prefault voltage, with $I''_k = 12.37$ kA.
+
+**(b) Branch and source currents.** Each branch carries $(V_i - V_j) / x_{ij}$ and each source
+$(V_\text{pre} - V_i) / x_\text{source}$ (`contributions`), in kA:
+
+| Branch or source | Before the split | After the split |
+|---|---|---|
+| 1–3 (1–6 after) | 4.45 | 0.48 |
+| 2–3 | 3.87 | 5.55 |
+| 4–3 (6–4 after, from 6 to 4) | 4.04 | 0.48 |
+| 1–2 | 3.77 | 3.56 |
+| 5–4 | 4.15 | 1.51 |
+| 4–2 | 0.10 | 1.99 |
+| source at bus 1 | 8.22 | 4.04 |
+| source at bus 5 | 4.15 | 1.51 |
+
+Into bus 3: $4.45 + 3.87 + 4.04 = 12.37$ kA $= I''_k$ (`into_bus`, which also checks Kirchhoff's current law at
+every other bus). Branch 2–4 carries only 0.10 kA: its two ends dip almost equally (0.33 and 0.35), because
+buses 2 and 4 sit at nearly the same electrical distance from the fault, each $6\ \Omega$ from bus 3 with
+similar paths back to the infeeds. A relay on 2–4 hardly notices the fault, and the outage of 2–4 hardly
+changes bus 3's fault level (Exercise 7).
+
+**(c) After the split** (`split_case`: branches 3–4 and 1–3 move to the new node 6, the fault is on the half that
+keeps 2–3). $I''_k$ = 5.55 kA, as in Exercise 2, all of it through 2–3. The retained voltages are 0.88, 0.48,
+0, 0.76 and 0.93 at buses 1 to 5, and 0.80 at the new node 6.
+
+**(d) What the relays see.** The relays of the two moved branches stop seeing the fault: 1–3 and 3–4 carried
+4.45 and 4.04 kA towards bus 3, and as 1–6 and 6–4 they carry 0.48 kA of through-flow from bus 1 to bus 4, in
+the opposite direction on the old 3–4. Infeed 2 now reaches the fault over 5–4–2–3, so branch 2–4 goes from
+0.10 to 1.99 kA and its relays see a fault they were blind to before; 2–3 carries the whole fault current, and
+its relay at bus 2 is now the only one in the station that can see a fault on this half. Before the split,
+buses 2, 3 and 4 were below 50 % retained voltage; after it, only bus 2 and the faulted bus 3. Bus 4 leaves the
+zone (0.35 to 0.76), and buses 1 and 5 recover as well (0.76 to 0.88, 0.82 to 0.93). The split confines the
+voltage dip, which spares customers and generators near bus 4, but it rearranges which relays carry fault
+current and in which direction: protection settings, and the busbar protection zones of the split station,
+have to be checked for the new topology, which is what Exercise 5 showed for a distance relay.
+
+```python title="fault_voltages.py"
+--8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/fault_voltages.py"
+```
+
+```octave title="fault_voltages.m"
+--8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/fault_voltages.m"
 ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src){ target="_blank" } to see or download all the files of this chapter.

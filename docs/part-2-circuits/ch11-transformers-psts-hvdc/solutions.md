@@ -5,7 +5,9 @@ code is in the chapter's `src` folder: [`dc_nodal.py`](src/dc_nodal.py) (the `no
 with susceptances), [`pst_flows.py`](src/pst_flows.py) (the worked example, lab steps 3 to 5),
 [`pst_phasors.py`](src/pst_phasors.py) (lab steps 1 and 2, Exercise 5), [`trafo_equivalents.py`](src/trafo_equivalents.py)
 and [`trafo_equivalents.m`](src/trafo_equivalents.m) (Exercises 1 to 3), [`tap_tables.py`](src/tap_tables.py)
-(Exercise 4) and [`hvdc_ring.py`](src/hvdc_ring.py) (Exercise 6). Each Python module prints every number quoted
+(Exercise 4), [`hvdc_ring.py`](src/hvdc_ring.py) (Exercise 6), [`trafo_test_data.py`](src/trafo_test_data.py) and
+[`trafo_test_data.m`](src/trafo_test_data.m) (Exercise 7), and [`vector_group_loop.py`](src/vector_group_loop.py)
+and [`vector_group_loop.m`](src/vector_group_loop.m) (Exercise 8). Each Python module prints every number quoted
 below when run as a script; the worked examples run live in [examples.ipynb](src/examples.ipynb). The GeoGebra
 steps were not run here: for them the solution gives the construction and the values it must show, checked
 numerically.
@@ -183,3 +185,110 @@ there is no "half a split", the flows jump from one topology to the next, and th
 That difference is why ToOp's action-set schema reserves `HVDCRange` with `min_power` and `max_power` for the
 continuous variable, even though the solver does not optimize it yet, while busbar splits and PST taps are
 enumerated.
+
+## Exercise 7
+
+**(a) Series branch.** In the short-circuit test the applied voltage is only 11.5 % of rated, so the magnetizing
+branch draws a negligible current and the whole rated current flows through the series impedance. In per unit
+on the rating, $I = 1$, so the voltage is $|z| = 0.115$ pu and the input power is $I^2 r = r$:
+
+$$
+r = \frac{600\ \text{kW}}{250\ \text{MVA}} = 0.00240, \qquad x = \sqrt{0.115^2 - 0.0024^2} = 0.11497\ \text{pu}.
+$$
+
+The base impedance on the 220 kV side is $220^2/250 = 193.6\ \Omega$, so $R = 0.465\ \Omega$ and $X = 22.259\ \Omega$.
+On the 100 MVA system base an impedance scales by $100/250$: $r + jx = 0.00096 + j0.04599$ pu.
+
+**(b) Magnetizing branch.** In the open-circuit test the series drop is negligible and the current, 0.25 % of
+rated at rated voltage, gives $|y_m| = 0.0025$ pu; the input power is $V^2 g = g$:
+
+$$
+g = \frac{120\ \text{kW}}{250\ \text{MVA}} = 0.00048, \qquad b = \sqrt{0.0025^2 - 0.00048^2} = 0.00245\ \text{pu}.
+$$
+
+In siemens, divide by the base impedance: $G = 2.479\ \mu\text{S}$ and $B = 12.673\ \mu\text{S}$ at 220 kV. An
+admittance scales the other way, by $250/100$: $g = 0.00120$ and $b = 0.00613$ pu on 100 MVA.
+`trafo_test_data.all_forms` prints the twelve numbers; `trafo_test_data.m` computes the same table in Octave.
+
+**(c) pandapower.** The two tests are the four nameplate numbers pandapower takes: `vk_percent = 11.5`,
+`vkr_percent = 0.24` (600 kW of 250 MVA), `pfe_kw = 120` and `i0_percent = 0.25`. After `runpp` with a load on the
+110 kV bus, the transformer's row of `net._ppc["branch"]` holds, in pu on 100 MVA, $R = 0.000960$, $X = 0.045993$,
+$G = 0.001200$ and $B = -0.006133$ with the default `trafo_model="t"`, and $R = 0.000960$, $X = 0.045990$,
+$G = 0.001200$, $B = -0.006134$ with `trafo_model="pi"`. The π model stores the numbers of (a) and (b) as they
+are; the T model places the magnetizing branch in the middle of the series impedance and pandapower converts
+that T into the π branch of the table, which moves the fourth significant digit. The `B` column follows the
+convention of line charging: positive for a capacitive shunt. A magnetizing branch draws a lagging current,
+$y_m = g - jb$, so its susceptance appears negative, $-0.00613$; $G$ is positive because the core losses consume
+active power. A CGMES file stores the middle form of (a) and (b), $r$, $x$, $g$, $b$ in ohms and siemens of one
+winding, so the same transformer reaches ToOp's importers as one of these three forms of the same four numbers.
+
+**(d) The DC model.** Only $x$ survives (divided by the ratio in ToOp, Exercise 2). $b$ goes with the flat voltage
+profile (no reactive power), $g$ and $r$ with the lossless assumption. For this unit
+$r/x = 2.09$ %, and dropping $r$ changes the impedance magnitude from $|z| = 0.11500$ to $x = 0.114975$ pu, by
+0.022 %: for a large transformer the DC model loses almost nothing in the branch itself. What it loses is the
+reactive power and the losses, which no DC flow can show.
+
+```python title="trafo_test_data.py"
+--8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/trafo_test_data.py"
+```
+
+```octave title="trafo_test_data.m"
+--8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/trafo_test_data.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch11-transformers-psts-hvdc/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 8
+
+**(a) The DC estimate.** The second transformer is a phase shifter with a fixed angle of $30^\circ$ in series with
+$x_2$, in parallel with $x_1$: the worked example with $P = 0$. Its formula leaves only the loop flow,
+
+$$
+F = \frac{\alpha}{x_1 + x_2} = \frac{\pi/6}{0.24} = 2.182\ \text{pu},
+$$
+
+218 MW on 100 MVA (`vector_group_loop.dc_estimate`, which calls `pst_flows.two_path_flows` with $P = 0$).
+
+**(b) The phasors.** Around the loop the two ideal transformers produce voltages $1$ and $e^{-j30^\circ}$ on the
+110 kV side. Nothing is connected there, so the same current flows through both units, driven by the difference:
+
+$$
+|I| = \frac{|1 - e^{j30^\circ}|}{x_1 + x_2} = \frac{2 \sin 15^\circ}{0.24} = \frac{0.5176}{0.24} = 2.157\ \text{pu},
+$$
+
+215.7 % of each unit's rating with no load at all. The 110 kV bus sits halfway between the two internal
+voltages, at $\cos 15^\circ = 0.9659$ pu and $-15^\circ$. The complex power entering the YNyn0 unit is
+$P = \sin 30^\circ / 0.24 = 2.0833$ pu and $Q = |I|^2 x_1 = 0.5582$ pu; the shifted unit returns the same $P$ to the
+220 kV bus and also absorbs $0.5582$ pu. The active power only goes round the loop, while the grid supplies
+$2 \times 0.5582$ pu of reactive power.
+
+**(c) pandapower.** `vector_group_loop.pandapower_loop(30)` builds the two units (`vk_percent = 12`, no losses,
+`shift_degree = 30` on the second) and runs `runpp(net, calculate_voltage_angles=True)`: $p_{hv} = 208.3$ MW into
+the first unit and $-208.3$ MW on the second, $q_{hv} = 55.8$ Mvar into each, `loading_percent` 215.7 % for both
+and the 110 kV bus at 0.9659 pu. The test checks every one of these against the phasor solution to $10^{-6}$.
+`True` is pandapower 3's default; with `calculate_voltage_angles=False` it drops the shift, sees two plain
+parallel reactances and reports a loading of 0 % on both units, as any model built without vector groups would.
+
+**(d) A 150° shift** (Dyn5 against YNyn0). The DC estimate is $(5\pi/6)/0.24 = 10.908$ pu; the exact current is
+$2 \sin 75^\circ / 0.24 = 8.049$ pu, 804.9 % of each unit, and pandapower gives the same 804.9 % with the 110 kV
+bus at 0.2588 pu. The DC formula is the small-angle form of two different things: the current
+$2 \sin(\alpha/2)/(x_1 + x_2)$ and the active power $\sin\alpha/(x_1 + x_2)$, both close to $\alpha/(x_1 + x_2)$ only
+while $\alpha$ is small. At $30^\circ$ the DC value is 1.2 % above the current; at $150^\circ$ ($2.618$ rad) it is
+36 % above it, and it is wrong in kind too: the active power is $\sin 150^\circ / 0.24 = 2.0833$ pu, the same as at
+$30^\circ$, and the rest of the current is reactive, $7.7751$ pu into each unit (777.5 Mvar in pandapower).
+
+Either way the units trip on overload with no load connected. Grid models usually leave the $30^\circ$ shifts
+out of the positive-sequence data, because in a correctly built network they cancel around every loop. A busbar
+coupling that puts two units of different vector groups in parallel breaks that assumption, and a model
+without the shifts sees two harmless parallel reactances. Such a coupling must therefore be excluded by rule
+from the actions a topology optimizer may propose, not left to a flow check that cannot see it.
+
+```python title="vector_group_loop.py"
+--8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/vector_group_loop.py"
+```
+
+```octave title="vector_group_loop.m"
+--8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/vector_group_loop.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch11-transformers-psts-hvdc/src){ target="_blank" } to see or download all the files of this chapter.

@@ -78,6 +78,13 @@
     **BORROW** [`hugheselectrical0000hugh_k4v8`](https://archive.org/details/hugheselectrical0000hugh_k4v8).
   - Fraile Mora, *Máquinas eléctricas* (Spanish original; 2 syllabi, UPC and FIUBA). **NOT ON IA**;
     6th ed. **USER-UPLOAD (ES)** [`maquinas-electricas-6a.-ed.-fraile-mora-jesus.`](https://archive.org/details/maquinas-electricas-6a.-ed.-fraile-mora-jesus.).
+  - Glover & Sarma, *Sistemas de potencia: análisis y diseño* (ES, 3rd ed.; editions and access in
+    [Chapter 14](../../part-3-power-systems/ch14-component-models/index.md)), [Ch. 3](book:ps/3),
+    transformers from the power-system side: [§3.1](book:ps/3.1) the ideal transformer, including the ideal
+    phase-shifting transformer, [§3.2](book:ps/3.2) practical equivalent circuits, [§3.4](book:ps/3.4)
+    three-phase connections and phase shifts, [§3.6](book:ps/3.6) three-winding transformers,
+    [§3.7](book:ps/3.7) autotransformers and [§3.8](book:ps/3.8) off-nominal turns ratios, with
+    voltage-regulating and phase-angle-regulating transformers ([Example 3.13](book:ps/ex3.13)).
 - Documentation and tools: GeoGebra Classic <https://www.geogebra.org/classic>; NumPy `numpy.linalg`
   <https://numpy.org/doc/stable/reference/routines.linalg.html>.
 
@@ -131,7 +138,7 @@ The sign of $\alpha$ here is a modeling choice; ToOp's sign conventions are cove
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. An ideal 380/110 kV transformer feeds a 10 Ω impedance on its 110 kV side. What impedance is seen from the
@@ -172,3 +179,35 @@ All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked ex
    unlike a busbar split? *(Jupyter: NumPy + matplotlib)*
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+7. A 250 MVA, 220/110 kV transformer is tested. Short-circuit test at rated current: the applied voltage is
+   11.5 % of rated and the input power is 600 kW. Open-circuit test at rated voltage: the input power is 120 kW
+   and the current is 0.25 % of rated. (a) Compute the series resistance and reactance in per unit on the
+   transformer's rating, in ohms referred to the 220 kV side and in per unit on a 100 MVA system base.
+   (b) Compute the magnetizing conductance and susceptance in the same three forms. (c) These test results are
+   the nameplate data pandapower asks for (`vk_percent`, `vkr_percent`, `pfe_kw`, `i0_percent`): create the
+   transformer with `create_transformer_from_parameters`, run a power flow with any load on the 110 kV side
+   and find your four numbers in `net._ppc["branch"]`. With what sign does the magnetizing susceptance appear,
+   and why? (d) Which of the four survives in the DC model, and how small is the resistance it drops compared
+   with $x$? See Glover & Sarma [§3.2](book:ps/3.2) and [Example 3.2](book:ps/ex3.2). *(Pen and paper, then
+   Jupyter: pandapower)*
+
+    **Solution:** [Exercise 7](solutions.md#exercise-7).
+
+8. Two 100 MVA, 220/110 kV transformers, each with $x = 0.12$ pu on 100 MVA and negligible resistance, connect
+   the same two buses. One is YNyn0; the other has a vector group with a $30^\circ$ shift (Dyn11, for example).
+   Nothing is connected on the 110 kV side. (a) With the loop-flow formula of the worked example, estimate the
+   flow that circulates through the pair. (b) Compute it exactly from the phasors,
+   $|1 - e^{j30^\circ}| / (x_1 + x_2)$, and express it as a loading of each transformer. (c) Build the case in
+   pandapower (`shift_degree=30` on the second transformer), run
+   `runpp(net, calculate_voltage_angles=True)` and compare `res_trafo.loading_percent`. (d) Repeat (a) and (b)
+   for a $150^\circ$ shift and explain why the DC estimate is now far off. Why must a topology optimizer never
+   propose a busbar coupling that puts two such transformers in parallel? See Glover & Sarma
+   [§3.4](book:ps/3.4) and [Example 3.6](book:ps/ex3.6). *(Pen and paper, then Jupyter: pandapower)*
+
+    **Solution:** [Exercise 8](solutions.md#exercise-8).
+
+Further practice: Glover & Sarma [Examples 3.1–3.2](book:ps/ex3.1),
+[Example 3.6](book:ps/ex3.6) and [Examples 3.9–3.13](book:ps/ex3.9): ideal and practical
+transformers, the Δ–Y phase shift, three-winding transformers, autotransformers, and
+voltage-regulating and phase-shifting transformers.

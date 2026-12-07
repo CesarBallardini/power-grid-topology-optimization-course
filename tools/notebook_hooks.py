@@ -204,9 +204,12 @@ def install_cell(third_party: set[str]) -> dict:
             'outputs': [], 'source': source}  # fmt: skip
 
 
-def stage_notebook(notebook: Path, target: Path, book_url: str, docs: Path = DOCS) -> None:
-    """Write the JupyterLite copy of ``notebook`` to ``target``: absolute links, the install cell first."""
-    rel = notebook.relative_to(docs).as_posix()
+def stage_notebook(notebook: Path, target: Path, book_url: str, docs: Path = DOCS, prefix: str = '') -> None:
+    """Write the JupyterLite copy of ``notebook`` to ``target``: absolute links, the install cell first.
+
+    ``prefix`` is where ``docs`` sits in the site (``_books/ps/`` for a local book's solutions), for the links.
+    """
+    rel = prefix + notebook.relative_to(docs).as_posix()
     nb = json.loads(notebook.read_text(encoding='utf-8'))
     for cell in nb['cells']:
         if cell['cell_type'] == 'markdown':
@@ -221,13 +224,14 @@ def stage_notebook(notebook: Path, target: Path, book_url: str, docs: Path = DOC
     target.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
 
 
-def stage(out: Path, book_url: str, docs: Path = DOCS) -> list[str]:
-    """Copy the runnable notebooks' chapters to ``out``; return the notebooks' paths, relative to ``out``.
+def stage_tree(out: Path, book_url: str, docs: Path, glob: str, prefix: str = '') -> list[str]:
+    """Copy the runnable notebooks matching ``glob`` under ``docs``, with their folders, to ``out/prefix``.
 
-    Each chapter keeps its place (``part-*/chNN-slug/src/``), so chapter code that puts another chapter's
-    ``src/`` on ``sys.path`` finds it; chapters reached that way are copied too, without their notebooks.
+    Returns the notebooks' paths relative to ``out``. Each folder keeps its place, so chapter code that puts
+    another chapter's ``src/`` on ``sys.path`` finds it; folders reached that way are copied too, without their
+    notebooks.
     """
-    notebooks = [nb for nb in sorted(docs.glob(NOTEBOOK_GLOB)) if runnable(nb, docs)]
+    notebooks = [nb for nb in sorted(docs.glob(glob)) if runnable(nb, docs)]
     folders = {nb.parent for nb in notebooks}
     for nb in notebooks:
         folders |= {module.parent for module in scan(nb, docs)[1]}
@@ -235,23 +239,36 @@ def stage(out: Path, book_url: str, docs: Path = DOCS) -> list[str]:
         for path in sorted(folder.rglob('*')):
             rel = path.relative_to(folder)
             if path.is_file() and path.suffix != '.ipynb' and all(staged_file(Path(p)) for p in rel.parts):
-                dest = out / folder.relative_to(docs) / rel
+                dest = out / prefix / folder.relative_to(docs) / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, dest)
     for nb in notebooks:
-        stage_notebook(nb, out / nb.relative_to(docs), book_url, docs)
-    rel = [nb.relative_to(docs).as_posix() for nb in notebooks]
+        target = out / prefix / nb.relative_to(docs)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        stage_notebook(nb, target, book_url, docs, prefix)
+    return [prefix + nb.relative_to(docs).as_posix() for nb in notebooks]
+
+
+def stage(out: Path, book_url: str, docs: Path = DOCS) -> list[str]:
+    """Stage the book's runnable chapter notebooks to ``out`` and list them in ``out/runnable.txt``."""
+    rel = stage_tree(out, book_url, docs, NOTEBOOK_GLOB)
     (out / 'runnable.txt').write_text(''.join(f'{r}\n' for r in rel), encoding='utf-8', newline='\n')
     return rel
 
 
-def build_lite(site_dir: Path, book_url: str, docs: Path = DOCS) -> int:
-    """Build the JupyterLite site into ``site_dir/lite``; return the number of runnable notebooks."""
+def build_lite(site_dir: Path, book_url: str, docs: Path = DOCS, extra: list[dict] | None = None) -> int:
+    """Build the JupyterLite site into ``site_dir/lite``; return the number of runnable notebooks.
+
+    ``extra`` lists more notebook trees to stage, as ``{'root': Path, 'glob': str, 'prefix': str}``: the local
+    book solutions that tools/book_links.py registers with ``BOOKS=1``.
+    """
     with tempfile.TemporaryDirectory(prefix='lite-') as tmp:
         work = Path(tmp)
         contents = work / 'contents'
         count = len(stage(contents, book_url, docs))
         (contents / 'runnable.txt').unlink()
+        for tree in extra or []:
+            count += len(stage_tree(contents, book_url, tree['root'], tree['glob'], tree['prefix']))
         shutil.copy2(LITE_CONFIG, work / 'jupyter-lite.json')
         # Only the Pyodide kernel: the environment's other JupyterLab extensions (jupytext's, which mkdocs-jupyter
         # pulls in) would be copied into the site too.
@@ -401,7 +418,8 @@ def on_post_build(config):
         return
     version = os.environ.get('MIKE_DOCS_VERSION')  # set by `mike deploy`, which publishes one folder per version
     book_url = config['site_url'] + (f'{version}/' if version else '')
-    count = build_lite(site_dir, book_url, Path(config['docs_dir']))
+    extra = config['extra'].get('book_lite', [])  # set by tools/book_links.py, only with BOOKS=1
+    count = build_lite(site_dir, book_url, Path(config['docs_dir']), extra)
     log.info(f'JupyterLite: {count} notebooks run in the browser')
 
 

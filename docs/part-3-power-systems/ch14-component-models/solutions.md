@@ -4,7 +4,9 @@ Solutions of the Lab and the Exercises of [Chapter 14](index.md). Try each task 
 code is in the chapter's `src` folder: [`ybus_check.m`](src/ybus_check.m) (the worked example, Octave + MATPOWER)
 and [`ybus_numpy.py`](src/ybus_numpy.py) (the same in NumPy against pandapower, Lab steps 1–4),
 [`small_ybus.py`](src/small_ybus.py) (Exercises 1–2), [`bdc_check.m`](src/bdc_check.m) (Exercise 3, Octave),
-[`kron_reduction.py`](src/kron_reduction.py) (Exercise 4) and [`long_line.py`](src/long_line.py) (Exercise 5).
+[`kron_reduction.py`](src/kron_reduction.py) (Exercise 4), [`long_line.py`](src/long_line.py) (Exercise 5),
+[`line_parameters.py`](src/line_parameters.py) (Exercise 6) and [`open_ended_line.py`](src/open_ended_line.py)
+(Exercise 7), the last two with Octave versions.
 Each Python module's `main()` prints every number quoted below; the Octave numbers come from GNU Octave 11.3 with
 MATPOWER 8.1 (pandapower 3.5 for the Python path). Where the two paths overlap they agree to round-off.
 
@@ -196,6 +198,155 @@ what grid data from TSOs normally contains.
 
 ```python title="long_line.py"
 --8<-- "docs/part-3-power-systems/ch14-component-models/src/long_line.py"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 6
+
+**(a) Geometry.** The three phases sit at 0, 10 and 20 m, so the distances between them are 10, 10 and 20 m and
+the geometric mean distance is $\text{GMD} = (10 \times 10 \times 20)^{1/3} = 12.60$ m (full transposition lets
+one mean stand for the three). Each phase is a bundle of $n$ sub-conductors of radius $r = 15.3$ mm on a regular
+polygon of side $d$, i.e. on a circle of radius $R = d / (2 \sin(\pi/n))$, and its geometric mean radius is
+
+$$
+\text{GMR} = \left(n\, \rho\, R^{\,n-1}\right)^{1/n},
+\qquad \text{GMR}_2 = \sqrt{\rho\, d}, \qquad \text{GMR}_4 = 1.0905\, \sqrt[4]{\rho\, d^3},
+$$
+
+with $\rho = e^{-1/4} r = 11.92$ mm for the inductance (the flux inside the conductor counts too) and $\rho = r$
+for the capacitance (the charge sits on the surface). Per phase and per kilometre at 50 Hz,
+
+$$
+x = \omega \frac{\mu_0}{2\pi} \ln\frac{\text{GMD}}{\text{GMR}_L} = 0.0628 \ln\frac{\text{GMD}}{\text{GMR}_L}\ \Omega/\text{km},
+\qquad
+c = \frac{2\pi\varepsilon_0}{\ln(\text{GMD}/\text{GMR}_C)} = \frac{55.63}{\ln(\text{GMD}/\text{GMR}_C)}\ \text{nF/km}.
+$$
+
+**(b) Surge impedance and loading.** For the lossless line $Z_c = \sqrt{L/C}$ and the surge impedance loading,
+the power at which the line's reactive generation and absorption balance, is $V^2 / Z_c$ at 380 kV:
+
+| per phase | $\text{GMR}_L$ (mm) | $\text{GMR}_C$ (mm) | $x$ ($\Omega$/km) | $c$ (nF/km) | $Z_c$ ($\Omega$) | loading (MW) | wave speed (km/s) |
+|---|---|---|---|---|---|---|---|
+| 1 conductor | 11.92 | 15.30 | 0.4375 | 8.29 | 410 | 352 | 294 362 |
+| pair, 0.4 m | 69.04 | 78.23 | 0.3271 | 10.95 | 308 | 468 | 296 172 |
+| square of 4, 0.4 m | 181.22 | 192.91 | 0.2665 | 13.31 | 252 | 572 | 297 576 |
+
+Bundling raises the effective radius from about 12 mm to about 180 mm, which shrinks the logarithm in $x$ and in
+$1/c$: from one conductor to four, $x$ falls from 0.4375 to 0.2665 $\Omega$/km and $c$ rises from 8.29 to
+13.31 nF/km, so $Z_c = \sqrt{x/(\omega c)}$ falls on both counts and the surge impedance loading rises with it. The reason high-voltage lines sit near 0.25–0.3 $\Omega$/km is the logarithm:
+the coefficient 0.0628 $\Omega$/km is fixed by $\mu_0$ and 50 Hz, the clearances that set GMD grow with the
+voltage, and the bundles that set GMR grow with it too, so their ratio stays in a narrow range whatever the
+voltage. A line type far outside 0.2–0.45 $\Omega$/km at 50 Hz deserves a second look, and so does one whose
+$x$ and $c$ do not match: the product $LC = \mu_0 \varepsilon_0 \ln(\text{GMD}/\text{GMR}_L) /
+\ln(\text{GMD}/\text{GMR}_C)$ is close to $1/c_0^2$, so waves on an overhead line travel just below the speed
+of light, 299 792 km/s (slightly below, because $\text{GMR}_L < \text{GMR}_C$).
+
+**(c) pandapower's type.** `pandapower.std_types.load_std_type(net, "490-AL1/64-ST1A 380.0", "line")` gives
+$x = 0.253\ \Omega/\text{km}$ and $c = 11$ nF/km (with $r = 0.059\ \Omega/\text{km}$ and `max_i_ka` 0.96),
+hence $Z_c = 271\ \Omega$ and 534 MW. Its $x$ is below even that of the four-conductor bundle here, while its $c$
+is about that of the pair. Two assumptions that move such numbers:
+
+1. **The tower.** The exercise's flat row at 10 m is one geometry; real 380 kV towers often carry the phases on
+   two levels with other spacings, and bundle spacing and the number of sub-conductors vary. GMD and GMR enter
+   through a logarithm, so a few metres change $x$ and $c$ by several percent.
+2. **The simple model.** The formulas ignore the earth (whose image charges raise $c$ slightly), the conductor
+   height and sag, and the stranding of a real conductor, whose catalogue GMR differs from $e^{-1/4} r$.
+
+The wave-speed check goes further: $x = 0.253$ with $c = 11$ gives 335 984 km/s, faster than light, which no
+overhead line can do. No single geometry reproduces both values: with the four-conductor bundle, $x = 0.253$
+needs $\text{GMD} = 10.2$ m and $c = 11$ needs $\text{GMD} = 30.3$ m. The type's $x$ and $c$ come from different
+assumptions (and $c$ is rounded to two digits), while its $r$ and current rating are those of one 490/64
+sub-conductor, not of a bundled phase. That is fine for a teaching grid, but for a real line the $x$ and $c$ should
+come from the tower geometry, as here, or from the transmission system operator's data, and a one-line
+calculation of $1/\sqrt{LC}$ is a cheap way to catch an inconsistent type.
+
+```python title="line_parameters.py"
+--8<-- "docs/part-3-power-systems/ch14-component-models/src/line_parameters.py"
+```
+
+`line_parameters.m` computes (a) and (b) in Octave; part (c) needs pandapower.
+
+```octave title="line_parameters.m"
+--8<-- "docs/part-3-power-systems/ch14-component-models/src/line_parameters.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 7
+
+**(a) The open line.** For the lossless four-conductor line of Exercise 6 ($x = 0.2665\ \Omega/\text{km}$,
+$c = 13.31$ nF/km) the phase constant is $\beta = \sqrt{x b}$ per km, so over 200 km $\beta l = 12.10°$, and
+$Z_c = \sqrt{x/b} = 252.4\ \Omega$. The exact two-port of [Exercise 5](#exercise-5) with $r = 0$ becomes
+
+$$
+V_S = \cos(\beta l)\, V_R + j Z_c \sin(\beta l)\, I_R, \qquad
+I_S = j \frac{\sin \beta l}{Z_c} V_R + \cos(\beta l)\, I_R .
+$$
+
+With the far end open, $I_R = 0$, hence
+
+$$
+V_R = \frac{V_S}{\cos \beta l} = 1.0227 \text{ pu} = 409.1 \text{ kV}, \qquad
+\frac{I_S}{V_S} = j \frac{\tan \beta l}{Z_c}, \qquad Q = \frac{V_S^2 \tan \beta l}{Z_c} = 135.8 \text{ Mvar}.
+$$
+
+The voltage rises toward the open end (the Ferranti effect): the charging current of the line flows through its
+own series reactance and adds to the voltage. The 135.8 Mvar are generated by the line and absorbed by the
+source. The shortcut $V^2 b l = 133.8$ Mvar is slightly low because it holds the voltage at 400 kV along the whole
+line, while it actually rises to 409 kV. `open_ended_line.open_end` gets these numbers from `long_line.abcd`
+with $r = 0$.
+
+**(b) The shunt reactor.** A reactor $X$ at the open end draws $I_R = V_R / (jX)$, so
+$V_S = V_R (\cos \beta l + Z_c \sin(\beta l) / X)$, and $|V_R| = |V_S|$ when
+
+$$
+X = \frac{Z_c \sin \beta l}{1 - \cos \beta l} = \frac{Z_c}{\tan(\beta l / 2)} = 2\,382\ \Omega,
+\qquad Q_\text{reactor} = \frac{V^2}{X} = 67.2 \text{ Mvar at 400 kV},
+$$
+
+about half the charging. The program checks it: with this reactor the open-end voltage is 1.000000 pu. In
+pandapower (twenty sections, the reactor as a `shunt` of 67.2 Mvar at the far bus) the far end sits at 1.0000 pu
+and the source absorbs 67.2 Mvar: with the same voltage at both ends, the line's charging splits evenly between
+the source and the reactor.
+
+**(c) The cable.** With $x = 0.12\ \Omega/\text{km}$ and $c = 200$ nF/km the cable has $Z_c = 43.7\ \Omega$ and,
+over 40 km, $\beta l = 6.29°$. Its open end rises to only 1.0061 pu, but it delivers 403.7 Mvar
+($V^2 b l = 402.1$ Mvar), 2.97 times the 200 km line, or 10.09 Mvar per kilometre against 0.679 for the line. The
+reactor that would hold its end at 400 kV is 201.3 Mvar ($X = 795\ \Omega$).
+
+**(d) pandapower.** `open_ended_line.build_net` feeds the line from an `ext_grid` at 400 kV with nothing at the
+far bus, as one 200 km line or as twenty 10 km lines in series:
+
+| model | open-end voltage (pu) | source absorbs (Mvar) |
+|---|---|---|
+| exact long-line relation | 1.0227 | 135.8 |
+| pandapower, 1 nominal $\pi$ section | 1.0228 | 135.4 |
+| pandapower, 20 sections of 10 km | 1.0227 | 135.8 |
+
+pandapower models a line as one nominal $\pi$ (it does not apply the long-line correction), and at 200 km that
+is already within a few parts in ten thousand in voltage; twenty sections reproduce the exact relation, as
+[Exercise 5](#exercise-5) predicts, since the error falls with the square of the section length.
+
+**Why cables set the reactor banks.** The voltage rise depends on $\beta l$, which is small for any cable
+connection of realistic length, but the charging grows with $c$: 200 nF/km for the cable against 13.31 for the
+overhead line. A 40 km cable produces three times the reactive power of a 200 km line while its voltage barely
+moves, so the reactors are sized by the Mvar to absorb, and cables dominate that count; overhead lines need
+reactors mainly when they are very long. The same physics appears in topology optimization: a contingency or a
+busbar split that leaves a line or cable energized from one side only produces the open-end rise of (a) at its
+far end and pushes its charging into the rest of the grid. Those are the voltage jumps that ToOp's AC check
+measures ([Chapter 15](../ch15-ac-power-flow/index.md),
+[Chapter 20](../ch20-protection-short-circuit/index.md)).
+
+```python title="open_ended_line.py"
+--8<-- "docs/part-3-power-systems/ch14-component-models/src/open_ended_line.py"
+```
+
+`open_ended_line.m` computes (a)–(c) in Octave with the line parameters of `line_parameters.m`; part (d) needs
+pandapower (MATPOWER, which also uses a single $\pi$ per branch, is the Octave route).
+
+```octave title="open_ended_line.m"
+--8<-- "docs/part-3-power-systems/ch14-component-models/src/open_ended_line.m"
 ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src){ target="_blank" } to see or download all the files of this chapter.

@@ -143,7 +143,7 @@ compilation.
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. For `g = jax.jit(f, static_argnums=1)`, predict how many times `f` is traced for the calls

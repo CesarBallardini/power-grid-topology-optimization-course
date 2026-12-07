@@ -177,7 +177,7 @@ and bound has to close, and on larger instances it is the difference between sec
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. Convert $\max\, 2x_1 - x_2$ s.t. $x_1 + x_2 \le 4$, $x_1 - x_2 \le 1$, $x_1 \ge 0$, $x_2$ free, into

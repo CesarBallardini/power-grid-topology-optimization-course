@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help install lint format test docs docs-serve check-books check-toop test-toop test-labs test-lite \
+.PHONY: help install lint format test docs docs-serve docs-serve-books check-books check-toop test-toop test-labs test-lite \
         abbreviations precommit links clean
 
 help: ## Show this list of available targets
@@ -27,6 +27,9 @@ docs: ## Build the course book (--strict: warnings are failures)
 
 docs-serve: ## Serve the course book locally with live reload
 	uv run --frozen mkdocs serve
+
+docs-serve-books: ## Serve the book plus the local textbook copies and their notebooks (never publish this build)
+	BOOKS=1 LITE=1 uv run --frozen mkdocs serve
 
 check-books: ## Check every archive.org access label against archive.org (network)
 	uv run --frozen python tools/check_archive_labels.py docs

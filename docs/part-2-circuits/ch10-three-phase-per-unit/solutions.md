@@ -3,8 +3,10 @@
 Solutions of the Lab and the Exercises of [Chapter 10](index.md). Try each task before reading its solution. The
 code is in the chapter's `src` folder: [`per_unit.py`](src/per_unit.py) (bases, change of base, the branch table
 and the MW limit of the lab, Exercise 4), [`three_phase.py`](src/three_phase.py) (balanced phasors, the wye load,
-instantaneous power, the relay impedance and the symmetrical components of Exercises 1, 2, 3 and 5) and
-[`sym_components.m`](src/sym_components.m) (Exercise 5 in Octave, as the statement asks). Each Python module
+instantaneous power, the relay impedance and the symmetrical components of Exercises 1, 2, 3 and 5),
+[`sym_components.m`](src/sym_components.m) (Exercise 5 in Octave, as the statement asks), and
+[`three_zones.py`](src/three_zones.py) with [`three_zones.m`](src/three_zones.m) (the three voltage zones of
+Exercise 6). Each Python module
 prints every number quoted below when run as a script; the worked examples run live in
 [examples.ipynb](src/examples.ipynb). The GeoGebra steps were not run here: for them the solution gives the
 construction and the values it must show, checked numerically.
@@ -129,6 +131,88 @@ gives the same numbers in Python and `examples.ipynb` runs it.
 
 ```octave title="sym_components.m"
 --8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/sym_components.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch10-three-phase-per-unit/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 6
+
+**(a) Bases and per-unit elements.** A voltage base crosses a transformer by its turns ratio, not by the
+grid's nominal voltage. From 380 kV in the line zone, the 20/400 kV step-up transformer gives
+$380 \times 20/400 = 19$ kV in the generator zone, and the 380/110 kV transformer gives 110 kV in the load zone.
+On 100 MVA the base impedances are 3.61, 1 444 and 121 $\Omega$ and the base currents 3 038.7, 151.9 and
+524.9 A. The generator's nominal 20 kV is therefore $20/19 = 1.0526$ pu: the first sign that something does not
+match.
+
+The step-up transformer's 0.14 pu is on its own 600 MVA and its own 400 kV nameplate, so both the power and the
+voltage of its base change:
+
+$$
+x_{T1} = 0.14 \left(\frac{400}{380}\right)^2 \frac{100}{600} = 0.0259, \qquad
+z_\text{line} = \frac{(0.03 + j0.3) \times 120}{380^2/100} = \frac{3.6 + j36}{1444} = 0.0025 + j0.0249, \qquad
+x_{T2} = 0.12 \times \frac{100}{300} = 0.0400 \text{ pu}.
+$$
+
+The second transformer's nameplate matches the bases, so only its power changes (`per_unit.change_base` does
+both moves).
+
+**(b) Currents, generator voltage and power.** With the load bus at $1\angle 0^\circ$ pu,
+$S = 200 + j96.86$ MVA is $2.0 + j0.9686$ pu and $I = (S/V)^* = 2.0 - j0.9686$ pu, $|I| = 2.2222$ pu. In per unit
+the ideal transformers have disappeared, so this one current flows through all three zones; each zone turns it
+into ampere with its own base current: 6 752.6 A at the generator, 337.6 A in the line and 1 166.4 A at the load
+(check: $200 / (\sqrt3 \times 110 \times 0.9) = 1\,166.4$ A). The generator voltage is
+
+$$
+V_G = 1 + (2.0 - j0.9686)(j0.0259 + 0.0025 + j0.0249 + j0.0400) = 1.1075\angle 9.31^\circ \text{ pu},
+$$
+
+$1.1075 \times 19 = 21.043$ kV, $9.31^\circ$ ahead of the load bus, and the generator delivers
+$S_G = V_G I^* = 201.23 + j141.70$ MVA: 1.23 MW lost in the line resistance and 44.83 Mvar absorbed by the three
+reactances. The 1.1075 pu looks alarming only because the base is 19 kV; on the generator's own 20 kV it is
+1.052.
+
+**(c) The same grid in pandapower.** `build_net` creates buses at 20, 380, 380 and 110 kV, the two
+transformers with `vk_percent` 14 and 12 and no losses, the line without capacitance, and the load; the
+generator is the slack (`ext_grid`), and `pandapower_solution` searches its voltage setpoint with
+`scipy.optimize.brentq` until the load bus sits at 1.0 pu, which is what the generator's voltage regulator
+would do. The rows of `net._ppc["branch"]` (found through `net._pd2ppc_lookups["branch"]`) read:
+
+| Branch | `TAP` | `BR_R` | `BR_X` |
+|---|---|---|---|
+| Step-up transformer | 1.0526 | 0.0000 | 0.0233 |
+| Line | 1.0000 | 0.0025 | 0.0249 |
+| 380/110 kV transformer | 1.0000 | 0.0000 | 0.0400 |
+
+pandapower does not choose bases through turns ratios: each bus's base is its own nominal voltage, 20 kV at the
+generator. The step-up transformer's ratio, 400/20, no longer equals the ratio of the bases at its ends,
+380/20, and what is left over, $\tau = (400/20) / (380/20) = 400/380 = 1.0526$, stays in the model as an ideal
+transformer at the high-voltage end: an off-nominal ratio, although the transformer has no tap changer and
+sits at its neutral position. The reactance is put in per unit on the low-voltage side, where nameplate and bus
+agree, so only the power changes: $0.14 \times 100/600 = 0.0233$. Referred through the ideal transformer to the
+380 kV side it is $\tau^2 \times 0.0233 = 0.0259$, the value of (a). The two models are the same network
+bookkept in two ways: by hand the mismatch went into the 19 kV base, in pandapower into $\tau$. That is why the
+generator bus comes out at 1.0521 pu of 20 kV $= 21.043$ kV, $9.31^\circ$ ahead of the load bus, with the same
+6 752.6, 337.6 and 1 166.4 A and the same $201.23 + j141.70$ MVA (`test_pandapower_gives_the_same_kilovolts_and_amperes`).
+
+This is where off-nominal ratios come from in real grid data: a 400 kV transformer on a 380 kV grid, a 21 kV
+generator transformer on a 20 kV bus. They are the $\tau$ of the branch model in
+[Chapter 14](../../part-3-power-systems/ch14-component-models/index.md) and the $\rho$ of ToOp's $x/\rho$ in
+[Chapter 11](../ch11-transformers-psts-hvdc/index.md), Exercise 2, and they are what breaks the argument of
+Exercise 4: once the voltage bases are not in the turns ratio, the ideal transformer no longer disappears.
+
+```python title="three_zones.py (per unit by hand)"
+--8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/three_zones.py:per_unit"
+```
+
+```python title="three_zones.py (pandapower)"
+--8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/three_zones.py:pandapower"
+```
+
+`three_zones.m` solves (a) and (b) in Octave. Part (c) has no Octave version here; MATPOWER is the Octave route
+for it, since its branch matrix has the same `TAP` and `BR_X` columns as pandapower's `_ppc`.
+
+```octave title="three_zones.m"
+--8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/three_zones.m"
 ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch10-three-phase-per-unit/src){ target="_blank" } to see or download all the files of this chapter.

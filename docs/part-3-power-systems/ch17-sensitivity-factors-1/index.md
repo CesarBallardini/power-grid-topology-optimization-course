@@ -213,7 +213,7 @@ $\alpha(m_\ell + \text{LODF}_{\ell k} m_k)$. The correction is exact only for th
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. For a three-bus triangle with equal reactances and slack at bus 3, derive the PTDF by hand, then the LODF

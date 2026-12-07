@@ -165,7 +165,7 @@ searches discrete topologies directly.
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. Write the Bellman optimality equation for a two-state, two-action MDP with given transition probabilities and
    rewards, and solve it by value iteration by hand for $\gamma = 0.9$. *(pen and paper)*

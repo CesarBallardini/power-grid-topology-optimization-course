@@ -87,6 +87,13 @@
     Newton–Raphson, §6.16 decoupled power flow, §6.17 Gauss–Seidel (verified against the publisher's table
     of contents). 1st and 2nd eds. **PRINT-DISABLED**; 3rd ed. **NOT ON IA**.
   - Power flow chapters of Grainger & Stevenson, Glover et al., Saadat ([Chapter 14](../ch14-component-models/index.md)).
+  - Glover & Sarma, *Sistemas de potencia: análisis y diseño* (ES, 3rd ed.), [Ch. 6](book:ps/6):
+    [§6.4](book:ps/6.4) the power flow problem, [§6.5](book:ps/6.5) Gauss–Seidel, [§6.6](book:ps/6.6)
+    Newton–Raphson, [§6.7](book:ps/6.7) power flow control, [§6.8](book:ps/6.8) sparsity and
+    [§6.9](book:ps/6.9) fast decoupled power flow. [§6.1–6.3](book:ps/6.1) review the numerical methods of
+    [Chapter 4](../../part-1-math/ch04-numerical-linear-algebra/index.md) and
+    [Chapter 6](../../part-1-math/ch06-newton-raphson/index.md). Its examples use PowerWorld cases, like lab
+    step 6, and the design projects at the end of the chapter are larger planning exercises.
 - ToOp: `docs/dc_solver/loadflow_parameters.md`, `grid_helpers/powsybl/loadflow_parameters.py`.
 
 ## Worked example
@@ -195,7 +202,7 @@ OpenLoadFlow, the balance type selects $k$ (proportional to $P_\text{max}$, to t
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. For a two-bus system (slack bus 1 at $1\angle 0$, PQ bus 2 with load $P + jQ$, line reactance $X$), write the
    power flow equations and the $2 \times 2$ Jacobian, and do two Newton iterations by hand for
@@ -228,3 +235,34 @@ All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked ex
    and `BalanceType.PROPORTIONAL_TO_GENERATION_P_MAX`. Which generators pick up the losses in each case?
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+7. *(Jupyter: NumPy, pandapower)* Reactive limits and PV→PQ switching. Extend the Newton–Raphson of the lab
+   (`nr_power_flow`) with an outer loop: after convergence, compute $Q_G$ at every PV bus; if one is above
+   $Q_\text{max}$ (or below $Q_\text{min}$), turn it into a PQ bus with $Q_G$ fixed at that limit and solve again,
+   until no PV bus is out of range. On the lab's five-bus grid, give the generator at bus 2
+   $Q_\text{max} = 40$ Mvar. (a) At which load multiple does it reach the limit? (b) With every load doubled,
+   compare the bus voltages with and without the limit. (c) Find the largest load multiple that still converges
+   with the limit, and compare it with the 5.20 of lab step 3 (no limit) and the 2.95 of the generator with
+   $Q_G = 0$. (d) Check (b) with `pandapower.runpp(net, enforce_q_lims=True)` after setting `max_q_mvar` on the
+   generator. See Glover & Sarma [§6.5](book:ps/6.5) and [§6.6](book:ps/6.6).
+
+    **Solution:** [Exercise 7](solutions.md#exercise-7).
+
+8. *(Jupyter: pandapower)* Ratio taps move reactive power, phase taps move active power. A 220 kV source at
+   1.0 pu feeds a 110 kV bus through two parallel 200 MVA, 220/110 kV transformers ($v_k = 12\,\%$,
+   $v_{kR} = 0.3\,\%$, no magnetizing branch); the 110 kV bus supplies 150 MW + 50 Mvar. (a) Give the first
+   transformer a ratio tap changer on its high-voltage side (1.25 % per step, $\pm 8$ steps) and tabulate, for
+   steps $-4$ to $+4$, the $P$ and $Q$ through each transformer and $|V|$ at 110 kV. (b) Replace it by a pure
+   phase-shifting tap of 1.5° per step (`tap_changer_type="Ideal"`, `tap_step_degree=1.5` in pandapower 3) and
+   repeat. (c) Predict the change of $P$ in (b) for 4 steps with the worked example of
+   [Chapter 11](../../part-2-circuits/ch11-transformers-psts-hvdc/index.md) and compare. (d) Which control would
+   an operator use against an overloaded transformer, and which against a low voltage? See Glover & Sarma
+   [§3.8](book:ps/3.8), [Example 3.13](book:ps/ex3.13) and [§6.7](book:ps/6.7).
+
+    **Solution:** [Exercise 8](solutions.md#exercise-8).
+
+Further practice: Glover & Sarma [Examples 6.10–6.11](book:ps/ex6.10) and problems
+6.26–6.28, 6.32–6.35 and 6.50 in [Ch. 6](book:ps/6) (Gauss–Seidel and Newton–Raphson by hand on
+small systems, [§6.5–6.6](book:ps/6.5)); optionally, with the PowerWorld Simulator demo and the
+book's case files, problems 6.29–6.31, 6.36 and 6.38–6.41 (power-flow control,
+[§6.7](book:ps/6.7)).
