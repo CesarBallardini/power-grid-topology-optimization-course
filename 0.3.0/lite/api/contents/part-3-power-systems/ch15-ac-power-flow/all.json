@@ -1,0 +1,29 @@
+{
+  "content": [
+    {
+      "content": null,
+      "created": "2026-12-07T18:24:49.209725Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-12-07T18:24:49.209725Z",
+      "mimetype": null,
+      "name": "src",
+      "path": "part-3-power-systems/ch15-ac-power-flow/src",
+      "size": null,
+      "type": "directory",
+      "writable": true
+    }
+  ],
+  "created": "2026-12-07T18:24:49.208216Z",
+  "format": "json",
+  "hash": null,
+  "hash_algorithm": null,
+  "last_modified": "2026-12-07T18:24:49.208216Z",
+  "mimetype": null,
+  "name": "ch15-ac-power-flow",
+  "path": "part-3-power-systems/ch15-ac-power-flow",
+  "size": null,
+  "type": "directory",
+  "writable": true
+}
