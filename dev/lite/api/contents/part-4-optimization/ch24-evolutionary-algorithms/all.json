@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-07T13:53:38.643812Z",
+      "created": "2026-12-07T13:54:27.329285Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-07T13:53:38.643812Z",
+      "last_modified": "2026-12-07T13:54:27.329285Z",
       "mimetype": null,
       "name": "src",
       "path": "part-4-optimization/ch24-evolutionary-algorithms/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-07T13:53:38.642266Z",
+  "created": "2026-12-07T13:54:27.327757Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-07T13:53:38.642266Z",
+  "last_modified": "2026-12-07T13:54:27.327757Z",
   "mimetype": null,
   "name": "ch24-evolutionary-algorithms",
   "path": "part-4-optimization/ch24-evolutionary-algorithms",

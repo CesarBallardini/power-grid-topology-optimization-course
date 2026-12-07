@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-07T13:53:38.659571Z",
+      "created": "2026-12-07T13:54:27.344726Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-07T13:53:38.659571Z",
+      "last_modified": "2026-12-07T13:54:27.344726Z",
       "mimetype": null,
       "name": "ch35-capstone",
       "path": "part-6-capstone/ch35-capstone",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-07T13:53:38.659571Z",
+  "created": "2026-12-07T13:54:27.344726Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-07T13:53:38.659571Z",
+  "last_modified": "2026-12-07T13:54:27.344726Z",
   "mimetype": null,
   "name": "part-6-capstone",
   "path": "part-6-capstone",

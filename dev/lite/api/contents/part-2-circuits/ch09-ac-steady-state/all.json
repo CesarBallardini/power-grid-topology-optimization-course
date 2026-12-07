@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-07T13:53:38.615430Z",
+      "created": "2026-12-07T13:54:27.301456Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-07T13:53:38.615430Z",
+      "last_modified": "2026-12-07T13:54:27.301456Z",
       "mimetype": null,
       "name": "src",
       "path": "part-2-circuits/ch09-ac-steady-state/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-07T13:53:38.613585Z",
+  "created": "2026-12-07T13:54:27.299665Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-07T13:53:38.613585Z",
+  "last_modified": "2026-12-07T13:54:27.299665Z",
   "mimetype": null,
   "name": "ch09-ac-steady-state",
   "path": "part-2-circuits/ch09-ac-steady-state",
