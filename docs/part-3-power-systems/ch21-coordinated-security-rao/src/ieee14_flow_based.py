@@ -51,7 +51,7 @@ def load_ieee14(open_line: str | None = None) -> Grid:
     x_trafos = trafos.x.to_numpy() * S_BASE / nominal[trafos.bus2_id].to_numpy() ** 2  # ohms are on side 2
     branches = pd.concat([lines[['bus1_id', 'bus2_id']], trafos[['bus1_id', 'bus2_id']]])
     p = np.zeros(len(buses))
-    for gen in net.get_generators().itertuples():
+    for gen in net.get_generators(attributes=['bus_id', 'target_p']).itertuples():
         p[index[gen.bus_id]] += gen.target_p
     for load in net.get_loads().itertuples():
         p[index[load.bus_id]] -= load.p0
@@ -98,7 +98,7 @@ def glsk(grid: Grid, kind: str) -> np.ndarray:
     g = np.zeros((grid.n_bus, len(ZONES)))
     gen_p = np.zeros(grid.n_bus)
     buses = list(grid.net.get_buses().index)
-    for gen in grid.net.get_generators().itertuples():
+    for gen in grid.net.get_generators(attributes=['bus_id', 'target_p']).itertuples():
         gen_p[buses.index(gen.bus_id)] += gen.target_p
     for k in range(len(ZONES)):
         members = zone == k
@@ -256,7 +256,7 @@ def main() -> None:
     print('step 2: generation GLSK of zone A over buses 1-5:', np.round(g_gen[:5, 0], 3))
     print('        flat GLSK of zone B over buses 6, 11, 12, 13:', np.round(g_flat[[5, 10, 11, 12], 1], 3))
 
-    gens = grid.net.get_generators().loc[['B1-G', 'B2-G'], 'target_p']
+    gens = grid.net.get_generators(attributes=['target_p']).loc[['B1-G', 'B2-G'], 'target_p']
     zone_a_pp = pypowsybl_zone_factors(grid, 'A', list(gens.index), list(gens / gens.sum()))
     print('step 3: max |zonal PTDF of A (NumPy) - pypowsybl| =', f'{np.abs(h @ g_gen[:, 0] - zone_a_pp).max():.1e}')
     for k in ('L1-2-1', 'L1-5-1', 'L2-3-1', 'T5-6-1'):

@@ -50,7 +50,7 @@ def test_glsk_columns_sum_to_one_and_follow_generation(base):
 
 def test_zonal_ptdf_matches_pypowsybl(base):
     grid, h, _, _ = base
-    gens = grid.net.get_generators().loc[['B1-G', 'B2-G'], 'target_p']
+    gens = grid.net.get_generators(attributes=['target_p']).loc[['B1-G', 'B2-G'], 'target_p']
     from_pp = pypowsybl_zone_factors(grid, 'A', list(gens.index), list(gens / gens.sum()))
     np.testing.assert_allclose(h @ glsk(grid, 'generation')[:, 0], from_pp, atol=1e-12)
 

@@ -31,7 +31,7 @@ def solve_ieee14(parameters: lf.Parameters, load_factor: float = 1.0) -> tuple[p
     result = lf.run_ac(net, parameters)[0]
     if result.status != lf.ComponentStatus.CONVERGED:
         raise RuntimeError(f'load flow did not converge: {result.status}')
-    gens = -net.get_generators()['p']
+    gens = -net.get_generators(attributes=['p'])['p']
     flows = pd.concat([net.get_lines()['p1'], net.get_2_windings_transformers()['p1']])
     return gens, flows, result.slack_bus_results[0].active_power_mismatch
 
@@ -49,7 +49,7 @@ def compare(load_factor: float = 1.0, cases: dict[str, lf.Parameters] = BALANCE)
 def main() -> None:
     """Print the tables of Lab step 5 and Exercise 6."""
     pd.set_option('display.width', 120)
-    targets = pyp.network.create_ieee14().get_generators()['target_p']
+    targets = pyp.network.create_ieee14().get_generators(attributes=['target_p'])['target_p']
     for load_factor in (1.0, 1.1):
         print(f'== loads scaled by {load_factor} ==')
         gens, flows = compare(load_factor)
