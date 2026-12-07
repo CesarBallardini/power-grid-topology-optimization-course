@@ -158,7 +158,7 @@ enlarges the domain for the market; this is the capacity-calculation view of a r
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. Pen and paper: a line has PATL 1 000 A and TATL 1 250 A for 15 minutes. After a contingency it carries 1 180 A.

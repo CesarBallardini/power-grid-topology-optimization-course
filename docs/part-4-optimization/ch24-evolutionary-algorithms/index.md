@@ -125,7 +125,7 @@ negated N-1 overload energy, or $-\infty$ when the switched network is disconnec
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. For hill climbing with the "change one slot" neighborhood on the $k$-subset problem, how many neighbors does
    a solution have? Give a two-line toy example where hill climbing gets stuck in a local optimum that simulated

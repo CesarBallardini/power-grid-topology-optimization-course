@@ -238,3 +238,21 @@ def test_test_lite_uses_the_pyodide_of_the_jupyterlite_kernel():
     constants = pytest.importorskip('jupyterlite_pyodide_kernel.constants')
     lock = json.loads((ROOT / 'lite' / 'package-lock.json').read_text(encoding='utf-8'))
     assert lock['packages']['node_modules/pyodide']['version'] == constants.PYODIDE_VERSION
+
+
+def test_stage_tree_with_a_prefix(tmp_path):
+    """A local book's notebooks are staged under their site prefix, with links relative to that place."""
+    root = tmp_path / 'solutions'
+    write_notebook(
+        root / 'cap02' / 'cap02.ipynb',
+        [('markdown', '# T\n\nSee [p. 39](../cap-02.md#ex-2-1).'), ('code', 'import mod')],
+    )
+    (root / 'cap02' / 'mod.py').write_text('import math\n', encoding='utf-8')
+    (root / 'cap02' / 'test_mod.py').write_text('', encoding='utf-8')
+    out = tmp_path / 'out'
+    rel = nh.stage_tree(out, 'http://127.0.0.1:8000/book/', root, 'cap*/*.ipynb', '_books/ps/')
+    assert rel == ['_books/ps/cap02/cap02.ipynb']
+    assert (out / '_books/ps/cap02/mod.py').is_file()
+    assert not (out / '_books/ps/cap02/test_mod.py').exists()
+    staged = json.loads((out / '_books/ps/cap02/cap02.ipynb').read_text(encoding='utf-8'))
+    assert 'http://127.0.0.1:8000/book/_books/ps/cap-02/#ex-2-1' in ''.join(staged['cells'][0]['source'])

@@ -285,7 +285,7 @@ Flow side:
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. Write the MODF for two outaged branches with the closed-form $2 \times 2$ inverse. Show that

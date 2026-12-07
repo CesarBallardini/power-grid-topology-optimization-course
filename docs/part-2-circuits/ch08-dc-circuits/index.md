@@ -124,7 +124,7 @@ incidence matrix of the three branches over the nodes $\{0, 1, 2\}$.
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. By hand, write the nodal equations of a Wheatstone bridge (4 nodes, 5 resistors, one current source) and
    find the condition on the resistors for zero current in the middle branch. *(Pen and paper)*

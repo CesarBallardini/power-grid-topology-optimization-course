@@ -241,7 +241,7 @@ can give different action sets.
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. Pen and paper: a station has six branches, one of which is a bridge. List how many actions survive

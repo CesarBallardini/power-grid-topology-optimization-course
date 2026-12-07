@@ -187,7 +187,7 @@ The graduate papers of this chapter are long; read them in this order and depth.
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb). Exercises 3 and 4 with pymoo and moocore run in the labs container (`docker/labs`): [exercises_labs.ipynb](src/exercises_labs.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb). Exercises 3 and 4 with pymoo and moocore run in the labs container (`docker/labs`): [exercises_labs.ipynb](src/exercises_labs.ipynb).
 
 1. For the points $(1, 9), (3, 4), (4, 3.5), (6, 2), (9, 1)$ (both minimized), find the non-dominated set, the
    supported points and the unsupported ones. Show with a GeoGebra slider on the weight that the weighted sum

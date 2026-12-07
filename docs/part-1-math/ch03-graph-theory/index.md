@@ -127,7 +127,7 @@
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. By hand, find the bridges and articulation points of a graph made of two triangles joined by a single

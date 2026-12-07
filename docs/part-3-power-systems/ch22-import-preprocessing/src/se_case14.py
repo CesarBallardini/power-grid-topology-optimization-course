@@ -63,10 +63,13 @@ def quiet_estimation():
     """Silence two warnings raised inside pandapower's estimation code, not by this module.
 
     Its DataFrame handling trips pandas' SettingWithCopyWarning, and ``results.py`` negates a bool with ``~``, which
-    Python 3.14 reports as deprecated. Neither changes the estimate.
+    Python 3.14 reports as deprecated. Neither changes the estimate. pandas 3 (Pyodide's) has no
+    SettingWithCopyWarning, since copy-on-write replaced it.
     """
     with warnings.catch_warnings():
-        warnings.simplefilter('ignore', pd.errors.SettingWithCopyWarning)
+        setting_with_copy = getattr(pd.errors, 'SettingWithCopyWarning', None)
+        if setting_with_copy is not None:
+            warnings.simplefilter('ignore', setting_with_copy)
         warnings.filterwarnings('ignore', "Bitwise inversion '~' on bool is deprecated", DeprecationWarning)
         yield
 

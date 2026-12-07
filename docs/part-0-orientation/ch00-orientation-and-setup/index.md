@@ -141,7 +141,7 @@ and a toy grid has too little work to fill the card. Every lab in this book runs
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. In one paragraph for a non-engineer, explain why switching a line *out* of service can reduce congestion on
    another line. Keep your answer; you will check it against the DC power flow model in

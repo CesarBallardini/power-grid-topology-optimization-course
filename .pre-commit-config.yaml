@@ -56,6 +56,10 @@ repos:
     hooks:
       - id: markdown-link-check
         args: [-q, -c, .markdown-link-check.json]
+        # Pinned to a Node LTS: unpinned, nodeenv installs the newest Node on
+        # nodejs.org, and nodeenv 1.10.0 crashes on prerelease versions
+        # ("invalid literal for int(): '0-alpha'" for 27.0.0-alpha).
+        language_version: 24.22.2
 
   - repo: local
     hooks:

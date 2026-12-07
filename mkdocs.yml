@@ -15,6 +15,12 @@ watch:
 # rots without the build ever going red.
 strict: true
 
+# Pages left out of the nav on purpose: each chapter links to its solutions and its notebooks. Without this the
+# build lists every one of them at each run.
+not_in_nav: |
+  /part-*/*/solutions.md
+  /part-*/*/src/*.ipynb
+
 theme:
   name: material
   features:
@@ -70,6 +76,9 @@ plugins:
 # notebooks that run in the browser (Pyodide). See the module docstring.
 hooks:
   - tools/notebook_hooks.py
+  # [§6.6](book:ps/6.6) links to local copies of in-copyright textbooks (books/, gitignored): plain text by
+  # default; working links with BOOKS=1 on a machine that has the copy. See the module docstring.
+  - tools/book_links.py
 
 markdown_extensions:
   - abbr

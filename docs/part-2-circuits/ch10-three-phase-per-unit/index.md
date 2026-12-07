@@ -42,8 +42,14 @@
 - Free texts: Kuphaldt Vol. II, Ch. 10 "Polyphase AC Circuits"; MIT 6.061 notes Ch. 3 (polyphase networks)
   and Ch. 4 (symmetrical components); Overbye, ECEN 615 Lecture 3 slides (per unit, Ybus)
   <https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2022/09/Lecture-3.pdf>.
-- Textbooks: the three-phase chapter of any [Chapter 8](../ch08-dc-circuits/index.md) circuit book; Chapman ([Chapter 11](../ch11-transformers-psts-hvdc/index.md)) Ch. 2 for per-unit
-  transformer models.
+- Textbooks:
+  - The three-phase chapter of any [Chapter 8](../ch08-dc-circuits/index.md) circuit book; Chapman
+    ([Chapter 11](../ch11-transformers-psts-hvdc/index.md)) Ch. 2 for per-unit transformer models.
+  - Glover & Sarma, *Sistemas de potencia: análisis y diseño* (ES, 3rd ed.; editions and access in
+    [Chapter 14](../../part-3-power-systems/ch14-component-models/index.md)): [§2.5–2.7](book:ps/2.5) balanced
+    three-phase circuits and their power, [§3.3](book:ps/3.3) the per-unit system, [§3.5](book:ps/3.5)
+    per-unit models of three-phase transformers and, at awareness level, [§8.1](book:ps/8.1) symmetrical
+    components.
 - Documentation and tools: GeoGebra Classic <https://www.geogebra.org/classic>; pandas
   <https://pandas.pydata.org/docs/>; GNU Octave "Linear Algebra" <https://docs.octave.org/latest/Linear-Algebra.html>.
 
@@ -94,7 +100,7 @@ $$
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. A balanced wye load has $Z_Y = 30 + j40\ \Omega$ per phase on a 400 V (line-to-line) supply. Compute the line
@@ -126,3 +132,29 @@ All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked ex
    $|V_1| \approx 0.967$, $|V_0| = |V_2| \approx 0.033$ pu.
 
     **Solution:** [Exercise 5](solutions.md#exercise-5).
+
+6. Per unit across three voltage zones. A 20 kV generator feeds a 380 kV line through a 600 MVA, 20/400 kV
+   step-up transformer with $x = 0.14$ pu on its own rating. The line is 120 km long with
+   $z = 0.03 + j0.3\ \Omega/\text{km}$ and no charging. At its far end a 300 MVA, 380/110 kV transformer with
+   $x = 0.12$ pu on its own rating feeds a load of 200 MW at power factor 0.9 lagging, held at 110 kV. Take
+   100 MVA and 380 kV in the line zone as the system base.
+   (a) Find the voltage bases of the generator and load zones through the turns ratios, and express the three
+   series elements in per unit on the system base.
+   (b) Compute the current in ampere in each zone, the generator terminal voltage in kV and its angle to the
+   load bus, and the complex power the generator delivers.
+   (c) Build the same grid in pandapower with bus nominal voltages 20, 380, 380 and 110 kV, run
+   `pandapower.runpp` with the generator voltage set so that the load bus sits at 1.0 pu, and read the `TAP`
+   and `BR_X` columns of `net._ppc["branch"]`. Which branch gets an off-nominal ratio, how large is it, and why
+   does pandapower's $x$ for that transformer differ from yours while the generator voltage in kV comes out the
+   same? Relate the ratio to the $\tau$ of [Chapter 14](../../part-3-power-systems/ch14-component-models/index.md)
+   and the $x/\rho$ of [Chapter 11](../ch11-transformers-psts-hvdc/index.md), Exercise 2.
+   *(Pen and paper, then Jupyter: pandapower; Octave for (a)–(b))* See Glover & Sarma [§3.3](book:ps/3.3),
+   [Example 3.4](book:ps/ex3.4) and [§3.8](book:ps/3.8).
+
+    **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+Further practice: Glover & Sarma [Examples 3.3–3.5](book:ps/ex3.3) and
+[Example 3.8](book:ps/ex3.8) (per unit across transformer zones), problems 5.1 and 5.8 in
+[Ch. 5](book:ps/5) (a short line, per phase), and, at awareness level,
+[Examples 8.1–8.3](book:ps/ex8.1) with problems 8.1–8.4 and 8.6 in [Ch. 8](book:ps/8)
+(sequence components).

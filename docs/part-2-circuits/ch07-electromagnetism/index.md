@@ -78,7 +78,7 @@
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. An aluminium conductor ($\rho \approx 2.82\cdot10^{-8}\ \Omega\,\text{m}$) is 100 km long with a
    500 mm² cross-section. Compute its resistance and the Joule losses at 1 000 A. *(Pen and paper)*

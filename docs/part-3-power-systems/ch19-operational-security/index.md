@@ -296,7 +296,7 @@ and the power flow equations; ToOp does the same in two stages, a fast DC search
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. Pen and paper: for the worked example, find a flow change on one branch in one contingency that raises the
@@ -385,3 +385,27 @@ the numbers quoted were produced with ToOp `ba1874e` on CPU.
     the AC N-1 as well.
 
     **Solution:** [Exercise 10](solutions.md#exercise-10).
+
+11. *(Jupyter: NumPy; pandapower for (e))* **An N-1 limit set by angle, not by heat.** Three identical, lossless
+    400 kV, 50 Hz single-circuit lines of 300 km join a generation area to a load area. Each has
+    $x = 0.2665\ \Omega/\text{km}$ and $c = 13.3$ nF/km, the constants of
+    [the 4-conductor bundle of Chapter 14](../ch14-component-models/index.md#exercises), and a thermal limit of
+    2.5 kA. Use a practical loadability criterion: sending end at 1.0 pu, receiving end at 0.95 pu, and at most
+    $35^\circ$ across the corridor. (a) Compute each line's equivalent series reactance
+    $X' = Z_c \sin(\beta \ell)$, compare it with $x \ell$, and compute each line's transfer limit from heat (unity
+    power factor, rated voltage) and from the angle criterion. (b) Compute the corridor's N-0 and N-1 transfer
+    capability under each criterion. (c) A schedule asks for 2 800 MW. Apply a thermal-only DC N-1 check, as
+    ToOp's DC metrics do (`overload_energy_n_1`, `critical_branch_count_n_1`), and then the angle criterion with
+    one line out. (d) Find the line length below which the thermal limit is the binding one, and redo (c) with
+    lines of 150 km. (e) Optionally, build the corridor in pandapower, run the AC N-1 with the angle across the
+    corridor as the monitored quantity, and compare it with (c). See Glover & Sarma [§5.6](book:ps/5.6),
+    [Example 5.7](book:ps/ex5.7) and [Example 5.8](book:ps/ex5.8).
+
+    **Solution:** [Exercise 11](solutions.md#exercise-11).
+
+Further practice: Glover & Sarma [Examples 5.7–5.8](book:ps/ex5.7) and problems 5.33 and
+5.35–5.38 in [Ch. 5](book:ps/5) (how many lines a transfer needs with one of them out of
+service, [§5.6](book:ps/5.6)); [Example 6.12](book:ps/ex6.12) (the range of generation that
+keeps every branch within its MVA limit; you can redo it in pandapower with the data of
+[Example 6.9](book:ps/ex6.9)); optionally, with the PowerWorld Simulator demo and the book's
+case files, problems 5.40–5.41 and 6.38.

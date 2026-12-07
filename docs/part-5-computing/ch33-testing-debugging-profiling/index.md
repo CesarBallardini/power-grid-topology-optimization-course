@@ -161,7 +161,7 @@ overwrite the diagonal explicitly. Run it in the ToOp container with `uv run --w
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. *(Jupyter: NumPy)* Scale all branch reactances of IEEE 118 by 10 and by 0.1. Which of ToOp's three singularity

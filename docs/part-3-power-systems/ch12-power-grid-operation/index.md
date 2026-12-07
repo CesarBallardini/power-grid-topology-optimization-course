@@ -99,7 +99,7 @@
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. Two-node market, pen and paper. Node A has a generator with marginal cost 20 €/MWh and 1,000 MW capacity;
    node B has a generator with 60 €/MWh and 1,000 MW capacity and a load of 800 MW. The line A–B is limited to

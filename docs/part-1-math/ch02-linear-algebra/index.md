@@ -154,7 +154,7 @@ The same in Octave (indices start at 1):
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. By hand, write the incidence matrix of a triangle (3 nodes, 3 branches), compute $A^\top A$ and find its
    null space. What changes if one branch is removed? *(Pen and paper)*

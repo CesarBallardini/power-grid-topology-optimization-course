@@ -138,7 +138,7 @@
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. *(Jupyter: pandas)* In the lab's step 3, `poll_results_topic` returned an empty "added" dictionary although rows

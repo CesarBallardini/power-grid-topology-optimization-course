@@ -106,7 +106,7 @@ fails. In Octave, `fsolve(@(v) [v(1)^2 + v(2)^2 - 4; exp(v(1)) + v(2) - 1], [1; 
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. By hand, apply Newton to $f(x) = x^2 - 2$ from $x_0 = 1$ for three steps and show that the error is roughly
    squared each time. *(Pen and paper)* *Answer:* $1.5$, $1.41667$, $1.414216$; errors $8.6\cdot10^{-2}$,
@@ -138,3 +138,7 @@ All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked ex
    *(Octave)*
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+Further practice: Glover & Sarma [Examples 6.6–6.8](book:ps/ex6.6) and problems 6.17–6.21 in
+[Ch. 6](book:ps/6) ([§6.3](book:ps/6.3)); problem 6.18 has a fourfold root, a second case of the
+slow convergence of Exercise 3.

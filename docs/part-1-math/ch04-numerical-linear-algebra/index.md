@@ -154,7 +154,7 @@ The same update in Octave, as a function of the inverse before the removal:
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. Verify the Sherman–Morrison identity by multiplying $(M + uv^\top)$ by the right-hand side. What happens when
@@ -194,3 +194,8 @@ All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked ex
    $G_r'$ is about $g_w$ and the condition number grows as $1/g_w$. *(Jupyter: NumPy + matplotlib)*
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+Further practice: Glover & Sarma [Examples 6.1–6.5](book:ps/ex6.1) and problems 6.1–6.12 and
+6.46–6.49 in [Ch. 6](book:ps/6): Gauss elimination and its operation count
+([§6.1](book:ps/6.1)), Jacobi and Gauss–Seidel and when they diverge ([§6.2](book:ps/6.2)),
+compact storage and node ordering for sparse matrices ([§6.8](book:ps/6.8)).

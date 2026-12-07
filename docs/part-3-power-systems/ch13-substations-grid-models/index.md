@@ -138,7 +138,7 @@ between the candidate's coupler state and the current one) separately.
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in [examples.ipynb](src/examples.ipynb).
 
 1. Draw a double-busbar, single-breaker substation with four line bays and one coupler. Give its node-breaker,
    bus-breaker and bus-branch representations, and list which switches change when one line moves to the other

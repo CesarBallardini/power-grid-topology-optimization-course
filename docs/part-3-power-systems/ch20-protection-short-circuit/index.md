@@ -103,6 +103,13 @@
     and sequence networks" and "Unsymmetrical faults". (12 syllabi) **BORROW**
     [`powersystemanaly0000grai_w3w3`](https://archive.org/details/powersystemanaly0000grai_w3w3).
     ES: *Análisis de sistemas de potencia* (McGraw-Hill, 1996).
+  - Glover & Sarma, *Sistemas de potencia: análisis y diseño* (ES, 3rd ed.; editions and access in
+    [Chapter 14](../ch14-component-models/index.md)): [Ch. 7](book:ps/7) symmetrical faults
+    ([§7.1–7.3](book:ps/7.1) R-L transients, machine reactances and three-phase faults, [§7.4](book:ps/7.4)
+    the bus impedance matrix, [§7.5](book:ps/7.5) breaker and fuse selection), [Ch. 8](book:ps/8)
+    symmetrical components and sequence networks, and [Ch. 9](book:ps/9) unsymmetrical faults
+    ([§9.2–9.4](book:ps/9.2) single line-to-ground, line-to-line and double line-to-ground,
+    [§9.5](book:ps/9.5) sequence bus impedance matrices).
   - IEEE Press, *Protective Relaying for Power Systems II* (1992), a reprint volume of classic relaying papers.
     **BORROW** [`protectiverelayi0000unse_v7i8`](https://archive.org/details/protectiverelayi0000unse_v7i8).
   - Westinghouse, *Electrical Transmission and Distribution Reference Book* (1964): symmetrical components, fault
@@ -195,7 +202,7 @@ sees neither constraint.
 
 ## Exercises
 
-All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
+All statements, each followed by its runnable solution, are also in [exercises.ipynb](src/exercises.ipynb); the worked examples run in
 [examples.ipynb](src/examples.ipynb).
 
 1. Pen and paper: using symmetrical components, derive the single line-to-ground fault current
@@ -235,3 +242,50 @@ All statements are also in [exercises.ipynb](src/exercises.ipynb); the worked ex
    what an operator would have to do before reclosing it.
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+7. *(Jupyter: NumPy)* Screen fault levels over outages without re-inverting $Z_\text{bus}$. Start from the
+   five-bus 110 kV grid of Exercise 2 and add a radial $15\ \Omega$ line from bus 4 to a new bus 6. (a) Removing
+   branch $\ell$, with reactance $z_\ell$ and incidence column $a$, changes $Y_\text{bus}$ by a rank-one term:
+   derive from Sherman–Morrison ([Chapter 4](../../part-1-math/ch04-numerical-linear-algebra/index.md)) the
+   update $Z' = Z + \dfrac{(Za)(Za)^\top}{z_\ell - a^\top Z a}$. (b) For every single-branch outage, update
+   $Z_\text{bus}$ with it, recompute every bus's $I''_k$ ($c = 1.1$) and compare with a fresh inversion. (c) Which
+   outage lowers each bus's fault level the most, and what happens to the denominator for the radial line?
+   (d) Count the multiply-adds of one update against a re-inversion for $n$ buses, and say what that means for
+   screening the fault levels of thousands of topologies on a GPU. See Glover & Sarma [§7.4](book:ps/7.4) and
+   [Example 7.4](book:ps/ex7.4).
+
+    **Solution:** [Exercise 7](solutions.md#exercise-7).
+
+8. *(Pen and paper, Jupyter: NumPy; pandapower optional)* A 220 kV bus 2 is fed from bus 1 by a 60 km line with
+   $z_1 = j0.4\ \Omega/\text{km}$ and $z_0 = j1.2\ \Omega/\text{km}$. Bus 1 is an external grid with
+   $S''_k = 10$ GVA ($c = 1.1$) and a zero-sequence impedance of $j8\ \Omega$. At bus 2 a 250 MVA, 220/20 kV
+   YNd transformer (star grounded on the 220 kV side), $x = 0.12$ pu on its rating, feeds a passive load.
+   (a) Draw the positive- and zero-sequence networks seen from bus 2 with the transformer in and out of service.
+   (b) Compute $I''_k$ at bus 2 for a three-phase and for a single line-to-ground fault in both states, with
+   $Z_2 = Z_1$. (c) What changes if the transformer is YNyn with an ungrounded 20 kV neutral? (d) Optionally,
+   reproduce (b) and (c) with `pandapower.shortcircuit.calc_sc(net, fault="1ph")` after giving the external grid
+   and the line their zero-sequence data and the transformer its vector group, and explain any difference.
+   Why does a topology screen built on positive-sequence data alone miss what you found? See Glover & Sarma
+   [§8.6](book:ps/8.6), [§9.2](book:ps/9.2), [§9.5](book:ps/9.5) and [Example 9.7](book:ps/ex9.7).
+
+    **Solution:** [Exercise 8](solutions.md#exercise-8).
+
+9. *(Jupyter: NumPy)* What the relays see. On the five-bus grid of Exercise 2, put a bolted three-phase fault on
+   bus 3, with every bus at the prefault voltage $V_\text{pre} = c\,U_n/\sqrt3$, $c = 1.1$, and no load current.
+   (a) From column 3 of $Z_\text{bus}$, compute the retained voltage $V_i / V_\text{pre} = 1 - Z_{i3}/Z_{33}$ at
+   every bus. (b) Compute the current in every branch and source, and check that the currents into bus 3 add
+   up to $I''_k$. Which branch carries almost nothing, and why? (c) Split bus 3 as in Exercise 2 (branches 3–4
+   and 1–3 to a new node 6) and repeat for a fault on the half that keeps branch 2–3. (d) Which relays stop
+   seeing the fault, which carry more current than before, and which buses leave the zone below 50 % retained
+   voltage? See Glover & Sarma [§7.4](book:ps/7.4), [Example 7.4](book:ps/ex7.4) and
+   [Example 7.5](book:ps/ex7.5).
+
+    **Solution:** [Exercise 9](solutions.md#exercise-9).
+
+Further practice: Glover & Sarma [Examples 7.1–7.7](book:ps/ex7.1) and problems 7.1–7.19 and
+7.27–7.30 in [Ch. 7](book:ps/7) (DC offset, three-phase faults with $Z_\text{bus}$, breaker
+selection); [Examples 8.4–8.9](book:ps/ex8.4) and problems 8.9–8.14, 8.21, 8.28–8.31 and 8.34
+in [Ch. 8](book:ps/8) (sequence networks of loads, lines, machines and transformers);
+[Examples 9.1–9.7](book:ps/ex9.1) and problems 9.1–9.46 in [Ch. 9](book:ps/9) (unsymmetrical
+faults by hand and with the sequence $Z_\text{bus}$ matrices); optionally, with the PowerWorld
+Simulator demo and the book's case files, problems 7.20–7.23, 7.26 and 9.47–9.52.

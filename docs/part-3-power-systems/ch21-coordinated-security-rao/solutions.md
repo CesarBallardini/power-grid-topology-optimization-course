@@ -171,7 +171,7 @@ the boundary until the next CNEC binds, and a remedial action that only relieves
 The reference flows are the same column three times: they come from the nodal injections, $F_\text{ref} = H\,p$,
 and the GLSK plays no part in them. The zonal PTDFs, $F_0 = F_\text{ref} - \text{PTDF}_z\,NP_\text{ref}$ and the
 margins all change, and so does the capacity the market sees: 317 MW of extra A→B exchange (branch 0–2 binding)
-with (0.6, 0.4), 299 MW with (1.0, 0.0), 396 MW with (0.0, 1.0). Note the change of sign of the zone-to-zone PTDF of
+with (0.6, 0.4), 299 MW with (1.0, 0.0), 397 MW with (0.0, 1.0). Note the change of sign of the zone-to-zone PTDF of
 branch 0–1 when zone A's export is assumed to come from bus 1: the same exchange then relieves the branch that the
 other GLSKs load. The GLSK is a forecast of *where* in the zone the generators will react to the market; if the
 real dispatch differs, the flow on each CNEC differs from the forecast by

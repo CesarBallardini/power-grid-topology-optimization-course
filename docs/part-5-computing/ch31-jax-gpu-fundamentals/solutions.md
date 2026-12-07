@@ -249,6 +249,6 @@ that stand for the arguments carry concrete shapes and dtypes, which is all jaxt
 appears on the first call for a given set of shapes, with the same message, and never at execution. The flip
 side is that a *cached* call does not run the Python body at all, so it is not checked again, which is fine,
 since its shapes are by definition the ones that passed. This is also why ToOp can leave `ENABLE_BEARTYPE` on
-in its test configuration at no run-time cost: the checks run once per compilation, not once per batch. The
-course environment does not ship jaxtyping and beartype; `test_shape_check.py` skips there and passes with
-ToOp's interpreter.
+in its test configuration at no run-time cost: the checks run once per compilation, not once per batch. jaxtyping
+and beartype are in the course environment's `labs` group, next to JAX, and in ToOp's; `test_shape_check.py`
+skips only where they are missing.

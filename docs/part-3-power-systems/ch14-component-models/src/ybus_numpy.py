@@ -19,7 +19,7 @@ from pandapower.pypower.makeYbus import makeYbus
 def case14_ppc() -> dict:
     """The internal MATPOWER-style case of pandapower's IEEE 14, populated by one power flow."""
     net = pn.case14()
-    pp.runpp(net)
+    pp.runpp(net, numba=False)
     return net._ppc  # noqa: SLF001  (pandapower exposes the ppc only as a private attribute)
 
 
