@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1 (Jupyter: JAX)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2 (Jupyter: JAX)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3 (Jupyter: JAX + NumPy)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2001,6 +2052,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 4 (Jupyter: JAX + matplotlib)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2013,6 +2081,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 5 (Octave)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2023,6 +2108,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 6 (Jupyter: JAX + jaxtyping)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2828,8 +2930,10 @@ arrays of length 3 and <code>x4</code> of length 4. Then check your answer in a 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-2-jupyter-jax">Exercise 2 <em>(Jupyter: JAX)</em><a class="anchor-link" href="#exercise-2-jupyter-jax">¶</a></h2><p>Write <code>clip_negative(x)</code> with <code>if x.sum() &gt; 0:</code> and call it under <code>jit</code>. Read the error, then fix it twice,
-with <code>jnp.where</code> and with <code>lax.cond</code>. Which version evaluates both branches, and when does that matter?</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
+<p>Four traces: the cache key is the shape and dtype of every traced argument plus the value of every static one.
+<code>g(y3, 2)</code> reuses the trace of <code>g(x3, 2)</code> (only the values differ); a new shape, a new static value and a new
+dtype each trace again.</p>
 </div>
 </div>
 </div>
@@ -2852,9 +2956,15 @@ with <code>jnp.where</code> and with <code>lax.cond</code>. Which version evalua
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 1: the number of traces after each of the five calls</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">compile_count</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">compile_count</span><span class="o">.</span><span class="n">exercise_1_traces</span><span class="p">())</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-3"># Exercise 1: the number of traces after each of the five calls
+import compile_count
+
+print(compile_count.exercise_1_traces())</div>
 </div>
 </div>
 </div>
@@ -2867,9 +2977,8 @@ with <code>jnp.where</code> and with <code>lax.cond</code>. Which version evalua
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3-jupyter-jax-numpy">Exercise 3 <em>(Jupyter: JAX + NumPy)</em><a class="anchor-link" href="#exercise-3-jupyter-jax-numpy">¶</a></h2><p>Pad a list of variable-length index arrays to a fixed length with a sentinel equal to the array length, and
-gather with <code>x.at[idx].get(mode="fill", fill_value=0.0)</code>. What happens if the sentinel is <code>-1</code> instead? Relate
-the answer to why production code chooses a large out-of-bounds sentinel.</p>
+<h2 id="exercise-2-jupyter-jax">Exercise 2 <em>(Jupyter: JAX)</em><a class="anchor-link" href="#exercise-2-jupyter-jax">¶</a></h2><p>Write <code>clip_negative(x)</code> with <code>if x.sum() &gt; 0:</code> and call it under <code>jit</code>. Read the error, then fix it twice,
+with <code>jnp.where</code> and with <code>lax.cond</code>. Which version evaluates both branches, and when does that matter?</p>
 </div>
 </div>
 </div>
@@ -2907,9 +3016,10 @@ the answer to why production code chooses a large out-of-bounds sentinel.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4-jupyter-jax-matplotlib">Exercise 4 <em>(Jupyter: JAX + matplotlib)</em><a class="anchor-link" href="#exercise-4-jupyter-jax-matplotlib">¶</a></h2><p>Compute the LODF matrix of IEEE 118 in float32 and float64, and plot the absolute difference against
-<span class="arithmatex">\(|1-(\mathrm{PTDF}_{b,f_b}-\mathrm{PTDF}_{b,t_b})|\)</span>. Which outages lose the most accuracy in float32, and what
-does that say about near-bridges (Chapter 4)?</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
+<p><code>jnp.where</code> evaluates both branches and selects per element; <code>lax.cond</code> executes only the taken one. It matters
+for expensive branches, for NaN leaking into gradients (below), and for side effects; under <code>vmap</code> a <code>cond</code>
+becomes a <code>select_n</code> over both branches anyway.</p>
 </div>
 </div>
 </div>
@@ -2932,9 +3042,31 @@ does that say about near-bridges (Chapter 4)?</p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 2: the Python if eagerly and under jit, the two fixes, their gradients at -1, and cond under vmap</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">control_flow</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'eager Python if:'</span><span class="p">,</span> <span class="n">control_flow</span><span class="o">.</span><span class="n">clip_negative_python</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'under jit:'</span><span class="p">,</span> <span class="n">control_flow</span><span class="o">.</span><span class="n">error_under_jit</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'where under jit:'</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">control_flow</span><span class="o">.</span><span class="n">clip_negative_where</span><span class="p">)(</span><span class="n">x</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'cond under jit:'</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">control_flow</span><span class="o">.</span><span class="n">clip_negative_cond</span><span class="p">)(</span><span class="n">x</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'grad of safe_sqrt at -1, where:'</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">control_flow</span><span class="o">.</span><span class="n">safe_sqrt_where</span><span class="p">)(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'grad of safe_sqrt at -1, cond:'</span><span class="p">,</span> <span class="n">jax</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">control_flow</span><span class="o">.</span><span class="n">safe_sqrt_cond</span><span class="p">)(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">))</span>
+<span class="n">jaxpr</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">make_jaxpr</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">control_flow</span><span class="o">.</span><span class="n">clip_negative_cond</span><span class="p">))(</span><span class="n">x</span><span class="p">[</span><span class="kc">None</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'vmap of cond uses select_n:'</span><span class="p">,</span> <span class="s1">'select_n'</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">jaxpr</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-5"># Exercise 2: the Python if eagerly and under jit, the two fixes, their gradients at -1, and cond under vmap
+import control_flow
+
+x = jnp.array([-1.0, 2.0, -3.0, 5.0])
+print('eager Python if:', control_flow.clip_negative_python(x))
+print('under jit:', control_flow.error_under_jit(x))
+print('where under jit:', jax.jit(control_flow.clip_negative_where)(x))
+print('cond under jit:', jax.jit(control_flow.clip_negative_cond)(x))
+print('grad of safe_sqrt at -1, where:', jax.grad(control_flow.safe_sqrt_where)(-1.0))
+print('grad of safe_sqrt at -1, cond:', jax.grad(control_flow.safe_sqrt_cond)(-1.0))
+jaxpr = jax.make_jaxpr(jax.vmap(control_flow.clip_negative_cond))(x[None])
+print('vmap of cond uses select_n:', 'select_n' in str(jaxpr))</div>
 </div>
 </div>
 </div>
@@ -2947,9 +3079,9 @@ does that say about near-bridges (Chapter 4)?</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5-octave">Exercise 5 <em>(Octave)</em><a class="anchor-link" href="#exercise-5-octave">¶</a></h2><p>Implement N-1 screening of IEEE 118 twice in Octave: a <code>for</code> loop over outages, and one vectorized matrix
-expression. Compare run times. Which JAX transformation plays the role of your vectorized rewrite, and what
-does <code>jit</code> add on top? (Octave code goes in a <code>.m</code> file; note your timings and answer here.)</p>
+<h2 id="exercise-3-jupyter-jax-numpy">Exercise 3 <em>(Jupyter: JAX + NumPy)</em><a class="anchor-link" href="#exercise-3-jupyter-jax-numpy">¶</a></h2><p>Pad a list of variable-length index arrays to a fixed length with a sentinel equal to the array length, and
+gather with <code>x.at[idx].get(mode="fill", fill_value=0.0)</code>. What happens if the sentinel is <code>-1</code> instead? Relate
+the answer to why production code chooses a large out-of-bounds sentinel.</p>
 </div>
 </div>
 </div>
@@ -2987,10 +3119,9 @@ does <code>jit</code> add on top? (Octave code goes in a <code>.m</code> file; n
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-6-jupyter-jax-jaxtyping">Exercise 6 <em>(Jupyter: JAX + jaxtyping)</em><a class="anchor-link" href="#exercise-6-jupyter-jax-jaxtyping">¶</a></h2><p>Annotate <code>n1_flows</code> with <code>Float[Array, " n_branch n_bus"]</code>-style shapes, decorate it with
-<code>@jaxtyped(typechecker=beartype)</code>, and call it with a PTDF whose number of columns does not match the
-injection vector. What error do you get, and at which moment (tracing or execution)? jaxtyping and beartype
-are in the ToOp container, not in the course environment.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
+<p>JAX normalizes negative indices like NumPy, so a <code>-1</code> sentinel reads the last element and every padding slot
+silently adds it. A large out-of-bounds sentinel (ToOp's <code>int_max()</code>) is dropped by <code>mode="fill"</code>.</p>
 </div>
 </div>
 </div>
@@ -3013,9 +3144,253 @@ are in the ToOp container, not in the course environment.</p>
 </div>
 </clipboard-copy>
 </div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 3: the padded indices, the gathered values and the row sums with the two sentinels</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">control_flow</span>
+
+<span class="n">values</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">])</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span>
+<span class="k">for</span> <span class="nb">sentinel</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">control_flow</span><span class="o">.</span><span class="n">pad_indices</span><span class="p">(</span><span class="n">groups</span><span class="p">,</span> <span class="nb">sentinel</span><span class="o">=</span><span class="nb">sentinel</span><span class="p">)</span>
+    <span class="n">gathered</span> <span class="o">=</span> <span class="n">control_flow</span><span class="o">.</span><span class="n">gather_fill</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'sentinel </span><span class="si">{</span><span class="nb">sentinel</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">idx</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s1"> -&gt; </span><span class="si">{</span><span class="n">gathered</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s1">, row sums </span><span class="si">{</span><span class="n">gathered</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-7"># Exercise 3: the padded indices, the gathered values and the row sums with the two sentinels
+import control_flow
+
+values = jnp.array([10.0, 20.0, 30.0, 40.0])
+groups = [[0, 1, 2], [3], [1, 3]]
+for sentinel in (len(values), -1):
+    idx = control_flow.pad_indices(groups, sentinel=sentinel)
+    gathered = control_flow.gather_fill(values, idx)
+    print(f'sentinel {sentinel}: {idx.tolist()} -&gt; {gathered.tolist()}, row sums {gathered.sum(axis=1).tolist()}')</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-4-jupyter-jax-matplotlib">Exercise 4 <em>(Jupyter: JAX + matplotlib)</em><a class="anchor-link" href="#exercise-4-jupyter-jax-matplotlib">¶</a></h2><p>Compute the LODF matrix of IEEE 118 in float32 and float64, and plot the absolute difference against
+<span class="arithmatex">\(|1-(\mathrm{PTDF}_{b,f_b}-\mathrm{PTDF}_{b,t_b})|\)</span>. Which outages lose the most accuracy in float32, and what
+does that say about near-bridges (Chapter 4)?</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-7"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-8"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+<p>The float32 error grows as <span class="arithmatex">\(|1-(\mathrm{PTDF}_{b,f_b}-\mathrm{PTDF}_{b,t_b})|\)</span> shrinks: near-bridges amplify the
+round-off by <span class="arithmatex">\(1/|\text{denom}|\)</span>, a condition number set by the topology. That is why ToOp forces float64.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 4: the bridges of IEEE 118, the five smallest LODF denominators and the float32 error trend</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">lodf_precision</span>
+
+<span class="n">lodf_precision</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-9"># Exercise 4: the bridges of IEEE 118, the five smallest LODF denominators and the float32 error trend
+import lodf_precision
+
+lodf_precision.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5-octave">Exercise 5 <em>(Octave)</em><a class="anchor-link" href="#exercise-5-octave">¶</a></h2><p>Implement N-1 screening of IEEE 118 twice in Octave: a <code>for</code> loop over outages, and one vectorized matrix
+expression. Compare run times. Which JAX transformation plays the role of your vectorized rewrite, and what
+does <code>jit</code> add on top? (Octave code goes in a <code>.m</code> file; note your timings and answer here.)</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-10"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+<p>Octave does not run in this notebook: the solution is <code>n1_loop_vs_vec.m</code>, run with Octave and MATPOWER on the
+path (its <code>%!test</code> blocks run with <code>make test</code>, or <code>test-octave.yml</code> in CI). On IEEE 118 both versions give
+identical matrices; the loop takes 3.2–3.7 ms and the vectorized expression 0.4–0.5 ms, about 8 times faster.
+<code>jax.vmap</code> plays the role of the vectorized rewrite; <code>jit</code> adds compilation into one fused XLA program, without
+interpreter overhead and runnable unchanged on a GPU.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-6-jupyter-jax-jaxtyping">Exercise 6 <em>(Jupyter: JAX + jaxtyping)</em><a class="anchor-link" href="#exercise-6-jupyter-jax-jaxtyping">¶</a></h2><p>Annotate <code>n1_flows</code> with <code>Float[Array, " n_branch n_bus"]</code>-style shapes, decorate it with
+<code>@jaxtyped(typechecker=beartype)</code>, and call it with a PTDF whose number of columns does not match the
+injection vector. What error do you get, and at which moment (tracing or execution)?</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-11"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-6">Exercise 6 in solutions.md</a></p>
+<p>The mismatch raises <code>jaxtyping.TypeCheckError</code>, eagerly at call time and under <code>jit</code> while tracing (the tracers
+carry the shapes), never at execution: the check runs once per compilation.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=24">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-12">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 6: a valid call, then the mismatched PTDF eagerly and under jit</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shape_check</span>
+
+<span class="n">shape_check</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-12"># Exercise 6: a valid call, then the mismatched PTDF eagerly and under jit
+import shape_check
+
+shape_check.main()</div>
 </div>
 </div>
 </div>

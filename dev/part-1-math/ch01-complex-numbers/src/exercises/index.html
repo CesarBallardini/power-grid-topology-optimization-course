@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2002,6 +2053,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2012,6 +2080,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2819,8 +2904,7 @@ import complex_plane</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-2">Exercise 2<a class="anchor-link" href="#exercise-2">¶</a></h2><p>For <span class="arithmatex">\(z = -1 - j\)</span>, compare <span class="arithmatex">\(\arctan(y/x)\)</span> with <code>atan2(y, x)</code>. Which one gives the argument of <span class="arithmatex">\(z\)</span>, and why?
-<em>(Jupyter: <code>math.atan</code>, <code>math.atan2</code>)</em> <em>Hint:</em> one returns <span class="arithmatex">\(45^\circ\)</span>, the other <span class="arithmatex">\(-135^\circ\)</span>.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
 </div>
 </div>
 </div>
@@ -2843,18 +2927,32 @@ import complex_plane</div>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">atan</span><span class="p">(</span><span class="n">y</span> <span class="o">/</span> <span class="n">x</span><span class="p">)),</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)))</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># The quotient in rectangular form, then its modulus and argument in degrees</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">complex_plane</span><span class="o">.</span><span class="n">exercise1</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">complex_plane</span><span class="o">.</span><span class="n">polar_deg</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-4">x, y = -1, -1
-print(math.degrees(math.atan(y / x)), math.degrees(math.atan2(y, x)))</div>
+<div class="clipboard-copy-txt" id="cell-4"># The quotient in rectangular form, then its modulus and argument in degrees
+z = complex_plane.exercise1()
+print(z, complex_plane.polar_deg(z))</div>
 </div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-2">Exercise 2<a class="anchor-link" href="#exercise-2">¶</a></h2><p>For <span class="arithmatex">\(z = -1 - j\)</span>, compare <span class="arithmatex">\(\arctan(y/x)\)</span> with <code>atan2(y, x)</code>. Which one gives the argument of <span class="arithmatex">\(z\)</span>, and why?
+<em>(Jupyter: <code>math.atan</code>, <code>math.atan2</code>)</em> <em>Hint:</em> one returns <span class="arithmatex">\(45^\circ\)</span>, the other <span class="arithmatex">\(-135^\circ\)</span>.</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2872,23 +2970,13 @@ print(math.degrees(math.atan(y / x)), math.degrees(math.atan2(y, x)))</div>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">atan</span><span class="p">(</span><span class="n">y</span> <span class="o">/</span> <span class="n">x</span><span class="p">)),</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-5">x, y = -1, -1
+print(math.degrees(math.atan(y / x)), math.degrees(math.atan2(y, x)))</div>
 </div>
 </div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3">Exercise 3<a class="anchor-link" href="#exercise-3">¶</a></h2><p>Show that <span class="arithmatex">\(1 + a + a^2 = 0\)</span> for <span class="arithmatex">\(a = e^{j2\pi/3}\)</span>, first geometrically in GeoGebra (vector sum of the three
-arrows), then algebraically. <em>(GeoGebra)</em></p>
 </div>
 </div>
 </div>
@@ -2926,11 +3014,8 @@ arrows), then algebraically. <em>(GeoGebra)</em></p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4">Exercise 4<a class="anchor-link" href="#exercise-4">¶</a></h2><p>A transformer adds a voltage <span class="arithmatex">\(\Delta u = V_n \cdot n \cdot s/100\)</span> at step angle <span class="arithmatex">\(\varphi\)</span> to its nominal voltage
-<span class="arithmatex">\(V_n\)</span>, where <span class="arithmatex">\(n\)</span> is the number of tap steps from neutral and <span class="arithmatex">\(s\)</span> the step in percent. Show that the resulting
-phase shift is <span class="arithmatex">\(\arg\left(1 + \frac{\Delta u}{V_n} e^{j\varphi}\right) = \operatorname{atan2}(\Delta u \sin\varphi,\
-V_n + \Delta u \cos\varphi)\)</span>. Evaluate it for <span class="arithmatex">\(V_n = 400\)</span> kV, <span class="arithmatex">\(n = 5\)</span>, <span class="arithmatex">\(s = 1\%\)</span> and <span class="arithmatex">\(\varphi = 90^\circ\)</span> and
-<span class="arithmatex">\(60^\circ\)</span>. <em>(Pen and paper, check in Octave or Python)</em> <em>Answer:</em> <span class="arithmatex">\(2.86^\circ\)</span> and <span class="arithmatex">\(2.42^\circ\)</span>.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
+<p><code>atan2(y, x)</code> gives the argument, <span class="arithmatex">\(-135°\)</span>: <span class="arithmatex">\(-1 - j\)</span> is in the third quadrant, and <code>atan(y / x)</code> loses the signs of <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span>, answering <span class="arithmatex">\(45°\)</span> (the opposite vector <span class="arithmatex">\(1 + j\)</span>).</p>
 </div>
 </div>
 </div>
@@ -2953,9 +3038,11 @@ V_n + \Delta u \cos\varphi)\)</span>. Evaluate it for <span class="arithmatex">\
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># atan(y / x) and atan2(y, x) in degrees for z = -1 - j</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">complex_plane</span><span class="o">.</span><span class="n">atan_vs_atan2</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">1</span><span class="n">j</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-7"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-7"># atan(y / x) and atan2(y, x) in degrees for z = -1 - j
+print(complex_plane.atan_vs_atan2(-1 - 1j))</div>
 </div>
 </div>
 </div>
@@ -2968,8 +3055,8 @@ V_n + \Delta u \cos\varphi)\)</span>. Evaluate it for <span class="arithmatex">\
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5">Exercise 5<a class="anchor-link" href="#exercise-5">¶</a></h2><p>Draw a rotating phasor in GeoGebra: sliders <code>t</code> and <code>ω</code>, point <code>u = cos(ω t) + i sin(ω t)</code>, and the point
-<code>(t, x(u))</code> with trace on. Which familiar function do you get, and what is the role of <span class="arithmatex">\(\omega\)</span>? <em>(GeoGebra)</em></p>
+<h2 id="exercise-3">Exercise 3<a class="anchor-link" href="#exercise-3">¶</a></h2><p>Show that <span class="arithmatex">\(1 + a + a^2 = 0\)</span> for <span class="arithmatex">\(a = e^{j2\pi/3}\)</span>, first geometrically in GeoGebra (vector sum of the three
+arrows), then algebraically. <em>(GeoGebra)</em></p>
 </div>
 </div>
 </div>
@@ -2995,6 +3082,215 @@ V_n + \Delta u \cos\varphi)\)</span>. Evaluate it for <span class="arithmatex">\
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-8"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
+<p>Geometrically, <span class="arithmatex">\(1\)</span>, <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(a^2\)</span> are three unit arrows <span class="arithmatex">\(120°\)</span> apart that close an equilateral triangle head to tail. Algebraically, <span class="arithmatex">\(a^3 = 1\)</span> and <span class="arithmatex">\(a \ne 1\)</span>, so <span class="arithmatex">\(a\)</span> is a root of <span class="arithmatex">\(z^2 + z + 1\)</span>, the other factor of <span class="arithmatex">\(z^3 - 1 = (z - 1)(z^2 + z + 1)\)</span>.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># 1 + a + a^2 for a = exp(j 2 pi / 3): zero to double precision</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">complex_plane</span><span class="o">.</span><span class="n">roots_of_unity</span><span class="p">(</span><span class="mi">3</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s1">.2e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-9"># 1 + a + a^2 for a = exp(j 2 pi / 3): zero to double precision
+a = complex_plane.roots_of_unity(3)[1]
+print(f'{1 + a + a**2:.2e}')</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-4">Exercise 4<a class="anchor-link" href="#exercise-4">¶</a></h2><p>A transformer adds a voltage <span class="arithmatex">\(\Delta u = V_n \cdot n \cdot s/100\)</span> at step angle <span class="arithmatex">\(\varphi\)</span> to its nominal voltage
+<span class="arithmatex">\(V_n\)</span>, where <span class="arithmatex">\(n\)</span> is the number of tap steps from neutral and <span class="arithmatex">\(s\)</span> the step in percent. Show that the resulting
+phase shift is <span class="arithmatex">\(\arg\left(1 + \frac{\Delta u}{V_n} e^{j\varphi}\right) = \operatorname{atan2}(\Delta u \sin\varphi,\
+V_n + \Delta u \cos\varphi)\)</span>. Evaluate it for <span class="arithmatex">\(V_n = 400\)</span> kV, <span class="arithmatex">\(n = 5\)</span>, <span class="arithmatex">\(s = 1\%\)</span> and <span class="arithmatex">\(\varphi = 90^\circ\)</span> and
+<span class="arithmatex">\(60^\circ\)</span>. <em>(Pen and paper, check in Octave or Python)</em> <em>Answer:</em> <span class="arithmatex">\(2.86^\circ\)</span> and <span class="arithmatex">\(2.42^\circ\)</span>.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-10"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Phase shift in degrees, as arg(...) and as atan2(...), for Vn = 400 kV, n = 5, s = 1 %</span>
+<span class="k">for</span> <span class="n">phi</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">60</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="n">complex_plane</span><span class="o">.</span><span class="n">tap_phase_shift</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">phi</span><span class="p">))</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-11"># Phase shift in degrees, as arg(...) and as atan2(...), for Vn = 400 kV, n = 5, s = 1 %
+for phi in (90, 60):
+    print(phi, complex_plane.tap_phase_shift(400, 5, 1, phi))</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5">Exercise 5<a class="anchor-link" href="#exercise-5">¶</a></h2><p>Draw a rotating phasor in GeoGebra: sliders <code>t</code> and <code>ω</code>, point <code>u = cos(ω t) + i sin(ω t)</code>, and the point
+<code>(t, x(u))</code> with trace on. Which familiar function do you get, and what is the role of <span class="arithmatex">\(\omega\)</span>? <em>(GeoGebra)</em></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-12">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-12"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+<p>The trace is a <strong>cosine</strong>, <span class="arithmatex">\(\cos(\omega t)\)</span>, the projection of the rotating unit phasor on the real axis. <span class="arithmatex">\(\omega\)</span> is the angular speed: the curve repeats every <span class="arithmatex">\(T = 2\pi/\omega\)</span>, a frequency <span class="arithmatex">\(f = \omega / 2\pi\)</span>.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-13">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Re u = cos(omega t) for omega = 2 pi at t = 0, 0.125, 0.25, 0.5</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.125</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">complex_plane</span><span class="o">.</span><span class="n">rotating_phasor</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">t</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-13"># Re u = cos(omega t) for omega = 2 pi at t = 0, 0.125, 0.25, 0.5
+for t in (0, 0.125, 0.25, 0.5):
+    print(t, round(complex_plane.rotating_phasor(2 * math.pi, t)[1], 4))</div>
 </div>
 </div>
 </div>

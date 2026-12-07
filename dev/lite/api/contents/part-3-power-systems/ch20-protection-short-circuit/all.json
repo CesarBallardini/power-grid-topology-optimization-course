@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-10-16T18:14:53.682902Z",
+      "created": "2026-12-07T13:00:24.184310Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-10-16T18:14:53.682902Z",
+      "last_modified": "2026-12-07T13:00:24.184310Z",
       "mimetype": null,
       "name": "src",
       "path": "part-3-power-systems/ch20-protection-short-circuit/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-10-16T18:14:53.681744Z",
+  "created": "2026-12-07T13:00:24.180256Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-10-16T18:14:53.681744Z",
+  "last_modified": "2026-12-07T13:00:24.180256Z",
   "mimetype": null,
   "name": "ch20-protection-short-circuit",
   "path": "part-3-power-systems/ch20-protection-short-circuit",

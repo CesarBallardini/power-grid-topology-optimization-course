@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1 (Jupyter: pandas)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2 (Jupyter: h5py + NumPy)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3 (Hydra)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2001,6 +2052,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 4 (tyro)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2013,6 +2081,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 5 (Docker)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2023,6 +2108,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2802,9 +2904,11 @@ Exercises 1 to 4 need ToOp's interpreter for the ToOp parts; the modules next to
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-2-jupyter-h5py-numpy">Exercise 2 (Jupyter: h5py + NumPy)<a class="anchor-link" href="#exercise-2-jupyter-h5py-numpy">¶</a></h2><p>Load <code>static_information.hdf5</code> twice: with h5py directly and with <code>load_static_information</code> from
-<code>dc_solver/jax/inputs.py</code>. List which datasets map to which <code>DynamicInformation</code> fields, and which <code>SolverConfig</code>
-values are stored as HDF5 attributes (<code>file.attrs</code>) instead.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
+<p><code>poll_results_topic</code> deletes the count of every optimization whose stop message arrived in the same batch, so a
+DC run that started, pushed and stopped within one <code>consume</code> gives <code>added={}</code> although its rows are stored. Had
+the DC run not finished, the same call would return the count. With ToOp, <code>fake_pipeline_toop.py</code> prints
+<code>added={} finished=['lab34']; rows stored 4</code>; the miniature below shows the same three cases without ToOp.</p>
 </div>
 </div>
 </div>
@@ -2827,9 +2931,11 @@ values are stored as HDF5 attributes (<code>file.attrs</code>) instead.</p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 1: poll results with and without the stop message, a replay, the scrub and an empty consumer</span>
+<span class="n">mini_pipeline</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3"># your work here</div>
+<div class="clipboard-copy-txt" id="cell-3"># Exercise 1: poll results with and without the stop message, a replay, the scrub and an empty consumer
+mini_pipeline.main()</div>
 </div>
 </div>
 </div>
@@ -2842,11 +2948,9 @@ values are stored as HDF5 attributes (<code>file.attrs</code>) instead.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3-hydra">Exercise 3 (Hydra)<a class="anchor-link" href="#exercise-3-hydra">¶</a></h2><p>Following <code>docs/benchmark.md</code>, run a multirun on <code>grid=config_grid_node_breaker</code> over two values of
-<code>ga_config.runtime_seconds</code> and two values of a parameter that really exists in <code>BatchedMEParameters</code> (the page's
-<code>ga_config.split_subs=2,5</code> is not a field; its config folder is <code>toop-engine-benchmark/configs/</code> and the script is
-<code>assess_benchmarks.py</code>), then aggregate the results with <code>assess_benchmarks</code>. Draw the directory tree Hydra
-creates and explain how you would make the sweep reproducible.</p>
+<h2 id="exercise-2-jupyter-h5py-numpy">Exercise 2 (Jupyter: h5py + NumPy)<a class="anchor-link" href="#exercise-2-jupyter-h5py-numpy">¶</a></h2><p>Load <code>static_information.hdf5</code> twice: with h5py directly and with <code>load_static_information</code> from
+<code>dc_solver/jax/inputs.py</code>. List which datasets map to which <code>DynamicInformation</code> fields, and which <code>SolverConfig</code>
+values are stored as HDF5 attributes (<code>file.attrs</code>) instead.</p>
 </div>
 </div>
 </div>
@@ -2884,14 +2988,32 @@ creates and explain how you would make the sweep reproducible.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4-tyro">Exercise 4 (tyro)<a class="anchor-link" href="#exercise-4-tyro">¶</a></h2><p>Run <code>uv run python -m toop_engine_topology_optimizer.dc.main --help</code> and map five command-line flags to fields
-of <code>CLIArgs</code> in <code>optimizer/dc/main.py</code> (for example inside <code>ga_config</code> and <code>lf_config</code>). How does tyro turn a
-nested Pydantic model into flags?</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
+<p>This one needs ToOp: <code>folder_contract_toop.py</code>, with ToOp's interpreter. Of the 36 datasets of case57's
+<code>static_information.hdf5</code>, 20 are <code>DynamicInformation</code> fields of the same name, 7 prefixed <code>action_set_</code> are the
+fields of its <code>action_set</code>, 6 are built into <code>branch_limits</code> at load time and 5 are <code>SolverConfig</code> values stored
+as datasets. The 14 attributes are the other <code>SolverConfig</code> scalars (12) and two pieces of file metadata: the
+static part of the cache key, anything that changes a compiled shape.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-3-hydra">Exercise 3 (Hydra)<a class="anchor-link" href="#exercise-3-hydra">¶</a></h2><p>Following <code>docs/benchmark.md</code>, run a multirun on <code>grid=config_grid_node_breaker</code> over two values of
+<code>ga_config.runtime_seconds</code> and two values of a parameter that really exists in <code>BatchedMEParameters</code> (the page's
+<code>ga_config.split_subs=2,5</code> is not a field; its config folder is <code>toop-engine-benchmark/configs/</code> and the script is
+<code>assess_benchmarks.py</code>), then aggregate the results with <code>assess_benchmarks</code>. Draw the directory tree Hydra
+creates and explain how you would make the sweep reproducible.</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2918,22 +3040,37 @@ nested Pydantic model into flags?</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5-docker">Exercise 5 (Docker)<a class="anchor-link" href="#exercise-5-docker">¶</a></h2><p>Using the <code>docker run</code> form from ToOp's <code>docker/README.md</code> (course fork), start the CPU image once with
-<code>--shm-size=64m</code> and once with <code>--shm-size=2gb</code>, and in each run
-<code>uv run pytest packages/contingency_analysis_pkg/tests/pandapower/test_contingency_analysis_pandapower.py -q</code>
-(these tests start Ray). Compare the outcomes and failure signatures, and explain why a small <code>/dev/shm</code> is not
-reported as "out of shared memory".</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
+<p>This one needs ToOp: <code>hydra_sweep_toop.py</code>, with ToOp's interpreter. The sweep over <code>runtime_seconds=4,8</code> and
+<code>n_worst_contingencies=1,2</code> creates <code>multirun/&lt;date&gt;/&lt;time&gt;/</code> with <code>multirun.yaml</code> and one folder per job
+(<code>0/</code> to <code>3/</code>, each with <code>.hydra/config.yaml</code> and <code>overrides.yaml</code>); all four reach <code>max_fitness = -43.345</code>, and
+at <code>ba1874e</code> every job then fails in the AC stage (<code>Missing key critical_va_diff_degree</code>), so
+<code>assess_benchmarks</code> finds nothing to aggregate. For reproducibility: sweep <code>random_seed</code> explicitly, state the
+budget in iterations, record the ToOp commit and lock file, and name <code>hydra.sweep.dir</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-4-tyro">Exercise 4 (tyro)<a class="anchor-link" href="#exercise-4-tyro">¶</a></h2><p>Run <code>uv run python -m toop_engine_topology_optimizer.dc.main --help</code> and map five command-line flags to fields
+of <code>CLIArgs</code> in <code>optimizer/dc/main.py</code> (for example inside <code>ga_config</code> and <code>lf_config</code>). How does tyro turn a
+nested Pydantic model into flags?</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=11">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2960,20 +3097,38 @@ reported as "out of shared memory".</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-6">Exercise 6<a class="anchor-link" href="#exercise-6">¶</a></h2><p>Draw a C4 container diagram of a deployment where the DC worker runs on a GPU node and three AC workers run on
-CPU nodes. Mark which state is in Kafka, which on the shared file system, and which only in a worker's SQLite
-memory, and propose what must change so that an AC worker can be restarted without losing work.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+<p>This one needs ToOp: <code>tyro_flags_toop.py</code>, with ToOp's interpreter. Examples: <code>--ga-config.runtime-seconds</code> →
+<code>BatchedMEParameters.runtime_seconds</code> (60), <code>--ga-config.random-seed</code> → <code>random_seed</code> (42),
+<code>--lf-config.max-num-splits</code> → <code>LoadflowSolverParameters.max_num_splits</code> (4), <code>--lf-config.batch-size</code> (8),
+<code>--double-limits</code> → <code>CLIArgs.double_limits</code>. tyro turns a field whose type is a Pydantic model into a group of
+flags <code>--&lt;field&gt;.&lt;subfield&gt;</code> (underscores as dashes), with the field docstrings as help and the Pydantic defaults.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5-docker">Exercise 5 (Docker)<a class="anchor-link" href="#exercise-5-docker">¶</a></h2><p>Using the <code>docker run</code> form from ToOp's <code>docker/README.md</code> (course fork), start the CPU image once with
+<code>--shm-size=64m</code> and once with <code>--shm-size=2gb</code>, and in each run
+<code>uv run pytest packages/contingency_analysis_pkg/tests/pandapower/test_contingency_analysis_pandapower.py -q</code>
+(these tests start Ray). Compare the outcomes and failure signatures, and explain why a small <code>/dev/shm</code> is not
+reported as "out of shared memory".</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=13">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=16">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2996,6 +3151,77 @@ memory, and propose what must change so that an AC worker can be restarted witho
 <div class="clipboard-copy-txt" id="cell-7"># your work here</div>
 </div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+<p>This one needs Docker: <code>shm_fill.py</code> and <code>ray_store_toop.py</code> run inside the container. The tests pass with both
+<code>--shm-size</code> values (14 passed, 1 skipped). Ray falls back to a disk-backed object store under <code>/tmp/ray</code> with a
+performance warning that pytest hides, and a write past the end of <code>/dev/shm</code> kills the writer with <code>SIGBUS</code>
+(return code −7), with no exception: a small <code>/dev/shm</code> never shows up as "out of shared memory".</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-6">Exercise 6<a class="anchor-link" href="#exercise-6">¶</a></h2><p>Draw a C4 container diagram of a deployment where the DC worker runs on a GPU node and three AC workers run on
+CPU nodes. Mark which state is in Kafka, which on the shared file system, and which only in a worker's SQLite
+memory, and propose what must change so that an AC worker can be restarted without losing work.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-8"># your work here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-6">Exercise 6 in solutions.md</a></p>
+<p>Kafka holds every command and result, durable and replayable; the shared file system holds the processed grid
+folder and the AC load-flow results; only worker memory holds the DC repertoire and each AC worker's SQLite
+tables. To restart an AC worker without losing work: move its store out of the process (a file on the shared
+file system or PostgreSQL), commit Kafka offsets only after the row is stored, rebuild the lineage from the
+<code>results</code> topic, and checkpoint the optimization in progress.</p>
 </div>
 </div>
 </div>

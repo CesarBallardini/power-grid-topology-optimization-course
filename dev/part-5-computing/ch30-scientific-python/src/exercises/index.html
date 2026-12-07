@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1 (Jupyter: NumPy + pytest)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2 (Jupyter: NumPy + matplotlib)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3 (Jupyter: pypowsybl + pandas + matplotlib)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2001,6 +2052,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 4 (Jupyter: pandas + Polars)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2013,6 +2081,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 5 (git)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2023,6 +2108,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 6 (ToOp container)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2809,9 +2911,10 @@ test that checks each row sums to zero for three small graphs. Run it with <code
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-2-jupyter-numpy-matplotlib">Exercise 2 <em>(Jupyter: NumPy + matplotlib)</em><a class="anchor-link" href="#exercise-2-jupyter-numpy-matplotlib">¶</a></h2><p>Build a random 200×200 sparse symmetric matrix with SciPy, solve a linear system with
-<code>scipy.sparse.linalg.spsolve</code> and with dense <code>numpy.linalg.solve</code>, and plot the run time of both against
-matrix size.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
+<p>Each row has one <span class="arithmatex">\(+1\)</span> and one <span class="arithmatex">\(-1\)</span>, so it sums to zero, and <span class="arithmatex">\(A^\top A\)</span> is the Laplacian, with the degree
+sequence <span class="arithmatex">\((2, 3, 3, 2)\)</span> on its diagonal for the four-bus grid. The parametrized test is <code>test_incidence.py</code>:
+<code>uv run --frozen pytest docs/part-5-computing/ch30-scientific-python/src/test_incidence.py</code> reports 5 passed.</p>
 </div>
 </div>
 </div>
@@ -2834,9 +2937,11 @@ matrix size.</p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 1: the incidence matrix of the four-bus, five-branch grid, its row sums and its Laplacian</span>
+<span class="n">incidence</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-3"># Exercise 1: the incidence matrix of the four-bus, five-branch grid, its row sums and its Laplacian
+incidence.main()</div>
 </div>
 </div>
 </div>
@@ -2849,8 +2954,9 @@ matrix size.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3-jupyter-pypowsybl-pandas-matplotlib">Exercise 3 <em>(Jupyter: pypowsybl + pandas + matplotlib)</em><a class="anchor-link" href="#exercise-3-jupyter-pypowsybl-pandas-matplotlib">¶</a></h2><p>Load <code>pypowsybl.network.create_ieee14()</code>, run an AC load flow, and plot active power <code>p1</code> of every line as a
-bar chart sorted by magnitude. Repeat with <code>run_dc</code> and put both series in one figure.</p>
+<h2 id="exercise-2-jupyter-numpy-matplotlib">Exercise 2 <em>(Jupyter: NumPy + matplotlib)</em><a class="anchor-link" href="#exercise-2-jupyter-numpy-matplotlib">¶</a></h2><p>Build a random 200×200 sparse symmetric matrix with SciPy, solve a linear system with
+<code>scipy.sparse.linalg.spsolve</code> and with dense <code>numpy.linalg.solve</code>, and plot the run time of both against
+matrix size.</p>
 </div>
 </div>
 </div>
@@ -2888,9 +2994,11 @@ bar chart sorted by magnitude. Repeat with <code>run_dc</code> and put both seri
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4-jupyter-pandas-polars">Exercise 4 <em>(Jupyter: pandas + Polars)</em><a class="anchor-link" href="#exercise-4-jupyter-pandas-polars">¶</a></h2><p>Convert <code>net.res_line</code> of pandapower's <code>case57</code> to Polars, keep lines with <code>loading_percent</code> above the median,
-and compute the mean loading grouped by <code>from_bus</code>. Write the same query in pandas and compare the code.
-(Polars is in the ToOp container, not in the course environment.)</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
+<p>On random sparse matrices the LU factors fill in, so the dense solver overtakes <code>spsolve</code> near
+<span class="arithmatex">\(n \approx 2000\)</span>–3000; grid matrices are close to planar and stay sparse. The cell below times three sizes to
+stay short; <code>solutions.md</code> quotes the full run up to <span class="arithmatex">\(n = 3200\)</span> (<code>sparse_vs_dense.main()</code>), and timings vary
+with the machine.</p>
 </div>
 </div>
 </div>
@@ -2913,9 +3021,23 @@ and compute the mean loading grouped by <code>from_bus</code>. Write the same qu
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 2: the n = 200 check, then the best-of-three run times of both solvers for three sizes</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="n">sparse_vs_dense</span><span class="o">.</span><span class="n">random_symmetric</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">x_sparse</span><span class="p">,</span> <span class="n">x_dense</span> <span class="o">=</span> <span class="n">sparse_vs_dense</span><span class="o">.</span><span class="n">solve_both</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">200</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'n = 200: </span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">nnz</span><span class="si">}</span><span class="s1"> nonzeros, max |x_sparse - x_dense| = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x_sparse</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x_dense</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s1">.1e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">t_sparse</span><span class="p">,</span> <span class="n">t_dense</span> <span class="ow">in</span> <span class="n">sparse_vs_dense</span><span class="o">.</span><span class="n">timings</span><span class="p">((</span><span class="mi">200</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">800</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'n = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">: spsolve </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t_sparse</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> ms, dense </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t_dense</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> ms, ratio </span><span class="si">{</span><span class="n">t_dense</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">t_sparse</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-5"># Exercise 2: the n = 200 check, then the best-of-three run times of both solvers for three sizes
+import numpy as np
+
+a = sparse_vs_dense.random_symmetric(200)
+x_sparse, x_dense = sparse_vs_dense.solve_both(a, np.ones(200))
+print(f'n = 200: {a.nnz} nonzeros, max |x_sparse - x_dense| = {np.abs(x_sparse - x_dense).max():.1e}')
+for n, t_sparse, t_dense in sparse_vs_dense.timings((200, 400, 800)):
+    print(f'n = {n}: spsolve {1e3 * t_sparse:.2f} ms, dense {1e3 * t_dense:.2f} ms, ratio {t_dense / t_sparse:.1f}')</div>
 </div>
 </div>
 </div>
@@ -2928,10 +3050,8 @@ and compute the mean loading grouped by <code>from_bus</code>. Write the same qu
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5-git">Exercise 5 <em>(git)</em><a class="anchor-link" href="#exercise-5-git">¶</a></h2><p>Create a repository, make three commits whose messages follow Conventional Commits (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>),
-install one pre-commit hook (for example <code>trailing-whitespace</code>), and show a commit it rejects. Which title
-would ToOp's <code>validate_pr_title.yaml</code> reject: <code>Fix/some slug</code>, <code>fix: handle empty action set</code>, or
-<code>update docs</code>? Paste your shell session as a comment or Markdown.</p>
+<h2 id="exercise-3-jupyter-pypowsybl-pandas-matplotlib">Exercise 3 <em>(Jupyter: pypowsybl + pandas + matplotlib)</em><a class="anchor-link" href="#exercise-3-jupyter-pypowsybl-pandas-matplotlib">¶</a></h2><p>Load <code>pypowsybl.network.create_ieee14()</code>, run an AC load flow, and plot active power <code>p1</code> of every line as a
+bar chart sorted by magnitude. Repeat with <code>run_dc</code> and put both series in one figure.</p>
 </div>
 </div>
 </div>
@@ -2969,13 +3089,30 @@ would ToOp's <code>validate_pr_title.yaml</code> reject: <code>Fix/some slug</co
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-6-toop-container">Exercise 6 <em>(ToOp container)</em><a class="anchor-link" href="#exercise-6-toop-container">¶</a></h2><p>Inside the container run <code>which python</code> and <code>uv run which python</code>, then <code>docker compose down</code> and <code>up -d</code>
-again. Which state survives the restart and why (named volume vs container layer)?</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
+<p>pypowsybl does not run in the browser, so this solution is not a cell here: run
+<code>uv run --frozen python docs/part-5-computing/ch30-scientific-python/src/ieee14_flows.py</code> (module
+<code>ieee14_flows.py</code>, functions <code>line_flows()</code> and <code>bar_chart()</code>). Both load flows converge; the most loaded line is
+L1-2-1 with 156.88 MW (AC) and 153.45 MW (DC), the largest AC–DC gap is 3.43 MW on that line and the mean gap
+1.06 MW. The DC flows leaving the slack are a little smaller because the AC solution also carries the losses.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=13">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-4-jupyter-pandas-polars">Exercise 4 <em>(Jupyter: pandas + Polars)</em><a class="anchor-link" href="#exercise-4-jupyter-pandas-polars">¶</a></h2><p>Convert <code>net.res_line</code> of pandapower's <code>case57</code> to Polars, keep lines with <code>loading_percent</code> above the median,
+and compute the mean loading grouped by <code>from_bus</code>. Write the same query in pandas and compare the code.
+(Polars is in the ToOp container, not in the course environment.)</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=13">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2998,6 +3135,130 @@ again. Which state survives the restart and why (named volume vs container layer
 <div class="clipboard-copy-txt" id="cell-7"># your answer here</div>
 </div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+<p><code>loading_query.py</code> imports Polars, which does not run in the browser, so this solution is not a cell here: run
+<code>uv run --frozen python docs/part-5-computing/ch30-scientific-python/src/loading_query.py</code> for the pandas query
+(and the Polars one, where Polars is installed). Of the 63 lines, 31 are above the median loading of 0.17 %;
+they leave from 23 buses, the highest means from bus 7 (1.78 %), 0 (1.13 %), 1 (0.99 %), 6 (0.84 %) and
+13 (0.67 %). Polars builds one lazy chain that runs at <code>collect()</code> and needs an explicit <code>sort</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5-git">Exercise 5 <em>(git)</em><a class="anchor-link" href="#exercise-5-git">¶</a></h2><p>Create a repository, make three commits whose messages follow Conventional Commits (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>),
+install one pre-commit hook (for example <code>trailing-whitespace</code>), and show a commit it rejects. Which title
+would ToOp's <code>validate_pr_title.yaml</code> reject: <code>Fix/some slug</code>, <code>fix: handle empty action set</code>, or
+<code>update docs</code>? Paste your shell session as a comment or Markdown.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-8"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+<p>The <code>trailing-whitespace</code> hook strips the spaces and fails the commit; staging the fixed file lets it through.
+Of the three titles, <code>commitizen check</code> accepts only <code>fix: handle empty action set</code>: <code>Fix/some slug</code> (GitHub's
+default for a multi-commit branch <code>fix/some-slug</code>) and <code>update docs</code> have no type and colon.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-6-toop-container">Exercise 6 <em>(ToOp container)</em><a class="anchor-link" href="#exercise-6-toop-container">¶</a></h2><p>Inside the container run <code>which python</code> and <code>uv run which python</code>, then <code>docker compose down</code> and <code>up -d</code>
+again. Which state survives the restart and why (named volume vs container layer)?</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-9"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-6">Exercise 6 in solutions.md</a></p>
+<p>Both commands print <code>/opt/venv/bin/python</code>. After <code>docker compose down</code> and <code>up -d</code>, <code>/opt/venv</code> survives (the
+named volume <code>toop-venv</code>) and <code>/app</code> survives (a bind mount); anything written elsewhere lived in the container's
+writable layer and is gone. State you want to keep goes in a volume or a bind mount.</p>
 </div>
 </div>
 </div>

@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2001,6 +2052,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2013,6 +2081,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2023,6 +2108,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2817,8 +2919,7 @@ grid = load_case14()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-2">Exercise 2<a class="anchor-link" href="#exercise-2">¶</a></h2><p><em>(Jupyter: NumPy)</em> Verify the Woodbury update on IEEE 118 for 1, 2 and 3 simultaneous susceptance changes,
-and time it against recomputing the PTDF. At what <span class="arithmatex">\(k\)</span> does recomputation win?</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
 </div>
 </div>
 </div>
@@ -2841,9 +2942,13 @@ and time it against recomputing the PTDF. At what <span class="arithmatex">\(k\)
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 1: MODF checks on IEEE 14; the last three lines are the cut set {L1-2, L1-5}</span>
+<span class="c1"># (det of I - H_OO, 1 - h_kk of each branch, column sums of H_OO)</span>
+<span class="n">modf</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3"># your work here</div>
+<div class="clipboard-copy-txt" id="cell-3"># Exercise 1: MODF checks on IEEE 14; the last three lines are the cut set {L1-2, L1-5}
+# (det of I - H_OO, 1 - h_kk of each branch, column sums of H_OO)
+modf.main()</div>
 </div>
 </div>
 </div>
@@ -2856,8 +2961,8 @@ and time it against recomputing the PTDF. At what <span class="arithmatex">\(k\)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3">Exercise 3<a class="anchor-link" href="#exercise-3">¶</a></h2><p>Derive <span class="arithmatex">\(\beta = H'_{:,i} - H'_{:,b}\)</span> from the "inject the coupler flow" argument, and use it to show that the
-bus-A branches' <span class="arithmatex">\(\beta\)</span> entries, oriented out of bus A, sum to one.</p>
+<h2 id="exercise-2">Exercise 2<a class="anchor-link" href="#exercise-2">¶</a></h2><p><em>(Jupyter: NumPy)</em> Verify the Woodbury update on IEEE 118 for 1, 2 and 3 simultaneous susceptance changes,
+and time it against recomputing the PTDF. At what <span class="arithmatex">\(k\)</span> does recomputation win?</p>
 </div>
 </div>
 </div>
@@ -2895,9 +3000,7 @@ bus-A branches' <span class="arithmatex">\(\beta\)</span> entries, oriented out 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4">Exercise 4<a class="anchor-link" href="#exercise-4">¶</a></h2><p><em>(Jupyter: NumPy + matplotlib)</em> For every admissible two-way split of one IEEE 14 station, plot the
-cross-coupler flow <span class="arithmatex">\(|c|\)</span> against the maximum post-split loading. Relate the plot to ToOp's <code>cross_coupler_flow</code>
-penalty (<code>docs/topology_optimizer/metrics.md</code>).</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
 </div>
 </div>
 </div>
@@ -2920,9 +3023,13 @@ penalty (<code>docs/topology_optimizer/metrics.md</code>).</p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 2: Woodbury error on IEEE 118 for k = 1, 2, 3, and Woodbury vs recomputation times</span>
+<span class="c1"># (a few seconds; the times depend on the machine)</span>
+<span class="n">woodbury_timing</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5"># your work here</div>
+<div class="clipboard-copy-txt" id="cell-5"># Exercise 2: Woodbury error on IEEE 118 for k = 1, 2, 3, and Woodbury vs recomputation times
+# (a few seconds; the times depend on the machine)
+woodbury_timing.main()</div>
 </div>
 </div>
 </div>
@@ -2935,9 +3042,8 @@ penalty (<code>docs/topology_optimizer/metrics.md</code>).</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5">Exercise 5<a class="anchor-link" href="#exercise-5">¶</a></h2><p>Count floating-point operations for: one BSDF update, one <span class="arithmatex">\(k\)</span>-outage MODF, the LODF matrix for <span class="arithmatex">\(n_f\)</span> N-1
-cases, and the N-1 flow matrix for <span class="arithmatex">\(T\)</span> timesteps. Explain which of them are embarrassingly parallel over a
-batch of topologies.</p>
+<h2 id="exercise-3">Exercise 3<a class="anchor-link" href="#exercise-3">¶</a></h2><p>Derive <span class="arithmatex">\(\beta = H'_{:,i} - H'_{:,b}\)</span> from the "inject the coupler flow" argument, and use it to show that the
+bus-A branches' <span class="arithmatex">\(\beta\)</span> entries, oriented out of bus A, sum to one.</p>
 </div>
 </div>
 </div>
@@ -2975,9 +3081,7 @@ batch of topologies.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-6">Exercise 6<a class="anchor-link" href="#exercise-6">¶</a></h2><p><em>(Jupyter: NumPy)</em> Generate random meshed grids with one radial branch, compute <span class="arithmatex">\(1 - h_{kk}\)</span> for the radial
-branch, and report how often it is exactly zero. Discuss which of ToOp's tolerances would catch the bridge
-(<a href="../../../../part-1-math/ch04-numerical-linear-algebra/">Chapter 4</a>).</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
 </div>
 </div>
 </div>
@@ -3000,9 +3104,285 @@ branch, and report how often it is exactly zero. Discuss which of ToOp's toleran
 </div>
 </clipboard-copy>
 </div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 3: beta of the bus-A branches of the bus 2 split, and their sum oriented out of bus A</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">compose</span><span class="w"> </span><span class="kn">import</span> <span class="n">split</span>
+
+<span class="n">bus_a</span> <span class="o">=</span> <span class="p">[</span><span class="n">grid</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'L1-2'</span><span class="p">),</span> <span class="n">grid</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s1">'L2-5'</span><span class="p">)]</span>
+<span class="n">s</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">split</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">ptdf</span><span class="p">(),</span> <span class="n">grid</span><span class="o">.</span><span class="n">frm</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">to</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">b</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">p</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">bus_a</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">bus_a</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">grid</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">}</span><span class="s1">: beta = </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">beta</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">:</span><span class="s1">+.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'sum out of bus A = </span><span class="si">{</span><span class="n">splits</span><span class="o">.</span><span class="n">beta_sum</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">bus_a</span><span class="p">)</span><span class="si">:</span><span class="s1">.12f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-7"># Exercise 3: beta of the bus-A branches of the bus 2 split, and their sum oriented out of bus A
+from compose import split
+
+bus_a = [grid.names.index('L1-2'), grid.names.index('L2-5')]
+s, _ = split(grid.ptdf(), grid.frm, grid.to, grid.b, grid.p, 1, bus_a)
+for k in bus_a:
+    print(f'{grid.names[k]}: beta = {s.beta[k]:+.4f}')
+print(f'sum out of bus A = {splits.beta_sum(grid, 1, bus_a):.12f}')</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-4">Exercise 4<a class="anchor-link" href="#exercise-4">¶</a></h2><p><em>(Jupyter: NumPy + matplotlib)</em> For every admissible two-way split of one IEEE 14 station, plot the
+cross-coupler flow <span class="arithmatex">\(|c|\)</span> against the maximum post-split loading. Relate the plot to ToOp's <code>cross_coupler_flow</code>
+penalty (<code>docs/topology_optimizer/metrics.md</code>).</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-7"># your work here</div>
+<div class="clipboard-copy-txt" id="cell-8"># your work here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 4: every admissible split of bus 4, |c| against the worst post-split loading</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">limits</span> <span class="o">=</span> <span class="n">ratings</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'unsplit worst loading </span><span class="si">{</span><span class="p">(</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">flows</span><span class="p">())</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">limits</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> %'</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">splits</span><span class="o">.</span><span class="n">scan_station</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">limits</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">names</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">loading</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'bus A = </span><span class="si">{</span><span class="s2">" + "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">:</span><span class="s1">22s</span><span class="si">}</span><span class="s1"> |c| = </span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s1">5.1f</span><span class="si">}</span><span class="s1"> MW   worst loading </span><span class="si">{</span><span class="n">loading</span><span class="si">:</span><span class="s1">6.1f</span><span class="si">}</span><span class="s1"> %'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">],</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'cross-coupler flow |c| (MW)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'worst post-split loading (%)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-9"># Exercise 4: every admissible split of bus 4, |c| against the worst post-split loading
+import matplotlib.pyplot as plt
+
+limits = ratings(grid)
+print(f'unsplit worst loading {(100 * np.abs(grid.flows()) / limits).max():.1f} %')
+rows = sorted(splits.scan_station(grid, 3, limits), key=lambda r: r[1])
+for names, c, loading in rows:
+    print(f'bus A = {" + ".join(names):22s} |c| = {c:5.1f} MW   worst loading {loading:6.1f} %')
+plt.scatter([r[1] for r in rows], [r[2] for r in rows])
+plt.xlabel('cross-coupler flow |c| (MW)')
+plt.ylabel('worst post-split loading (%)')
+plt.show()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5">Exercise 5<a class="anchor-link" href="#exercise-5">¶</a></h2><p>Count floating-point operations for: one BSDF update, one <span class="arithmatex">\(k\)</span>-outage MODF, the LODF matrix for <span class="arithmatex">\(n_f\)</span> N-1
+cases, and the N-1 flow matrix for <span class="arithmatex">\(T\)</span> timesteps. Explain which of them are embarrassingly parallel over a
+batch of topologies.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-10"># your work here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 5: flop counts for IEEE 14 and for a 1 000-node grid over one day</span>
+<span class="n">flops</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-11"># Exercise 5: flop counts for IEEE 14 and for a 1 000-node grid over one day
+flops.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-6">Exercise 6<a class="anchor-link" href="#exercise-6">¶</a></h2><p><em>(Jupyter: NumPy)</em> Generate random meshed grids with one radial branch, compute <span class="arithmatex">\(1 - h_{kk}\)</span> for the radial
+branch, and report how often it is exactly zero. Discuss which of ToOp's tolerances would catch the bridge
+(<a href="../../../../part-1-math/ch04-numerical-linear-algebra/">Chapter 4</a>).</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-12">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-12"># your work here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-6">Exercise 6 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=25">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-13">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 6: how often 1 - h_kk of a bridge is exactly zero over 2 000 random grids,</span>
+<span class="c1"># and which of ToOp's tolerances catch it</span>
+<span class="n">bridges</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-13"># Exercise 6: how often 1 - h_kk of a bridge is exactly zero over 2 000 random grids,
+# and which of ToOp's tolerances catch it
+bridges.main()</div>
 </div>
 </div>
 </div>

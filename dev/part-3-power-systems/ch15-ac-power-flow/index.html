@@ -2252,6 +2252,13 @@ here, and so does the AC–DC mismatch correction applied to DC flows
     Newton–Raphson, §6.16 decoupled power flow, §6.17 Gauss–Seidel (verified against the publisher's table
     of contents). 1st and 2nd eds. <strong>PRINT-DISABLED</strong>; 3rd ed. <strong>NOT ON IA</strong>.</li>
 <li>Power flow chapters of Grainger &amp; Stevenson, Glover et al., Saadat (<a href="../ch14-component-models/">Chapter 14</a>).</li>
+<li>Glover &amp; Sarma, <em>Sistemas de potencia: análisis y diseño</em> (ES, 3rd ed.), Ch. 6:
+    §6.4 the power flow problem, §6.5 Gauss–Seidel, §6.6
+    Newton–Raphson, §6.7 power flow control, §6.8 sparsity and
+    §6.9 fast decoupled power flow. §6.1–6.3 review the numerical methods of
+    <a href="../../part-1-math/ch04-numerical-linear-algebra/">Chapter 4</a> and
+    <a href="../../part-1-math/ch06-newton-raphson/">Chapter 6</a>. Its examples use PowerWorld cases, like lab
+    step 6, and the design projects at the end of the chapter are larger planning exercises.</li>
 <li>ToOp: <code>docs/dc_solver/loadflow_parameters.md</code>, <code>grid_helpers/powsybl/loadflow_parameters.py</code>.</li>
 </ul>
 <h2 id="worked-example">Worked example<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h2>
@@ -2381,7 +2388,7 @@ Simulator.</p>
 <p>Solutions: <a href="solutions/#lab">Lab</a> · Notebook: <a href="src/lab/">lab.ipynb</a>.</p>
 </div>
 <h2 id="exercises">Exercises<a class="headerlink" href="#exercises" title="Permanent link">&para;</a></h2>
-<p>All statements are also in <a href="src/exercises/">exercises.ipynb</a>; the worked examples run in <a href="src/examples/">examples.ipynb</a>.</p>
+<p>All statements, each followed by its runnable solution, are also in <a href="src/exercises/">exercises.ipynb</a>; the worked examples run in <a href="src/examples/">examples.ipynb</a>.</p>
 <ol>
 <li>
 <p>For a two-bus system (slack bus 1 at <span class="arithmatex">\(1\angle 0\)</span>, <abbr title="Load bus (active and reactive power specified)">PQ</abbr> bus 2 with load <span class="arithmatex">\(P + jQ\)</span>, line reactance <span class="arithmatex">\(X\)</span>), write the
@@ -2415,7 +2422,37 @@ Simulator.</p>
    and <code>BalanceType.PROPORTIONAL_TO_GENERATION_P_MAX</code>. Which generators pick up the losses in each case?</p>
 <p><strong>Solution:</strong> <a href="solutions/#exercise-6">Exercise 6</a>.</p>
 </li>
+<li>
+<p><em>(Jupyter: NumPy, pandapower)</em> Reactive limits and <abbr title="Generator bus (active power and voltage specified)">PV</abbr>→<abbr title="Load bus (active and reactive power specified)">PQ</abbr> switching. Extend the Newton–Raphson of the lab
+   (<code>nr_power_flow</code>) with an outer loop: after convergence, compute <span class="arithmatex">\(Q_G\)</span> at every <abbr title="Generator bus (active power and voltage specified)">PV</abbr> bus; if one is above
+   <span class="arithmatex">\(Q_\text{max}\)</span> (or below <span class="arithmatex">\(Q_\text{min}\)</span>), turn it into a <abbr title="Load bus (active and reactive power specified)">PQ</abbr> bus with <span class="arithmatex">\(Q_G\)</span> fixed at that limit and solve again,
+   until no <abbr title="Generator bus (active power and voltage specified)">PV</abbr> bus is out of range. On the lab's five-bus grid, give the generator at bus 2
+   <span class="arithmatex">\(Q_\text{max} = 40\)</span> Mvar. (a) At which load multiple does it reach the limit? (b) With every load doubled,
+   compare the bus voltages with and without the limit. (c) Find the largest load multiple that still converges
+   with the limit, and compare it with the 5.20 of lab step 3 (no limit) and the 2.95 of the generator with
+   <span class="arithmatex">\(Q_G = 0\)</span>. (d) Check (b) with <code>pandapower.runpp(net, enforce_q_lims=True)</code> after setting <code>max_q_mvar</code> on the
+   generator. See Glover &amp; Sarma §6.5 and §6.6.</p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-7">Exercise 7</a>.</p>
+</li>
+<li>
+<p><em>(Jupyter: pandapower)</em> Ratio taps move reactive power, phase taps move active power. A 220 kV source at
+   1.0 pu feeds a 110 kV bus through two parallel 200 MVA, 220/110 kV transformers (<span class="arithmatex">\(v_k = 12\,\%\)</span>,
+   <span class="arithmatex">\(v_{kR} = 0.3\,\%\)</span>, no magnetizing branch); the 110 kV bus supplies 150 MW + 50 Mvar. (a) Give the first
+   transformer a ratio tap changer on its high-voltage side (1.25 % per step, <span class="arithmatex">\(\pm 8\)</span> steps) and tabulate, for
+   steps <span class="arithmatex">\(-4\)</span> to <span class="arithmatex">\(+4\)</span>, the <span class="arithmatex">\(P\)</span> and <span class="arithmatex">\(Q\)</span> through each transformer and <span class="arithmatex">\(|V|\)</span> at 110 kV. (b) Replace it by a pure
+   phase-shifting tap of 1.5° per step (<code>tap_changer_type="Ideal"</code>, <code>tap_step_degree=1.5</code> in pandapower 3) and
+   repeat. (c) Predict the change of <span class="arithmatex">\(P\)</span> in (b) for 4 steps with the worked example of
+   <a href="../../part-2-circuits/ch11-transformers-psts-hvdc/">Chapter 11</a> and compare. (d) Which control would
+   an operator use against an overloaded transformer, and which against a low voltage? See Glover &amp; Sarma
+   §3.8, Example 3.13 and §6.7.</p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-8">Exercise 8</a>.</p>
+</li>
 </ol>
+<p>Further practice: Glover &amp; Sarma Examples 6.10–6.11 and problems
+6.26–6.28, 6.32–6.35 and 6.50 in Ch. 6 (Gauss–Seidel and Newton–Raphson by hand on
+small systems, §6.5–6.6); optionally, with the PowerWorld Simulator demo and the
+book's case files, problems 6.29–6.31, 6.36 and 6.38–6.41 (power-flow control,
+§6.7).</p>
 
 
 

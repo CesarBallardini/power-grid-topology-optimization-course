@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2001,6 +2052,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2013,6 +2081,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2023,6 +2108,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2808,9 +2910,8 @@ squared each time. <em>(Pen and paper)</em></p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-2">Exercise 2<a class="anchor-link" href="#exercise-2">¶</a></h2><p>Newton on <span class="arithmatex">\(f(x) = \arctan x\)</span> converges from <span class="arithmatex">\(x_0 = 1.3\)</span> but diverges from <span class="arithmatex">\(x_0 = 1.5\)</span>. Find the critical
-starting point where <span class="arithmatex">\(x_1 = -x_0\)</span> (it solves <span class="arithmatex">\(2x = (1 + x^2)\arctan x\)</span>, about <span class="arithmatex">\(1.3917\)</span>) and show that damping
-rescues the divergent case. <em>(Jupyter: NumPy + SciPy <code>brentq</code>)</em></p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
+<p>The step is <span class="arithmatex">\(x_{k+1} = \tfrac12 (x_k + 2/x_k)\)</span>, and <span class="arithmatex">\(x_{k+1} - \sqrt2 = (x_k - \sqrt2)^2 / (2x_k)\)</span>: the error is squared each step, with a constant tending to <span class="arithmatex">\(1/(2\sqrt2) = 0.354\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2833,9 +2934,19 @@ rescues the divergent case. <em>(Jupyter: NumPy + SciPy <code>brentq</code>)</em
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Newton iterates on x^2 - 2 from x0 = 1, their errors |x_k - sqrt(2)| and the ratios e_k / e_(k-1)^2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">newton_exercises</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ne</span>
+
+<span class="n">xs</span><span class="p">,</span> <span class="n">errs</span> <span class="o">=</span> <span class="n">ne</span><span class="o">.</span><span class="n">sqrt2_iterates</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">([</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">],</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">e</span><span class="si">:</span><span class="s1">.1e</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">errs</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">b</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">errs</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">errs</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-3"># Newton iterates on x^2 - 2 from x0 = 1, their errors |x_k - sqrt(2)| and the ratios e_k / e_(k-1)^2
+import newton_exercises as ne
+
+xs, errs = ne.sqrt2_iterates()
+print([f'{x:.6f}' for x in xs], [f'{e:.1e}' for e in errs])
+print([f'{b / a**2:.3f}' for a, b in zip(errs[:-1], errs[1:], strict=True)])</div>
 </div>
 </div>
 </div>
@@ -2848,8 +2959,9 @@ rescues the divergent case. <em>(Jupyter: NumPy + SciPy <code>brentq</code>)</em
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3">Exercise 3<a class="anchor-link" href="#exercise-3">¶</a></h2><p>Apply Newton to <span class="arithmatex">\(f(x) = (x - 1)^2\)</span> from <span class="arithmatex">\(x_0 = 0\)</span>. Show that the error only halves each step, and explain why
-a zero derivative at the root destroys quadratic convergence. <em>(Pen and paper)</em></p>
+<h2 id="exercise-2">Exercise 2<a class="anchor-link" href="#exercise-2">¶</a></h2><p>Newton on <span class="arithmatex">\(f(x) = \arctan x\)</span> converges from <span class="arithmatex">\(x_0 = 1.3\)</span> but diverges from <span class="arithmatex">\(x_0 = 1.5\)</span>. Find the critical
+starting point where <span class="arithmatex">\(x_1 = -x_0\)</span> (it solves <span class="arithmatex">\(2x = (1 + x^2)\arctan x\)</span>, about <span class="arithmatex">\(1.3917\)</span>) and show that damping
+rescues the divergent case. <em>(Jupyter: NumPy + SciPy <code>brentq</code>)</em></p>
 </div>
 </div>
 </div>
@@ -2887,10 +2999,8 @@ a zero derivative at the root destroys quadratic convergence. <em>(Pen and paper
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4">Exercise 4<a class="anchor-link" href="#exercise-4">¶</a></h2><p>Two buses joined by a lossless reactance <span class="arithmatex">\(X\)</span> (per unit) with <span class="arithmatex">\(|V_1| = |V_2| = 1\)</span> transfer <span class="arithmatex">\(P = \sin\delta / X\)</span>.
-Solve <span class="arithmatex">\(\sin\delta - PX = 0\)</span> for <span class="arithmatex">\(\delta\)</span> with Newton from <span class="arithmatex">\(\delta_0 = 0\)</span> for <span class="arithmatex">\(PX = 0.5\)</span>, <span class="arithmatex">\(0.99\)</span> and <span class="arithmatex">\(1.2\)</span>.
-Describe what happens in the last case and connect it with ToOp reporting non-converging load flows as a
-metric. <em>(Jupyter: NumPy + matplotlib)</em></p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
+<p>Below <span class="arithmatex">\(x_0^\ast = 1.3917\)</span> the iterates shrink to 0; above it they grow without bound. A fixed damping of 0.5 cures the divergence but makes the convergence linear (ratio 1/2); backtracking damps only the first step and converges in 4.</p>
 </div>
 </div>
 </div>
@@ -2913,9 +3023,25 @@ metric. <em>(Jupyter: NumPy + matplotlib)</em></p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Critical x0, the iterates from 1.3, from 1.5 and from 1.5 with damping 0.5, then backtracking from 1.5</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">newton_exercises</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ne</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">newton_lab</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'critical x0 = </span><span class="si">{</span><span class="n">ne</span><span class="o">.</span><span class="n">arctan_critical_point</span><span class="p">()</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x0</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">damping</span> <span class="ow">in</span> <span class="p">((</span><span class="mf">1.3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">damping</span><span class="p">,</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s1">.3g</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ne</span><span class="o">.</span><span class="n">arctan_iterates</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">damping</span><span class="p">)])</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">ok</span><span class="p">,</span> <span class="n">hist</span> <span class="o">=</span> <span class="n">newton_lab</span><span class="o">.</span><span class="n">newton_solve</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)]]),</span> <span class="p">[</span><span class="mf">1.5</span><span class="p">],</span> <span class="n">backtrack</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'backtracking from 1.5: success = </span><span class="si">{</span><span class="n">ok</span><span class="si">}</span><span class="s1"> in </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">hist</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1"> steps'</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-5"># Critical x0, the iterates from 1.3, from 1.5 and from 1.5 with damping 0.5, then backtracking from 1.5
+import newton_exercises as ne
+import newton_lab
+
+print(f'critical x0 = {ne.arctan_critical_point():.4f}')
+for x0, steps, damping in ((1.3, 6, 1.0), (1.5, 6, 1.0), (1.5, 12, 0.5)):
+    print(x0, damping, [f'{x:.3g}' for x in ne.arctan_iterates(x0, steps, damping)])
+_, ok, hist = newton_lab.newton_solve(np.arctan, lambda v: np.array([[1 / (1 + v[0] ** 2)]]), [1.5], backtrack=True)
+print(f'backtracking from 1.5: success = {ok} in {len(hist) - 1} steps')</div>
 </div>
 </div>
 </div>
@@ -2928,9 +3054,8 @@ metric. <em>(Jupyter: NumPy + matplotlib)</em></p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5">Exercise 5<a class="anchor-link" href="#exercise-5">¶</a></h2><p>Broyden's method replaces <span class="arithmatex">\(J\)</span> by an approximation updated with a rank-1 correction each step. Implement the
-"good Broyden" update, keep the inverse up to date with Sherman–Morrison, and compare iteration counts with
-Newton on the worked example. <em>(Jupyter: NumPy)</em></p>
+<h2 id="exercise-3">Exercise 3<a class="anchor-link" href="#exercise-3">¶</a></h2><p>Apply Newton to <span class="arithmatex">\(f(x) = (x - 1)^2\)</span> from <span class="arithmatex">\(x_0 = 0\)</span>. Show that the error only halves each step, and explain why
+a zero derivative at the root destroys quadratic convergence. <em>(Pen and paper)</em></p>
 </div>
 </div>
 </div>
@@ -2968,9 +3093,8 @@ Newton on the worked example. <em>(Jupyter: NumPy)</em></p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-6">Exercise 6<a class="anchor-link" href="#exercise-6">¶</a></h2><p>Solve the worked example with Octave <code>fsolve</code>, requesting the output structure
-(<code>[x, fval, info, output] = fsolve(...)</code>), and compare <code>output.iterations</code> with your Newton code. <em>(Octave)</em></p>
-<p>Octave is not a Python kernel: run it in Octave and note the result here.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
+<p>The step is <span class="arithmatex">\(x_{k+1} = (x_k + 1)/2\)</span>, so <span class="arithmatex">\(e_{k+1} = e_k / 2\)</span> exactly. At a double root <span class="arithmatex">\(f'(x_k) = 2e_k\)</span> vanishes with the error, so the quadratic estimate <span class="arithmatex">\(f''e_k^2 / (2f'(x_k))\)</span> degrades to <span class="arithmatex">\(e_k / 2\)</span>; a root of multiplicity <span class="arithmatex">\(m\)</span> gives linear convergence with ratio <span class="arithmatex">\((m - 1)/m\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2993,11 +3117,256 @@ Newton on the worked example. <em>(Jupyter: NumPy)</em></p>
 </div>
 </clipboard-copy>
 </div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Newton iterates on (x - 1)^2 from x0 = 0 and their errors: each one half the previous</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">newton_exercises</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ne</span>
+
+<span class="n">xs</span><span class="p">,</span> <span class="n">errs</span> <span class="o">=</span> <span class="n">ne</span><span class="o">.</span><span class="n">double_root_iterates</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">([</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">],</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">e</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">errs</span><span class="p">])</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-7"># Newton iterates on (x - 1)^2 from x0 = 0 and their errors: each one half the previous
+import newton_exercises as ne
+
+xs, errs = ne.double_root_iterates()
+print([f'{x:.5f}' for x in xs], [f'{e:.5f}' for e in errs])</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-4">Exercise 4<a class="anchor-link" href="#exercise-4">¶</a></h2><p>Two buses joined by a lossless reactance <span class="arithmatex">\(X\)</span> (per unit) with <span class="arithmatex">\(|V_1| = |V_2| = 1\)</span> transfer <span class="arithmatex">\(P = \sin\delta / X\)</span>.
+Solve <span class="arithmatex">\(\sin\delta - PX = 0\)</span> for <span class="arithmatex">\(\delta\)</span> with Newton from <span class="arithmatex">\(\delta_0 = 0\)</span> for <span class="arithmatex">\(PX = 0.5\)</span>, <span class="arithmatex">\(0.99\)</span> and <span class="arithmatex">\(1.2\)</span>.
+Describe what happens in the last case and connect it with ToOp reporting non-converging load flows as a
+metric. <em>(Jupyter: NumPy + matplotlib)</em></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-7"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-8"># your answer here</div>
 </div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+<p><span class="arithmatex">\(PX = 0.5\)</span> converges to <span class="arithmatex">\(30^\circ\)</span> in 3 steps and <span class="arithmatex">\(0.99\)</span> to <span class="arithmatex">\(81.89^\circ\)</span> in 6. For <span class="arithmatex">\(PX = 1.2\)</span> there is no solution (<span class="arithmatex">\(\sin\delta \le 1\)</span>): the iterates bounce around the maximum of <span class="arithmatex">\(\sin\delta\)</span>, the power flow stops at its iteration cap, and ToOp counts such cases in its <code>non_converging_loadflows</code> metric.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Newton iterates (rad) on sin(delta) - PX from delta0 = 0 for PX = 0.5, 0.99 and 1.2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">newton_exercises</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ne</span>
+
+<span class="k">for</span> <span class="n">px</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">px</span><span class="p">,</span> <span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ne</span><span class="o">.</span><span class="n">angle_iterates</span><span class="p">(</span><span class="n">px</span><span class="p">)))</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-9"># Newton iterates (rad) on sin(delta) - PX from delta0 = 0 for PX = 0.5, 0.99 and 1.2
+import newton_exercises as ne
+
+for px in (0.5, 0.99, 1.2):
+    print(px, ' '.join(f'{v:.4f}' for v in ne.angle_iterates(px)))</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5">Exercise 5<a class="anchor-link" href="#exercise-5">¶</a></h2><p>Broyden's method replaces <span class="arithmatex">\(J\)</span> by an approximation updated with a rank-1 correction each step. Implement the
+"good Broyden" update, keep the inverse up to date with Sherman–Morrison, and compare iteration counts with
+Newton on the worked example. <em>(Jupyter: NumPy)</em></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-10"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+<p>Broyden keeps <span class="arithmatex">\(H = B^{-1}\)</span> with <span class="arithmatex">\(H^+ = H + (s - Hy)\, s^\top H / (s^\top H y)\)</span>, no linear solve. From <span class="arithmatex">\((1, -1)\)</span> it takes 7 iterations against Newton's 5 (13 from <span class="arithmatex">\(B_0 = I\)</span>), each much cheaper.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Iteration counts and residual norms of Newton and of good Broyden from (1, -1), then Broyden from B0 = I</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">newton_exercises</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ne</span>
+
+<span class="n">x0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">])</span>
+<span class="n">xn</span><span class="p">,</span> <span class="n">hn</span> <span class="o">=</span> <span class="n">ne</span><span class="o">.</span><span class="n">newton_history</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span>
+<span class="n">xb</span><span class="p">,</span> <span class="n">hb</span> <span class="o">=</span> <span class="n">ne</span><span class="o">.</span><span class="n">broyden_good</span><span class="p">(</span><span class="n">residual</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">jacobian</span><span class="p">(</span><span class="n">x0</span><span class="p">))</span>
+<span class="n">xi</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">ne</span><span class="o">.</span><span class="n">broyden_good</span><span class="p">(</span><span class="n">residual</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Newton '</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">hn</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">xn</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">r</span><span class="si">:</span><span class="s1">.1e</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">hn</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Broyden'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">hb</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">xb</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">r</span><span class="si">:</span><span class="s1">.1e</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">hb</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Broyden from B0 = I'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">hi</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-11"># Iteration counts and residual norms of Newton and of good Broyden from (1, -1), then Broyden from B0 = I
+import newton_exercises as ne
+
+x0 = np.array([1.0, -1.0])
+xn, hn = ne.newton_history(x0)
+xb, hb = ne.broyden_good(residual, x0, jacobian(x0))
+xi, hi = ne.broyden_good(residual, x0, np.eye(2))
+print('Newton ', len(hn) - 1, np.round(xn, 6), ' '.join(f'{r:.1e}' for r in hn))
+print('Broyden', len(hb) - 1, np.round(xb, 6), ' '.join(f'{r:.1e}' for r in hb))
+print('Broyden from B0 = I', len(hi) - 1, np.round(xi, 6))</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-6">Exercise 6<a class="anchor-link" href="#exercise-6">¶</a></h2><p>Solve the worked example with Octave <code>fsolve</code>, requesting the output structure
+(<code>[x, fval, info, output] = fsolve(...)</code>), and compare <code>output.iterations</code> with your Newton code. <em>(Octave)</em></p>
+<p>Octave is not a Python kernel: run it in Octave and note the result here.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-12">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-12"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-6">Exercise 6 in solutions.md</a></p>
+<p><code>fsolve_example.m</code> (run it in Octave) from <span class="arithmatex">\([1; -1]\)</span> with <code>TolFun = TolX = 1e-12</code> returns <span class="arithmatex">\(x = (1.0042, -1.7296)\)</span>, <code>info = 1</code>, <code>output.iterations = 6</code>, <code>output.successful = 5</code> and <code>output.funcCount = 16</code>. Newton takes 5 iterations; <code>fsolve</code> spends more function evaluations on its finite-difference Jacobians and one rejected trial step.</p>
 </div>
 </div>
 </div>

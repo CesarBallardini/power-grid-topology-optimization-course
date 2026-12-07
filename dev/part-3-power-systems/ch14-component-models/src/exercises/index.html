@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1 – Three-bus ring by inspection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2 – A transformer with an off-nominal tap">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3 – Octave + MATPOWER">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2002,6 +2053,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 4 – Kron reduction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2012,6 +2080,79 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 5 – Long line versus nominal pi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-6-from-tower-geometry-to-per-kilometre-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6 – From tower geometry to per-kilometre parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise 6 – From tower geometry to per-kilometre parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-7-a-line-or-a-cable-left-open-at-one-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 7 – A line or a cable left open at one end
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise 7 – A line or a cable left open at one end">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2736,16 +2877,20 @@ this folder is the solution). Solutions: <code>../solutions.md</code>.</p>
 </clipboard-copy>
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">kron_reduction</span>  <span class="c1"># noqa: F401  (the chapter's modules and libraries, ready for your answers)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">line_parameters</span>  <span class="c1"># noqa: F401</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">long_line</span>  <span class="c1"># noqa: F401</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>  <span class="c1"># noqa: F401</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>  <span class="c1"># noqa: F401</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">open_ended_line</span>  <span class="c1"># noqa: F401</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">small_ybus</span>  <span class="c1"># noqa: F401</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ybus_numpy</span>  <span class="c1"># noqa: F401</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-1">import kron_reduction  # noqa: F401  (the chapter's modules and libraries, ready for your answers)
+import line_parameters  # noqa: F401
 import long_line  # noqa: F401
 import matplotlib.pyplot as plt  # noqa: F401
 import numpy as np  # noqa: F401
+import open_ended_line  # noqa: F401
 import small_ybus  # noqa: F401
 import ybus_numpy  # noqa: F401</div>
 </div>
@@ -2799,8 +2944,7 @@ charging <span class="arithmatex">\(b_c = 0.02\)</span> p.u. on each line. Check
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-2-a-transformer-with-an-off-nominal-tap">Exercise 2 – A transformer with an off-nominal tap<a class="anchor-link" href="#exercise-2-a-transformer-with-an-off-nominal-tap">¶</a></h2><p>A transformer with ratio <span class="arithmatex">\(\tau = 1.05\)</span> and no phase shift connects buses 1 and 2 with <span class="arithmatex">\(x = 0.1\)</span> p.u. Write its
-<span class="arithmatex">\(Y_\text{br}\)</span> and draw the equivalent <span class="arithmatex">\(\pi\)</span> circuit implied by it. Why is the <span class="arithmatex">\(\pi\)</span> circuit asymmetric?</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
 </div>
 </div>
 </div>
@@ -2823,9 +2967,15 @@ charging <span class="arithmatex">\(b_c = 0.02\)</span> p.u. on each line. Check
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># the ring's Ybus and its row sums: j0.02 at every bus, the charging of two half-lines</span>
+<span class="n">ybus</span> <span class="o">=</span> <span class="n">small_ybus</span><span class="o">.</span><span class="n">ring3_ybus</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">ybus</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'row sums ='</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">small_ybus</span><span class="o">.</span><span class="n">row_sums</span><span class="p">(</span><span class="n">ybus</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-3"># the ring's Ybus and its row sums: j0.02 at every bus, the charging of two half-lines
+ybus = small_ybus.ring3_ybus()
+print(np.round(ybus, 4))
+print('row sums =', np.round(small_ybus.row_sums(ybus), 4))</div>
 </div>
 </div>
 </div>
@@ -2838,9 +2988,8 @@ charging <span class="arithmatex">\(b_c = 0.02\)</span> p.u. on each line. Check
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3-octave-matpower">Exercise 3 – Octave + MATPOWER<a class="anchor-link" href="#exercise-3-octave-matpower">¶</a></h2><p>For <code>case14</code>, compute <span class="arithmatex">\(B_\text{bus} = A^\top \operatorname{diag}(1/x)\, A\)</span> ignoring taps and compare it with the
-first output of <code>makeBdc(mpc)</code>. Explain every entry that differs. (Octave; write your script in a <code>.m</code> file or
-use the Octave kernel if you have one.)</p>
+<h2 id="exercise-2-a-transformer-with-an-off-nominal-tap">Exercise 2 – A transformer with an off-nominal tap<a class="anchor-link" href="#exercise-2-a-transformer-with-an-off-nominal-tap">¶</a></h2><p>A transformer with ratio <span class="arithmatex">\(\tau = 1.05\)</span> and no phase shift connects buses 1 and 2 with <span class="arithmatex">\(x = 0.1\)</span> p.u. Write its
+<span class="arithmatex">\(Y_\text{br}\)</span> and draw the equivalent <span class="arithmatex">\(\pi\)</span> circuit implied by it. Why is the <span class="arithmatex">\(\pi\)</span> circuit asymmetric?</p>
 </div>
 </div>
 </div>
@@ -2878,9 +3027,7 @@ use the Octave kernel if you have one.)</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4-kron-reduction">Exercise 4 – Kron reduction<a class="anchor-link" href="#exercise-4-kron-reduction">¶</a></h2><p>Partition the buses of IEEE 14 into kept and eliminated sets, compute the Ward-type equivalent
-<span class="arithmatex">\(Y_{kk} - Y_{ke} Y_{ee}^{-1} Y_{ek}\)</span>, and show that it reproduces the kept-bus voltages for a current injection
-pattern with zero injection at the eliminated buses.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
 </div>
 </div>
 </div>
@@ -2903,9 +3050,17 @@ pattern with zero injection at the eliminated buses.</p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Ybr of the transformer with tau = 1.05 and x = 0.1, and the series and shunt admittances of its pi circuit</span>
+<span class="n">ybr</span> <span class="o">=</span> <span class="n">small_ybus</span><span class="o">.</span><span class="n">transformer_ybr</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">ybr</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">series</span><span class="p">,</span> <span class="n">shunt_from</span><span class="p">,</span> <span class="n">shunt_to</span> <span class="o">=</span> <span class="n">small_ybus</span><span class="o">.</span><span class="n">pi_equivalent</span><span class="p">(</span><span class="n">ybr</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'pi equivalent: series </span><span class="si">{</span><span class="n">series</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">, shunt at from </span><span class="si">{</span><span class="n">shunt_from</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">, shunt at to </span><span class="si">{</span><span class="n">shunt_to</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-5"># Ybr of the transformer with tau = 1.05 and x = 0.1, and the series and shunt admittances of its pi circuit
+ybr = small_ybus.transformer_ybr(1.05, 0.1)
+print(np.round(ybr, 4))
+series, shunt_from, shunt_to = small_ybus.pi_equivalent(ybr)
+print(f'pi equivalent: series {series:.4f}, shunt at from {shunt_from:.4f}, shunt at to {shunt_to:.4f}')</div>
 </div>
 </div>
 </div>
@@ -2918,8 +3073,9 @@ pattern with zero injection at the eliminated buses.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5-long-line-versus-nominal-pi">Exercise 5 – Long line versus nominal pi<a class="anchor-link" href="#exercise-5-long-line-versus-nominal-pi">¶</a></h2><p>For a 300 km line with given per-km parameters, compare the exact long-line ABCD parameters with the nominal
-<span class="arithmatex">\(\pi\)</span> model as a function of length, and plot the relative error of the series admittance.</p>
+<h2 id="exercise-3-octave-matpower">Exercise 3 – Octave + MATPOWER<a class="anchor-link" href="#exercise-3-octave-matpower">¶</a></h2><p>For <code>case14</code>, compute <span class="arithmatex">\(B_\text{bus} = A^\top \operatorname{diag}(1/x)\, A\)</span> ignoring taps and compare it with the
+first output of <code>makeBdc(mpc)</code>. Explain every entry that differs. (Octave; write your script in a <code>.m</code> file or
+use the Octave kernel if you have one.)</p>
 </div>
 </div>
 </div>
@@ -2945,6 +3101,354 @@ pattern with zero injection at the eliminated buses.</p>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-6"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
+<p>The solution is the Octave function <code>bdc_check.m</code> in this folder: with MATPOWER on the path, run
+<code>[maxdiff, rows, cols, diffs] = bdc_check('case14')</code> in Octave (its <code>%!test</code> blocks run with <code>test bdc_check</code>).
+The two matrices differ only at the three transformers 4–7, 4–9 and 5–6, where <code>makeBdc</code> uses
+<span class="arithmatex">\(b = 1/(x\tau)\)</span> instead of <span class="arithmatex">\(1/x\)</span>: eleven entries, the largest 0.28951 (branch 5–6, <span class="arithmatex">\(\tau = 0.932\)</span>), and <span class="arithmatex">\((4,4)\)</span>
+by <span class="arithmatex">\(0.10757 + 0.05752 = 0.16509\)</span>. For <code>case9</code>, which has no taps, the difference is 0.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=13">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-4-kron-reduction">Exercise 4 – Kron reduction<a class="anchor-link" href="#exercise-4-kron-reduction">¶</a></h2><p>Partition the buses of IEEE 14 into kept and eliminated sets, compute the Ward-type equivalent
+<span class="arithmatex">\(Y_{kk} - Y_{ke} Y_{ee}^{-1} Y_{ek}\)</span>, and show that it reproduces the kept-bus voltages for a current injection
+pattern with zero injection at the eliminated buses.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=14">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-7">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-7"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># IEEE 14 reduced onto buses 1-5, the kept-bus voltage check, and the mismatch with a current at bus 9</span>
+<span class="n">kron_reduction</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-8"># IEEE 14 reduced onto buses 1-5, the kept-bus voltage check, and the mismatch with a current at bus 9
+kron_reduction.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5-long-line-versus-nominal-pi">Exercise 5 – Long line versus nominal pi<a class="anchor-link" href="#exercise-5-long-line-versus-nominal-pi">¶</a></h2><p>For a 300 km line with given per-km parameters, compare the exact long-line ABCD parameters with the nominal
+<span class="arithmatex">\(\pi\)</span> model as a function of length, and plot the relative error of the series admittance.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-9"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># ABCD at 300 km, nominal against exact pi, and the error of the series admittance against length</span>
+<span class="n">long_line</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-10"># ABCD at 300 km, nominal against exact pi, and the error of the series admittance against length
+long_line.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-6-from-tower-geometry-to-per-kilometre-parameters">Exercise 6 – From tower geometry to per-kilometre parameters<a class="anchor-link" href="#exercise-6-from-tower-geometry-to-per-kilometre-parameters">¶</a></h2><p>A 380 kV, 50 Hz single-circuit line has its three phases in a horizontal row, 10 m apart, fully transposed; each
+sub-conductor is 30.6 mm across.
+(a) Compute the geometric mean distance between phases and, for one conductor per phase, a pair (0.4 m apart) and a
+square bundle of four (0.4 m side), the geometric mean radius, the series reactance in <span class="arithmatex">\(\Omega\)</span>/km and the
+capacitance in nF/km.
+(b) For each case compute the surge impedance and the surge impedance loading at 380 kV. Why do high-voltage lines
+sit near 0.25–0.3 <span class="arithmatex">\(\Omega\)</span>/km?
+(c) Load pandapower's line type <code>"490-AL1/64-ST1A 380.0"</code> with <code>pandapower.std_types.load_std_type</code>, compare its
+<code>x_ohm_per_km</code> and <code>c_nf_per_km</code> with yours, and name two assumptions that could explain the difference. Then
+compute the wave speed <span class="arithmatex">\(1/\sqrt{LC}\)</span> of your lines and of the pandapower type: what does it tell you about the type?
+<em>(Jupyter: NumPy + pandapower)</em></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-11"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-6">Exercise 6 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=24">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-12">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># GMD, GMR, x, c, surge impedance, loading and wave speed per bundle, then pandapower's 380 kV type</span>
+<span class="n">line_parameters</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-12"># GMD, GMR, x, c, surge impedance, loading and wave speed per bundle, then pandapower's 380 kV type
+line_parameters.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-7-a-line-or-a-cable-left-open-at-one-end">Exercise 7 – A line or a cable left open at one end<a class="anchor-link" href="#exercise-7-a-line-or-a-cable-left-open-at-one-end">¶</a></h2><p>Take the four-conductor line of Exercise 6 as lossless, 200 km long, energized at 400 kV from one end and open at
+the other.
+(a) Compute the open-end voltage with the exact long-line relation and the reactive power the source absorbs.
+(b) Size the shunt reactor at the open end that brings that voltage back to 400 kV.
+(c) Repeat (a) for a 40 km, 400 kV cable with <span class="arithmatex">\(x = 0.12\ \Omega/\text{km}\)</span> and <span class="arithmatex">\(c = 200\)</span> nF/km.
+(d) Check (a) in pandapower: one line of 200 km with nothing at its far bus, then the same line as 20 sections of
+10 km. Why do cables, not overhead lines, set the size of reactor banks?
+<em>(Jupyter: NumPy + pandapower; Octave for (a)–(c))</em></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=26">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-13">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-13"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-7">Exercise 7 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=28">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-14">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># (a) open-end voltage and charging, (b) shunt reactor, (c) the cable, (d) pandapower with 1 and 20 sections</span>
+<span class="n">open_ended_line</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-14"># (a) open-end voltage and charging, (b) shunt reactor, (c) the cable, (d) pandapower with 1 and 20 sections
+open_ended_line.main()</div>
 </div>
 </div>
 </div>

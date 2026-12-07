@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1 (Pen and paper)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2 (Pen and paper)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3 (Octave)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2001,6 +2052,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 4 (Jupyter: NumPy)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2013,6 +2081,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 5 (Jupyter: NumPy)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2023,6 +2108,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 6 (Jupyter: pandas + NumPy)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2808,8 +2910,8 @@ space. What changes if one branch is removed?</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-2-pen-and-paper">Exercise 2 <em>(Pen and paper)</em><a class="anchor-link" href="#exercise-2-pen-and-paper">¶</a></h2><p>Show that <span class="arithmatex">\(x^\top G x = \sum_k g_k (x_{f_k} - x_{t_k})^2\)</span>, and deduce that <span class="arithmatex">\(G\)</span> is positive semidefinite when all
-<span class="arithmatex">\(g_k &gt; 0\)</span> and that <span class="arithmatex">\(Gx = 0\)</span> forces <span class="arithmatex">\(x\)</span> to be constant on each connected component.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
+<p>The triangle gives <span class="arithmatex">\(A^\top A\)</span> with 2 on the diagonal and <span class="arithmatex">\(-1\)</span> elsewhere, rank 2, null space <span class="arithmatex">\(\operatorname{span}\{(1, 1, 1)\}\)</span>. Without one branch the matrix changes (a path), but the rank and the null space stay: the graph is still connected.</p>
 </div>
 </div>
 </div>
@@ -2832,9 +2934,15 @@ space. What changes if one branch is removed?</p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># A^T A, its rank and null space for the triangle, then without branch 2 -&gt; 0</span>
+<span class="n">tri</span> <span class="o">=</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">triangle</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tri</span><span class="p">[</span><span class="s1">'AtA'</span><span class="p">],</span> <span class="s1">'rank'</span><span class="p">,</span> <span class="n">tri</span><span class="p">[</span><span class="s1">'rank'</span><span class="p">],</span> <span class="s1">'null'</span><span class="p">,</span> <span class="n">tri</span><span class="p">[</span><span class="s1">'null'</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tri</span><span class="p">[</span><span class="s1">'AtA_without_branch'</span><span class="p">],</span> <span class="s1">'rank'</span><span class="p">,</span> <span class="n">tri</span><span class="p">[</span><span class="s1">'rank_without_branch'</span><span class="p">],</span> <span class="s1">'null'</span><span class="p">,</span> <span class="n">tri</span><span class="p">[</span><span class="s1">'null_without_branch'</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-3"># A^T A, its rank and null space for the triangle, then without branch 2 -&gt; 0
+tri = resistor_lab.triangle()
+print(tri['AtA'], 'rank', tri['rank'], 'null', tri['null'].ravel())
+print(tri['AtA_without_branch'], 'rank', tri['rank_without_branch'], 'null', tri['null_without_branch'].ravel())</div>
 </div>
 </div>
 </div>
@@ -2847,9 +2955,8 @@ space. What changes if one branch is removed?</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3-octave">Exercise 3 <em>(Octave)</em><a class="anchor-link" href="#exercise-3-octave">¶</a></h2><p>Build two disjoint triangles as one network (6 nodes, 6 branches). Compute <code>eig</code>, <code>rank</code> and <code>null</code> of <span class="arithmatex">\(G\)</span>. How
-many zero eigenvalues are there, and what is the rank? (<code>two_triangles.m</code> in this folder is the Octave solution;
-you can also do it here with NumPy and SciPy.)</p>
+<h2 id="exercise-2-pen-and-paper">Exercise 2 <em>(Pen and paper)</em><a class="anchor-link" href="#exercise-2-pen-and-paper">¶</a></h2><p>Show that <span class="arithmatex">\(x^\top G x = \sum_k g_k (x_{f_k} - x_{t_k})^2\)</span>, and deduce that <span class="arithmatex">\(G\)</span> is positive semidefinite when all
+<span class="arithmatex">\(g_k &gt; 0\)</span> and that <span class="arithmatex">\(Gx = 0\)</span> forces <span class="arithmatex">\(x\)</span> to be constant on each connected component.</p>
 </div>
 </div>
 </div>
@@ -2887,9 +2994,8 @@ you can also do it here with NumPy and SciPy.)</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4-jupyter-numpy">Exercise 4 <em>(Jupyter: NumPy)</em><a class="anchor-link" href="#exercise-4-jupyter-numpy">¶</a></h2><p>Implement <span class="arithmatex">\(A^\top \operatorname{diag}(g) A\)</span> three ways: explicit <code>np.diag</code>, <code>A.T @ (g[:, None] * A)</code> and
-<code>np.einsum("ki,k,kj-&gt;ij", A, g, A)</code>. Check that they agree and time them for a network with 2 000 nodes.
-<code>resistor_lab.random_network(n, extra)</code> gives a connected random branch list to time on; start small.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
+<p>With <span class="arithmatex">\(y = Ax\)</span>, <span class="arithmatex">\(x^\top G x = (Ax)^\top \operatorname{diag}(g) (Ax) = \sum_k g_k (x_{f_k} - x_{t_k})^2 \ge 0\)</span> when every <span class="arithmatex">\(g_k &gt; 0\)</span>. If <span class="arithmatex">\(Gx = 0\)</span>, every term vanishes, so <span class="arithmatex">\(x\)</span> is equal at the two ends of every branch: constant on each connected component.</p>
 </div>
 </div>
 </div>
@@ -2912,18 +3018,35 @@ you can also do it here with NumPy and SciPy.)</p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">fr</span><span class="p">,</span> <span class="n">to</span><span class="p">,</span> <span class="n">g</span> <span class="o">=</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">random_network</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fr</span><span class="p">),</span> <span class="s1">'branches on 200 nodes'</span><span class="p">)</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Numeric check on the lab network: x^T G x and the sum of g_k (x_f - x_t)^2 for a random x</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">gmat</span> <span class="o">=</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">resistor_lab</span><span class="o">.</span><span class="n">FR</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">TO</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">G</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">N_NODES</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">resistor_lab</span><span class="o">.</span><span class="n">N_NODES</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">resistor_lab</span><span class="o">.</span><span class="n">quadratic_form</span><span class="p">(</span><span class="n">gmat</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">FR</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">TO</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">G</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5">fr, to, g = resistor_lab.random_network(200, 100)
-print(len(fr), 'branches on 200 nodes')</div>
+<div class="clipboard-copy-txt" id="cell-5"># Numeric check on the lab network: x^T G x and the sum of g_k (x_f - x_t)^2 for a random x
+a, gmat = resistor_lab.build(resistor_lab.FR, resistor_lab.TO, resistor_lab.G, resistor_lab.N_NODES)
+x = np.random.default_rng(1).normal(size=resistor_lab.N_NODES)
+print(resistor_lab.quadratic_form(gmat, resistor_lab.FR, resistor_lab.TO, resistor_lab.G, x))</div>
 </div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-3-octave">Exercise 3 <em>(Octave)</em><a class="anchor-link" href="#exercise-3-octave">¶</a></h2><p>Build two disjoint triangles as one network (6 nodes, 6 branches). Compute <code>eig</code>, <code>rank</code> and <code>null</code> of <span class="arithmatex">\(G\)</span>. How
+many zero eigenvalues are there, and what is the rank? (<code>two_triangles.m</code> in this folder is the Octave solution;
+you can also do it here with NumPy and SciPy.)</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=10">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2950,19 +3073,19 @@ print(len(fr), 'branches on 200 nodes')</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5-jupyter-numpy">Exercise 5 <em>(Jupyter: NumPy)</em><a class="anchor-link" href="#exercise-5-jupyter-numpy">¶</a></h2><p>Let <span class="arithmatex">\(G' = G + g\, a a^\top\)</span>. Show that <span class="arithmatex">\(G' x = G x + g\,(a^\top x)\, a\)</span> and verify it numerically for a random <span class="arithmatex">\(x\)</span>;
-explain why this costs <span class="arithmatex">\(O(n)\)</span> instead of <span class="arithmatex">\(O(n^2)\)</span>.</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
+<p>Two zero eigenvalues, one per triangle, and rank <span class="arithmatex">\(4 = 6 - 2\)</span>; the null space is spanned by vectors constant on each triangle. <code>two_triangles.m</code> is the Octave solution; the cell below repeats the count with the lab functions.</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=12">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2980,28 +3103,35 @@ explain why this costs <span class="arithmatex">\(O(n)\)</span> instead of <span
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Eigenvalues, number of zero eigenvalues and rank of G for two disjoint unit triangles</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">g2</span> <span class="o">=</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">checks</span><span class="p">(</span><span class="n">g2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s1">'eigenvalues'</span><span class="p">],</span> <span class="s1">'zero eigenvalues'</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="s1">'zero_eigenvalues'</span><span class="p">],</span> <span class="s1">'rank'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_rank</span><span class="p">(</span><span class="n">g2</span><span class="p">))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-7"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-7"># Eigenvalues, number of zero eigenvalues and rank of G for two disjoint unit triangles
+_, g2 = resistor_lab.build(np.array([0, 1, 2, 3, 4, 5]), np.array([1, 2, 0, 4, 5, 3]), np.ones(6), 6)
+c = resistor_lab.checks(g2)
+print(c['eigenvalues'], 'zero eigenvalues', c['zero_eigenvalues'], 'rank', np.linalg.matrix_rank(g2))</div>
 </div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=13">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-6-jupyter-pandas-numpy">Exercise 6 <em>(Jupyter: pandas + NumPy)</em><a class="anchor-link" href="#exercise-6-jupyter-pandas-numpy">¶</a></h2><p>Store the branch list of the lab in a pandas <code>DataFrame</code> with columns <code>from</code>, <code>to</code>, <code>g</code>, write it to CSV and
-rebuild <span class="arithmatex">\(A\)</span> from the file. Add a column with the branch currents of lab step 3 and sort by absolute current.</p>
+<h2 id="exercise-4-jupyter-numpy">Exercise 4 <em>(Jupyter: NumPy)</em><a class="anchor-link" href="#exercise-4-jupyter-numpy">¶</a></h2><p>Implement <span class="arithmatex">\(A^\top \operatorname{diag}(g) A\)</span> three ways: explicit <code>np.diag</code>, <code>A.T @ (g[:, None] * A)</code> and
+<code>np.einsum("ki,k,kj-&gt;ij", A, g, A)</code>. Check that they agree and time them for a network with 2 000 nodes.
+<code>resistor_lab.random_network(n, extra)</code> gives a connected random branch list to time on; start small.</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=14">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=15">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3019,16 +3149,18 @@ rebuild <span class="arithmatex">\(A\)</span> from the file. Add a column with t
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">branch_table</span><span class="o">.</span><span class="n">branch_frame</span><span class="p">())</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="n">fr</span><span class="p">,</span> <span class="n">to</span><span class="p">,</span> <span class="n">g</span> <span class="o">=</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">random_network</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fr</span><span class="p">),</span> <span class="s1">'branches on 200 nodes'</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-8">print(branch_table.branch_frame())</div>
+<div class="clipboard-copy-txt" id="cell-8">fr, to, g = resistor_lab.random_network(200, 100)
+print(len(fr), 'branches on 200 nodes')</div>
 </div>
 </div>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=15">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=16">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3049,6 +3181,248 @@ rebuild <span class="arithmatex">\(A\)</span> from the file. Add a column with t
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-9"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># The three products agree on the lab network; then their times on 500 nodes</span>
+<span class="c1"># (solutions.md quotes the full run, time_three_ways() with 2000 nodes, where plain einsum takes about 15 s)</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">resistor_lab</span><span class="o">.</span><span class="n">FR</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">TO</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">G</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">N_NODES</span><span class="p">)</span>
+<span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">,</span> <span class="n">g3</span> <span class="o">=</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">three_ways</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">G</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'three ways agree:'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">g1</span><span class="p">,</span> <span class="n">g2</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">g2</span><span class="p">,</span> <span class="n">g3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> s'</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">time_three_ways</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">250</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-10"># The three products agree on the lab network; then their times on 500 nodes
+# (solutions.md quotes the full run, time_three_ways() with 2000 nodes, where plain einsum takes about 15 s)
+a, _ = resistor_lab.build(resistor_lab.FR, resistor_lab.TO, resistor_lab.G, resistor_lab.N_NODES)
+g1, g2, g3 = resistor_lab.three_ways(a, resistor_lab.G)
+print('three ways agree:', np.allclose(g1, g2) and np.allclose(g2, g3))
+print({k: f'{t:.3f} s' for k, t in resistor_lab.time_three_ways(500, 250).items()})</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5-jupyter-numpy">Exercise 5 <em>(Jupyter: NumPy)</em><a class="anchor-link" href="#exercise-5-jupyter-numpy">¶</a></h2><p>Let <span class="arithmatex">\(G' = G + g\, a a^\top\)</span>. Show that <span class="arithmatex">\(G' x = G x + g\,(a^\top x)\, a\)</span> and verify it numerically for a random <span class="arithmatex">\(x\)</span>;
+explain why this costs <span class="arithmatex">\(O(n)\)</span> instead of <span class="arithmatex">\(O(n^2)\)</span>.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-11"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+<p><span class="arithmatex">\(G'x = Gx + g\,(a^\top x)\,a\)</span> by linearity. Forming <span class="arithmatex">\(G'\)</span> is an <span class="arithmatex">\(O(n^2)\)</span> outer product; the right side needs one inner product, one scaling and one addition, <span class="arithmatex">\(O(n)\)</span> on top of <span class="arithmatex">\(Gx\)</span>.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-12">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># max |G'x - (Gx + g (a^T x) a)| for the new branch 0 -&gt; 5 with g = 1 and the random x of Exercise 2</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">gmat</span> <span class="o">=</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">resistor_lab</span><span class="o">.</span><span class="n">FR</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">TO</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">G</span><span class="p">,</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">N_NODES</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">resistor_lab</span><span class="o">.</span><span class="n">N_NODES</span><span class="p">)</span>
+<span class="n">a_new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">])</span>
+<span class="n">lhs</span><span class="p">,</span> <span class="n">rhs</span> <span class="o">=</span> <span class="n">resistor_lab</span><span class="o">.</span><span class="n">rank_one_product</span><span class="p">(</span><span class="n">gmat</span><span class="p">,</span> <span class="n">a_new</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lhs</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">rhs</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s1">.1e</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-12"># max |G'x - (Gx + g (a^T x) a)| for the new branch 0 -&gt; 5 with g = 1 and the random x of Exercise 2
+_, gmat = resistor_lab.build(resistor_lab.FR, resistor_lab.TO, resistor_lab.G, resistor_lab.N_NODES)
+x = np.random.default_rng(1).normal(size=resistor_lab.N_NODES)
+a_new = np.array([1.0, 0, 0, 0, 0, -1.0])
+lhs, rhs = resistor_lab.rank_one_product(gmat, a_new, 1.0, x)
+print(f'{np.abs(lhs - rhs).max():.1e}')</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-6-jupyter-pandas-numpy">Exercise 6 <em>(Jupyter: pandas + NumPy)</em><a class="anchor-link" href="#exercise-6-jupyter-pandas-numpy">¶</a></h2><p>Store the branch list of the lab in a pandas <code>DataFrame</code> with columns <code>from</code>, <code>to</code>, <code>g</code>, write it to CSV and
+rebuild <span class="arithmatex">\(A\)</span> from the file. Add a column with the branch currents of lab step 3 and sort by absolute current.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=24">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-13">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">branch_table</span><span class="o">.</span><span class="n">branch_frame</span><span class="p">())</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-13">print(branch_table.branch_frame())</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=25">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-14">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-14"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-6">Exercise 6 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=27">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-15">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># CSV round trip, A rebuilt from the file, and the branch table sorted by absolute current</span>
+<span class="n">branch_table</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-15"># CSV round trip, A rebuilt from the file, and the branch table sorted by absolute current
+branch_table.main()</div>
 </div>
 </div>
 </div>

@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2 (Jupyter: JAX)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3 (Jupyter: JAX + NumPy)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2001,6 +2052,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 4 (Jupyter: NumPy)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2013,6 +2081,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 5 (Jupyter: JAX)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2023,6 +2108,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 6 (Jupyter: pandas + matplotlib; ToOp container)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2814,6 +2916,21 @@ a value hash computed once).</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
+<p>The benefit: <code>id(self)</code> costs nothing, while a value hash would hash the <code>HashableArrayWrapper</code> arrays on every
+one of millions of calls. The risks: stale programs when a field is mutated in place, spurious recompilations
+for every copy with equal values, and recycled ids after garbage collection. A safer design is a frozen
+dataclass whose hash of the array contents is computed once in <code>__post_init__</code>; Exercise 2 runs both designs.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="exercise-2-jupyter-jax">Exercise 2 <em>(Jupyter: JAX)</em><a class="anchor-link" href="#exercise-2-jupyter-jax">¶</a></h2><p>Reproduce the stale-result trap without ToOp: a jitted function with a static argument whose class defines
 <code>__hash__</code> as <code>id(self)</code> and <code>__eq__</code> as identity. Show that mutating a field in place returns the old result,
 and that <code>dataclasses.replace</code> recompiles. Then write a <code>pytest</code> test that would have caught it.</p>
@@ -2821,7 +2938,7 @@ and that <code>dataclasses.replace</code> recompiles. Then write a <code>pytest<
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2848,20 +2965,20 @@ and that <code>dataclasses.replace</code> recompiles. Then write a <code>pytest<
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3-jupyter-jax-numpy">Exercise 3 <em>(Jupyter: JAX + NumPy)</em><a class="anchor-link" href="#exercise-3-jupyter-jax-numpy">¶</a></h2><p>In <code>mutate.py</code> the loop bound <code>n_subs_mutated</code> is a traced Poisson draw. Write a toy version with
-<code>lax.fori_loop</code> and a traced bound, and a second one with a Python <code>for</code> over the same draw. Which one compiles
-once, and what does <code>jax.make_jaxpr</code> show for each?</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
+<p>The test that catches the trap checks that the result follows the configuration it was computed with,
+<code>assert worst(flows, config).shape == (config.n_worst,)</code> after the mutation (<code>test_stale_hash.py</code>).</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2879,31 +2996,35 @@ once, and what does <code>jax.make_jaxpr</code> show for each?</p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 2: result shapes and trace counts of the identity-hashed and the frozen configuration</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">stale_hash</span>
+
+<span class="n">stale_hash</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-4"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-4"># Exercise 2: result shapes and trace counts of the identity-hashed and the frozen configuration
+import stale_hash
+
+stale_hash.main()</div>
 </div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4-jupyter-numpy">Exercise 4 <em>(Jupyter: NumPy)</em><a class="anchor-link" href="#exercise-4-jupyter-numpy">¶</a></h2><p>Check on your machine what <code>np.dtype(int)</code>, <code>np.dtype("long")</code> and <code>np.random.randint(2**32)</code> do, and what
-<code>jnp.full(3, 7, dtype=int).dtype</code> is with and without <code>jax_enable_x64</code>. The <code>int_dtype()</code> docstring on the
-course fork's <code>feat/add-docker-compose</code> branch attributes two Windows-only failures to platform integer widths
-(a padding sentinel stored as <code>-1</code>, a <code>jax.lax.scan</code> carry type mismatch); which can you reproduce with ToOp's
-pinned NumPy 2.x, and why does NumPy's version matter?</p>
+<h2 id="exercise-3-jupyter-jax-numpy">Exercise 3 <em>(Jupyter: JAX + NumPy)</em><a class="anchor-link" href="#exercise-3-jupyter-jax-numpy">¶</a></h2><p>In <code>mutate.py</code> the loop bound <code>n_subs_mutated</code> is a traced Poisson draw. Write a toy version with
+<code>lax.fori_loop</code> and a traced bound, and a second one with a Python <code>for</code> over the same draw. Which one compiles
+once, and what does <code>jax.make_jaxpr</code> show for each?</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2930,21 +3051,20 @@ pinned NumPy 2.x, and why does NumPy's version matter?</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5-jupyter-jax">Exercise 5 <em>(Jupyter: JAX)</em><a class="anchor-link" href="#exercise-5-jupyter-jax">¶</a></h2><p>Set <code>XLA_FLAGS=--xla_force_host_platform_device_count=4</code> before importing JAX, <code>pmap</code> a function over a
-leading axis of size 4 with <code>donate_argnums=(0,)</code>, and try to read the donated input afterwards. Why does ToOp
-donate the result storage in <code>topology_looper.py</code>? (In a notebook whose kernel has already imported JAX, run
-the experiment in a subprocess, as <code>pmap_donate.run_in_subprocess</code> does.)</p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
+<p>The <code>fori_loop</code> with a traced bound compiles once: its jaxpr is one <code>while</code> whose bound is an input. The Python
+<code>for</code> is unrolled at trace time, so every distinct bound is a new program.</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=11">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=12">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2962,31 +3082,37 @@ the experiment in a subprocess, as <code>pmap_donate.run_in_subprocess</code> do
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 3: the twenty draws, the trace counts of both loops, and the two jaxprs</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">traced_loop</span>
+
+<span class="n">traced_loop</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-6"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-6"># Exercise 3: the twenty draws, the trace counts of both loops, and the two jaxprs
+import traced_loop
+
+traced_loop.main()</div>
 </div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-6-jupyter-pandas-matplotlib-toop-container">Exercise 6 <em>(Jupyter: pandas + matplotlib; ToOp container)</em><a class="anchor-link" href="#exercise-6-jupyter-pandas-matplotlib-toop-container">¶</a></h2><p>Run the DC stage of <code>notebooks/example3_e2e_pipeline.ipynb</code> (<code>run_dc_optimization_stage</code>) for a fixed number
-of iterations with <code>lf_config.max_num_splits</code> set to 1, 2, 4 and 8 (keep <code>split_subs</code> descriptor cells at
-most 2, so every value is valid) and plot seconds per iteration against <code>max_num_splits</code>. Compare with the cost
-statement in <code>packages/dc_solver_pkg/README.md</code>: are the extra split slots paid for even when most topologies
-use one?</p>
+<h2 id="exercise-4-jupyter-numpy">Exercise 4 <em>(Jupyter: NumPy)</em><a class="anchor-link" href="#exercise-4-jupyter-numpy">¶</a></h2><p>Check on your machine what <code>np.dtype(int)</code>, <code>np.dtype("long")</code> and <code>np.random.randint(2**32)</code> do, and what
+<code>jnp.full(3, 7, dtype=int).dtype</code> is with and without <code>jax_enable_x64</code>. The <code>int_dtype()</code> docstring on the
+course fork's <code>feat/add-docker-compose</code> branch attributes two Windows-only failures to platform integer widths
+(a padding sentinel stored as <code>-1</code>, a <code>jax.lax.scan</code> carry type mismatch); which can you reproduce with ToOp's
+pinned NumPy 2.x, and why does NumPy's version matter?</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=13">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3009,6 +3135,200 @@ use one?</p>
 <div class="clipboard-copy-txt" id="cell-7"># your answer here</div>
 </div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+<p>Neither Windows failure reproduces with NumPy 2.x: <code>np.dtype(int)</code> is 64-bit everywhere since NumPy 2.0, and
+only <code>'long'</code> still follows the 32-bit C type on Windows. Under NumPy 1.x <code>dtype(int)</code> was <code>int32</code> on Windows,
+so <code>int_max()</code> truncated to <code>-1</code> and an <code>int32</code> array met an <code>int64</code> scan carry.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 4: NumPy's integer widths here, then JAX's with and without x64 (two subprocesses)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">int_widths</span>
+
+<span class="n">int_widths</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-8"># Exercise 4: NumPy's integer widths here, then JAX's with and without x64 (two subprocesses)
+import int_widths
+
+int_widths.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5-jupyter-jax">Exercise 5 <em>(Jupyter: JAX)</em><a class="anchor-link" href="#exercise-5-jupyter-jax">¶</a></h2><p>Set <code>XLA_FLAGS=--xla_force_host_platform_device_count=4</code> before importing JAX, <code>pmap</code> a function over a
+leading axis of size 4 with <code>donate_argnums=(0,)</code>, and try to read the donated input afterwards. Why does ToOp
+donate the result storage in <code>topology_looper.py</code>? (In a notebook whose kernel has already imported JAX, run
+the experiment in a subprocess, as <code>pmap_donate.run_in_subprocess</code> does.)</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-9"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+<p>On CPU, <code>pmap</code> accepts the donation and ignores it (the input is still readable), while <code>jit</code> deletes the
+donated input; on a GPU the <code>pmap</code> input is deleted too. ToOp donates the result storage because it is the
+largest array of the call and is only overwritten, so donation halves the peak memory that limits the batch
+size.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 5: four fake CPU devices, pmap and jit with donation, run in a fresh interpreter</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pmap_donate</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">pmap_donate</span><span class="o">.</span><span class="n">run_in_subprocess</span><span class="p">())</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-10"># Exercise 5: four fake CPU devices, pmap and jit with donation, run in a fresh interpreter
+import pmap_donate
+
+print(pmap_donate.run_in_subprocess())</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-6-jupyter-pandas-matplotlib-toop-container">Exercise 6 <em>(Jupyter: pandas + matplotlib; ToOp container)</em><a class="anchor-link" href="#exercise-6-jupyter-pandas-matplotlib-toop-container">¶</a></h2><p>Run the DC stage of <code>notebooks/example3_e2e_pipeline.ipynb</code> (<code>run_dc_optimization_stage</code>) for a fixed number
+of iterations with <code>lf_config.max_num_splits</code> set to 1, 2, 4 and 8 (keep <code>split_subs</code> descriptor cells at
+most 2, so every value is valid) and plot seconds per iteration against <code>max_num_splits</code>. Compare with the cost
+statement in <code>packages/dc_solver_pkg/README.md</code>: are the extra split slots paid for even when most topologies
+use one?</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-11"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-6">Exercise 6 in solutions.md</a></p>
+<p>This one needs ToOp: <code>split_slots_toop.py</code> times <code>run_solver</code> on 64 unsplit topologies with 1 to 16 empty split
+slots; run it with ToOp's interpreter (its test runs with <code>make test-toop</code>). The extra slots are paid for even
+when empty, but less than proportionally: from 1 to 16 slots costs +33 % on case57 and +47 % on case300,
+because the contingency analysis dominates. Set <code>max_num_splits</code> to the number of simultaneous splits an
+operator would accept.</p>
 </div>
 </div>
 </div>

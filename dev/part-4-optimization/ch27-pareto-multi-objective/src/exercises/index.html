@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2002,6 +2053,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2012,6 +2080,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2793,8 +2878,10 @@ selects the unsupported ones. <em>(GeoGebra)</em></p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-2">Exercise 2<a class="anchor-link" href="#exercise-2">¶</a></h2><p>Prove that every optimum of a weighted sum with strictly positive weights is Pareto optimal, and give an example
-with a zero weight whose optimum is only weakly Pareto optimal. <em>(pen and paper)</em></p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
+<p>The weighted sum moves its contact point <span class="arithmatex">\((1, 9) \to (3, 4) \to (6, 2) \to (9, 1)\)</span> as the weight of <span class="arithmatex">\(f_1\)</span>
+decreases, at <span class="arithmatex">\(w = 5/7, 2/5, 1/4\)</span>, and never touches <span class="arithmatex">\((4, 3.5)\)</span>, which lies above the segment from <span class="arithmatex">\((3, 4)\)</span> to
+<span class="arithmatex">\((6, 2)\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2817,9 +2904,19 @@ with a zero weight whose optimum is only weakly Pareto optimal. <em>(pen and pap
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 1: the non-dominated, supported and unsupported points, and the weighted-sum winners over 1001 weights</span>
+<span class="n">P</span> <span class="o">=</span> <span class="n">pareto</span><span class="o">.</span><span class="n">POINTS</span>
+<span class="n">nd</span><span class="p">,</span> <span class="n">supported</span> <span class="o">=</span> <span class="n">pareto</span><span class="o">.</span><span class="n">non_dominated_mask</span><span class="p">(</span><span class="n">P</span><span class="p">),</span> <span class="n">pareto</span><span class="o">.</span><span class="n">supported_mask</span><span class="p">(</span><span class="n">P</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'non-dominated:'</span><span class="p">,</span> <span class="n">P</span><span class="p">[</span><span class="n">nd</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'supported:'</span><span class="p">,</span> <span class="n">P</span><span class="p">[</span><span class="n">supported</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="s1">' unsupported:'</span><span class="p">,</span> <span class="n">P</span><span class="p">[</span><span class="n">nd</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">supported</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'weighted-sum winners (indices):'</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">pareto</span><span class="o">.</span><span class="n">weighted_sum_sweep</span><span class="p">(</span><span class="n">P</span><span class="p">)))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3"># your work here</div>
+<div class="clipboard-copy-txt" id="cell-3"># Exercise 1: the non-dominated, supported and unsupported points, and the weighted-sum winners over 1001 weights
+P = pareto.POINTS
+nd, supported = pareto.non_dominated_mask(P), pareto.supported_mask(P)
+print('non-dominated:', P[nd].tolist())
+print('supported:', P[supported].tolist(), ' unsupported:', P[nd &amp; ~supported].tolist())
+print('weighted-sum winners (indices):', sorted(pareto.weighted_sum_sweep(P)))</div>
 </div>
 </div>
 </div>
@@ -2832,8 +2929,8 @@ with a zero weight whose optimum is only weakly Pareto optimal. <em>(pen and pap
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3">Exercise 3<a class="anchor-link" href="#exercise-3">¶</a></h2><p>Implement fast non-dominated sorting and crowding distance in NumPy and test them against pymoo's
-<code>NonDominatedSorting</code> on 1,000 random points in 3 objectives. <em>(Jupyter: NumPy + pymoo)</em></p>
+<h2 id="exercise-2">Exercise 2<a class="anchor-link" href="#exercise-2">¶</a></h2><p>Prove that every optimum of a weighted sum with strictly positive weights is Pareto optimal, and give an example
+with a zero weight whose optimum is only weakly Pareto optimal. <em>(pen and paper)</em></p>
 </div>
 </div>
 </div>
@@ -2871,9 +2968,11 @@ with a zero weight whose optimum is only weakly Pareto optimal. <em>(pen and pap
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4">Exercise 4<a class="anchor-link" href="#exercise-4">¶</a></h2><p>Compute the two-objective hypervolume of a front by sorting and summing rectangles, compare with moocore, and
-plot how the value changes when the reference point moves from the nadir point to 1.1 and 2 times the nadir.
-<em>(Jupyter: NumPy + matplotlib)</em></p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
+<p>If <span class="arithmatex">\(y\)</span> dominated the optimum <span class="arithmatex">\(x^*\)</span> of a weighted sum with every <span class="arithmatex">\(w_i &gt; 0\)</span>, the term of the objective where <span class="arithmatex">\(y\)</span>
+is strictly better would make <span class="arithmatex">\(\sum_i w_i f_i(y) &lt; \sum_i w_i f_i(x^*)\)</span>, a contradiction. With <span class="arithmatex">\(w = (1, 0)\)</span> on
+the points <span class="arithmatex">\((1, 2), (1, 3), (2, 1)\)</span>, both <span class="arithmatex">\((1, 2)\)</span> and <span class="arithmatex">\((1, 3)\)</span> are optimal, and <span class="arithmatex">\((1, 3)\)</span> is dominated by
+<span class="arithmatex">\((1, 2)\)</span>: only weakly Pareto optimal.</p>
 </div>
 </div>
 </div>
@@ -2896,9 +2995,15 @@ plot how the value changes when the reference point moves from the nadir point t
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 2: the weighted-sum optima (indices) for the weights (1, 0) and (0.9, 0.1)</span>
+<span class="n">weak</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'w = (1, 0):'</span><span class="p">,</span> <span class="n">pareto</span><span class="o">.</span><span class="n">weighted_sum_argmin</span><span class="p">(</span><span class="n">weak</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'w = (0.9, 0.1):'</span><span class="p">,</span> <span class="n">pareto</span><span class="o">.</span><span class="n">weighted_sum_argmin</span><span class="p">(</span><span class="n">weak</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">])))</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5"># your work here</div>
+<div class="clipboard-copy-txt" id="cell-5"># Exercise 2: the weighted-sum optima (indices) for the weights (1, 0) and (0.9, 0.1)
+weak = np.array([[1, 2], [1, 3], [2, 1]], dtype=float)
+print('w = (1, 0):', pareto.weighted_sum_argmin(weak, np.array([1, 0])))
+print('w = (0.9, 0.1):', pareto.weighted_sum_argmin(weak, np.array([0.9, 0.1])))</div>
 </div>
 </div>
 </div>
@@ -2911,10 +3016,8 @@ plot how the value changes when the reference point moves from the nadir point t
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5">Exercise 5<a class="anchor-link" href="#exercise-5">¶</a></h2><p>With <code>n_cells_per_dim = (5, 45)</code>, give two topologies in different cells where one dominates the other in
-(<code>split_subs</code>, <code>switching_distance</code>, <code>overload_energy_n_1</code>), and two in the same edge cell that would be in
-different cells without clipping. What does each case mean for an operator reading the repertoire?
-<em>(pen and paper)</em></p>
+<h2 id="exercise-3">Exercise 3<a class="anchor-link" href="#exercise-3">¶</a></h2><p>Implement fast non-dominated sorting and crowding distance in NumPy and test them against pymoo's
+<code>NonDominatedSorting</code> on 1,000 random points in 3 objectives. <em>(Jupyter: NumPy + pymoo)</em></p>
 </div>
 </div>
 </div>
@@ -2940,6 +3043,235 @@ different cells without clipping. What does each case mean for an operator readi
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-6"># your work here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
+<p>The comparison with pymoo needs the labs container: <code>pymoo_sorting_labs.py</code> and <code>exercises_labs.ipynb</code>, run by
+<code>make test-labs</code>. The ranks are identical, and pymoo's crowding distances times 3 (the number of objectives) equal
+<code>crowding_distance</code> on every front of more than two points.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=13">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-7">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 3: fronts of 1,000 random points in 3 objectives (seed 27), and the boundary points of the first front</span>
+<span class="n">cloud</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">27</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">ranks</span> <span class="o">=</span> <span class="n">pareto</span><span class="o">.</span><span class="n">fast_non_dominated_sort</span><span class="p">(</span><span class="n">cloud</span><span class="p">)</span>
+<span class="n">crowd</span> <span class="o">=</span> <span class="n">pareto</span><span class="o">.</span><span class="n">crowding_distance</span><span class="p">(</span><span class="n">cloud</span><span class="p">,</span> <span class="n">ranks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ranks</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1"> fronts, </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">ranks</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s1"> points in the first'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">crowd</span><span class="p">[</span><span class="n">ranks</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s1"> points of the first front with infinite crowding distance'</span><span class="p">)</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-7"># Exercise 3: fronts of 1,000 random points in 3 objectives (seed 27), and the boundary points of the first front
+cloud = np.random.default_rng(seed=27).random((1000, 3))
+ranks = pareto.fast_non_dominated_sort(cloud)
+crowd = pareto.crowding_distance(cloud, ranks)
+print(f'{ranks.max() + 1} fronts, {np.sum(ranks == 0)} points in the first')
+print(f'{np.isinf(crowd[ranks == 0]).sum()} points of the first front with infinite crowding distance')</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-4">Exercise 4<a class="anchor-link" href="#exercise-4">¶</a></h2><p>Compute the two-objective hypervolume of a front by sorting and summing rectangles, compare with moocore, and
+plot how the value changes when the reference point moves from the nadir point to 1.1 and 2 times the nadir.
+<em>(Jupyter: NumPy + matplotlib)</em></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-8"># your work here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+<p><span class="arithmatex">\(HV\)</span> is quadratic in the factor that scales the reference point, so its plot is a convex increasing curve. The
+moocore comparison (<code>moocore_hypervolume_labs.py</code>, <code>make test-labs</code>) gives the same values.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 4: hypervolume of the Exercise 1 points for reference points 1.0, 1.1, ..., 2.0 times the nadir</span>
+<span class="n">nadir</span> <span class="o">=</span> <span class="n">pareto</span><span class="o">.</span><span class="n">POINTS</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">factor</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">factor</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> x nadir: HV = </span><span class="si">{</span><span class="n">pareto</span><span class="o">.</span><span class="n">hypervolume_2d</span><span class="p">(</span><span class="n">pareto</span><span class="o">.</span><span class="n">POINTS</span><span class="p">,</span><span class="w"> </span><span class="n">factor</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nadir</span><span class="p">)</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-9"># Exercise 4: hypervolume of the Exercise 1 points for reference points 1.0, 1.1, ..., 2.0 times the nadir
+nadir = pareto.POINTS.max(axis=0)
+for factor in np.linspace(1, 2, 11):
+    print(f'{factor:.1f} x nadir: HV = {pareto.hypervolume_2d(pareto.POINTS, factor * nadir):.2f}')</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5">Exercise 5<a class="anchor-link" href="#exercise-5">¶</a></h2><p>With <code>n_cells_per_dim = (5, 45)</code>, give two topologies in different cells where one dominates the other in
+(<code>split_subs</code>, <code>switching_distance</code>, <code>overload_energy_n_1</code>), and two in the same edge cell that would be in
+different cells without clipping. What does each case mean for an operator reading the repertoire?
+<em>(pen and paper)</em></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your work here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-10"># your work here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+<p>A repertoire keeps the best topology of each cell, not a front: an elite can be dominated by the elite of
+another cell. With clipping, the last cell of an axis holds every larger value, so its label is only a lower
+bound on the effort; read the metrics stored with the elite.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exercise 5: clipped and exact cells of five descriptors, and the dominated elites of the synthetic repertoire</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">44</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">44</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="s1">'cell'</span><span class="p">,</span> <span class="n">repertoire_cells</span><span class="o">.</span><span class="n">cell_index</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="s1">' exact cell'</span><span class="p">,</span> <span class="n">repertoire_cells</span><span class="o">.</span><span class="n">exact_cell_index</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">repertoire_cells</span><span class="o">.</span><span class="n">synthetic_repertoire</span><span class="p">()</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">repertoire_cells</span><span class="o">.</span><span class="n">analyse</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="si">}</span><span class="s1"> elites, </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s2">"dominated_count"</span><span class="p">]</span><span class="si">}</span><span class="s1"> dominated'</span><span class="p">)</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-11"># Exercise 5: clipped and exact cells of five descriptors, and the dominated elites of the synthetic repertoire
+for d in ((1, 2), (2, 5), (4, 44), (4, 60), (7, 44)):
+    print(d, 'cell', repertoire_cells.cell_index(d), ' exact cell', repertoire_cells.exact_cell_index(d))
+table = repertoire_cells.synthetic_repertoire()
+result = repertoire_cells.analyse(table)
+print(f'{len(table)} elites, {result["dominated_count"]} dominated')</div>
 </div>
 </div>
 </div>

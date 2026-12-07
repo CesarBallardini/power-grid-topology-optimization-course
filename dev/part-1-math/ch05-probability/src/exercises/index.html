@@ -1969,6 +1969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1979,6 +1996,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2025,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2002,6 +2053,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercise 4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2012,6 +2080,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Exercise 5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2795,8 +2880,8 @@ compute the three probabilities and <span class="arithmatex">\(E[K]\)</span>. <e
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-2">Exercise 2<a class="anchor-link" href="#exercise-2">¶</a></h2><p>Show that <span class="arithmatex">\(E[\max(N, 1)] = \lambda + e^{-\lambda}\)</span> and explain why clipping at 1 alone raises the mean while
-clipping at <span class="arithmatex">\(m\)</span> lowers it. <em>(Pen and paper)</em></p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-1">Exercise 1 in solutions.md</a></p>
+<p><span class="arithmatex">\(K = 1\)</span> exactly when <span class="arithmatex">\(N \in \{0, 1\}\)</span>, <span class="arithmatex">\(K = k\)</span> when <span class="arithmatex">\(N = k\)</span> for <span class="arithmatex">\(1 &lt; k &lt; m\)</span>, and <span class="arithmatex">\(K = m\)</span> when <span class="arithmatex">\(N \ge m\)</span>. For <span class="arithmatex">\(\lambda = 2\)</span>, <span class="arithmatex">\(m = 3\)</span>: <span class="arithmatex">\(3e^{-2}\)</span>, <span class="arithmatex">\(2e^{-2}\)</span> and <span class="arithmatex">\(1 - 5e^{-2}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2819,9 +2904,17 @@ clipping at <span class="arithmatex">\(m\)</span> lowers it. <em>(Pen and paper)
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># P(K = k) for lambda = 2, m = 3, and E[K]</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">clipped_poisson</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">cp</span><span class="o">.</span><span class="n">clipped_pmf</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'E[K] = </span><span class="si">{</span><span class="n">cp</span><span class="o">.</span><span class="n">clipped_mean</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-3"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-3"># P(K = k) for lambda = 2, m = 3, and E[K]
+import clipped_poisson as cp
+
+print(cp.clipped_pmf(2.0, 3).round(4).to_string())
+print(f'E[K] = {cp.clipped_mean(2.0, 3):.4f}')</div>
 </div>
 </div>
 </div>
@@ -2834,12 +2927,8 @@ clipping at <span class="arithmatex">\(m\)</span> lowers it. <em>(Pen and paper)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-3">Exercise 3<a class="anchor-link" href="#exercise-3">¶</a></h2><p>ToOp samples PST tap steps from integers <span class="arithmatex">\(k \in [-\lceil 4\sigma \rceil, \lceil 4\sigma \rceil]\)</span> with weights
-<span class="arithmatex">\(\propto e^{-k^2 / (2\sigma^2)}\)</span> (<code>_build_discrete_pst_step_distribution</code> in
-<code>optimizer/dc/genetic_functions/mutation/mutate_nodal_inj.py</code>). For <span class="arithmatex">\(\sigma = 1\)</span> tabulate the probabilities,
-and compute the probability that a PST selected for mutation does not move. With a selection probability
-of 0.2 per PST (the default), what fraction of PSTs actually change tap in one mutation, ignoring reset
-and clipping? <em>(Jupyter: NumPy + pandas)</em> <em>Answer:</em> <span class="arithmatex">\(P(k = 0) \approx 0.399\)</span>; about 12%.</p>
+<h2 id="exercise-2">Exercise 2<a class="anchor-link" href="#exercise-2">¶</a></h2><p>Show that <span class="arithmatex">\(E[\max(N, 1)] = \lambda + e^{-\lambda}\)</span> and explain why clipping at 1 alone raises the mean while
+clipping at <span class="arithmatex">\(m\)</span> lowers it. <em>(Pen and paper)</em></p>
 </div>
 </div>
 </div>
@@ -2877,9 +2966,8 @@ and clipping? <em>(Jupyter: NumPy + pandas)</em> <em>Answer:</em> <span class="a
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-4">Exercise 4<a class="anchor-link" href="#exercise-4">¶</a></h2><p>For <span class="arithmatex">\(n\)</span> independent Uniform(0, 1) values, show that <span class="arithmatex">\(E[\max] = n/(n+1)\)</span> and check it by simulation for
-<span class="arithmatex">\(n = 1, 10, 100\)</span>. Relate it to "the worst of many contingencies is almost always high". <em>(Pen and paper,
-then Jupyter: NumPy)</em></p>
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-2">Exercise 2 in solutions.md</a></p>
+<p>The lower clip changes only <span class="arithmatex">\(N = 0\)</span> into 1, adding exactly <span class="arithmatex">\(e^{-\lambda}\)</span> to the mean, so it can only raise it; the upper clip replaces every <span class="arithmatex">\(N &gt; m\)</span> by <span class="arithmatex">\(m\)</span>, removing <span class="arithmatex">\(E[(N - m)^+] &gt; 0\)</span>, so it can only lower it.</p>
 </div>
 </div>
 </div>
@@ -2902,9 +2990,15 @@ then Jupyter: NumPy)</em></p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># E[max(N, 1)] = lambda + exp(-lambda) for lambda = 2, and the clipped mean with an upper clip that never acts</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">clipped_poisson</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">cp</span><span class="o">.</span><span class="n">mean_of_max_with_one</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">cp</span><span class="o">.</span><span class="n">clipped_mean</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-5"># your answer here</div>
+<div class="clipboard-copy-txt" id="cell-5"># E[max(N, 1)] = lambda + exp(-lambda) for lambda = 2, and the clipped mean with an upper clip that never acts
+import clipped_poisson as cp
+
+print(f'{cp.mean_of_max_with_one(2.0):.4f} {cp.clipped_mean(2.0, 60):.4f}')</div>
 </div>
 </div>
 </div>
@@ -2917,10 +3011,12 @@ then Jupyter: NumPy)</em></p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="exercise-5">Exercise 5<a class="anchor-link" href="#exercise-5">¶</a></h2><p>A stochastic optimizer returns a best cost <span class="arithmatex">\(C = 100 + 10\,Z\)</span> with <span class="arithmatex">\(Z \sim \mathcal{N}(0, 1)\)</span> per run. Simulate
-30 runs for two variants whose means differ by 3. Plot both empirical CDFs and report mean, median and
-the 10% and 90% quantiles. Would one run per variant have told them apart? <em>(Jupyter: NumPy + pandas +
-matplotlib)</em></p>
+<h2 id="exercise-3">Exercise 3<a class="anchor-link" href="#exercise-3">¶</a></h2><p>ToOp samples PST tap steps from integers <span class="arithmatex">\(k \in [-\lceil 4\sigma \rceil, \lceil 4\sigma \rceil]\)</span> with weights
+<span class="arithmatex">\(\propto e^{-k^2 / (2\sigma^2)}\)</span> (<code>_build_discrete_pst_step_distribution</code> in
+<code>optimizer/dc/genetic_functions/mutation/mutate_nodal_inj.py</code>). For <span class="arithmatex">\(\sigma = 1\)</span> tabulate the probabilities,
+and compute the probability that a PST selected for mutation does not move. With a selection probability
+of 0.2 per PST (the default), what fraction of PSTs actually change tap in one mutation, ignoring reset
+and clipping? <em>(Jupyter: NumPy + pandas)</em> <em>Answer:</em> <span class="arithmatex">\(P(k = 0) \approx 0.399\)</span>; about 12%.</p>
 </div>
 </div>
 </div>
@@ -2946,6 +3042,223 @@ matplotlib)</em></p>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-6"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-3">Exercise 3 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=13">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-7">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Step probabilities for sigma = 1, P(step = 0) and the fraction of PSTs that change tap</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pst_steps</span>
+
+<span class="n">pst_steps</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-7"># Step probabilities for sigma = 1, P(step = 0) and the fraction of PSTs that change tap
+import pst_steps
+
+pst_steps.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-4">Exercise 4<a class="anchor-link" href="#exercise-4">¶</a></h2><p>For <span class="arithmatex">\(n\)</span> independent Uniform(0, 1) values, show that <span class="arithmatex">\(E[\max] = n/(n+1)\)</span> and check it by simulation for
+<span class="arithmatex">\(n = 1, 10, 100\)</span>. Relate it to "the worst of many contingencies is almost always high". <em>(Pen and paper,
+then Jupyter: NumPy)</em></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=15">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-8">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-8"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-4">Exercise 4 in solutions.md</a></p>
+<p><span class="arithmatex">\(P(M \le x) = x^n\)</span>, so <span class="arithmatex">\(E[M] = \int_0^1 (1 - x^n)\, dx = n/(n + 1)\)</span>. With 100 draws the maximum exceeds 0.9 essentially always: the worst of hundreds of contingencies sits near the top of its range in every topology, which is why ToOp also keeps the median and the top-<span class="arithmatex">\(k\)</span> list.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=17">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-9">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Exact and simulated E[max] of n uniforms for n = 1, 10, 100, with standard error and P(max &gt; 0.9)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">uniform_max</span>
+
+<span class="n">uniform_max</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-9"># Exact and simulated E[max] of n uniforms for n = 1, 10, 100, with standard error and P(max &gt; 0.9)
+import uniform_max
+
+uniform_max.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-5">Exercise 5<a class="anchor-link" href="#exercise-5">¶</a></h2><p>A stochastic optimizer returns a best cost <span class="arithmatex">\(C = 100 + 10\,Z\)</span> with <span class="arithmatex">\(Z \sim \mathcal{N}(0, 1)\)</span> per run. Simulate
+30 runs for two variants whose means differ by 3. Plot both empirical CDFs and report mean, median and
+the 10% and 90% quantiles. Would one run per variant have told them apart? <em>(Jupyter: NumPy + pandas +
+matplotlib)</em></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-10">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-10"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-5">Exercise 5 in solutions.md</a></p>
+<p>One run per variant would not tell them apart: A looks better than B with probability 0.584 only. At 30 runs each the gap is 1.16 standard errors, and 80 % power needs 174 runs per variant.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-11">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Summary of 30 runs per variant, single-run ordering probability, Welch test, runs needed; then the ECDFs</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">two_variants</span>
+
+<span class="n">two_variants</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+<span class="n">two_variants</span><span class="o">.</span><span class="n">plot_ecdfs</span><span class="p">(</span><span class="n">two_variants</span><span class="o">.</span><span class="n">simulate_runs</span><span class="p">());</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-11"># Summary of 30 runs per variant, single-run ordering probability, Welch test, runs needed; then the ECDFs
+import two_variants
+
+two_variants.main()
+two_variants.plot_ecdfs(two_variants.simulate_runs());</div>
 </div>
 </div>
 </div>

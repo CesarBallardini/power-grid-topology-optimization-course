@@ -2684,7 +2684,7 @@ steps 1–3. The answers to all five steps are in <a href="solutions/#lab-part-c
 <a href="src/lab_toop/">lab_toop.ipynb</a> (Parts A and B, ToOp) and <a href="src/lab/">lab.ipynb</a> (Part C).</p>
 </div>
 <h2 id="exercises">Exercises<a class="headerlink" href="#exercises" title="Permanent link">&para;</a></h2>
-<p>All statements are also in <a href="src/exercises/">exercises.ipynb</a>; the worked examples run in
+<p>All statements, each followed by its runnable solution, are also in <a href="src/exercises/">exercises.ipynb</a>; the worked examples run in
 <a href="src/examples/">examples.ipynb</a>.</p>
 <ol>
 <li>
@@ -2775,7 +2775,30 @@ the numbers quoted were produced with ToOp <code>ba1874e</code> on CPU.</p>
     the AC N-1 as well.</p>
 <p><strong>Solution:</strong> <a href="solutions/#exercise-10">Exercise 10</a>.</p>
 </li>
+<li>
+<p><em>(Jupyter: NumPy; pandapower for (e))</em> <strong>An N-1 limit set by angle, not by heat.</strong> Three identical, lossless
+    400 kV, 50 Hz single-circuit lines of 300 km join a generation area to a load area. Each has
+    <span class="arithmatex">\(x = 0.2665\ \Omega/\text{km}\)</span> and <span class="arithmatex">\(c = 13.3\)</span> nF/km, the constants of
+    <a href="../ch14-component-models/#exercises">the 4-conductor bundle of Chapter 14</a>, and a thermal limit of
+    2.5 kA. Use a practical loadability criterion: sending end at 1.0 pu, receiving end at 0.95 pu, and at most
+    <span class="arithmatex">\(35^\circ\)</span> across the corridor. (a) Compute each line's equivalent series reactance
+    <span class="arithmatex">\(X' = Z_c \sin(\beta \ell)\)</span>, compare it with <span class="arithmatex">\(x \ell\)</span>, and compute each line's transfer limit from heat (unity
+    power factor, rated voltage) and from the angle criterion. (b) Compute the corridor's N-0 and N-1 transfer
+    capability under each criterion. (c) A schedule asks for 2 800 MW. Apply a thermal-only DC N-1 check, as
+    ToOp's DC metrics do (<code>overload_energy_n_1</code>, <code>critical_branch_count_n_1</code>), and then the angle criterion with
+    one line out. (d) Find the line length below which the thermal limit is the binding one, and redo (c) with
+    lines of 150 km. (e) Optionally, build the corridor in pandapower, run the AC N-1 with the angle across the
+    corridor as the monitored quantity, and compare it with (c). See Glover &amp; Sarma §5.6,
+    Example 5.7 and Example 5.8.</p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-11">Exercise 11</a>.</p>
+</li>
 </ol>
+<p>Further practice: Glover &amp; Sarma Examples 5.7–5.8 and problems 5.33 and
+5.35–5.38 in Ch. 5 (how many lines a transfer needs with one of them out of
+service, §5.6); Example 6.12 (the range of generation that
+keeps every branch within its MVA limit; you can redo it in pandapower with the data of
+Example 6.9); optionally, with the PowerWorld Simulator demo and the book's
+case files, problems 5.40–5.41 and 6.38.</p>
 
 
 

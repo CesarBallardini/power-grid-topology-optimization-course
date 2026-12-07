@@ -2207,8 +2207,14 @@ open breaker matters for closing it (synchro-check) is left to
 <li>Free texts: Kuphaldt Vol. II, Ch. 10 "Polyphase AC Circuits"; MIT 6.061 notes Ch. 3 (polyphase networks)
   and Ch. 4 (symmetrical components); Overbye, ECEN 615 Lecture 3 slides (per unit, Ybus)
   <a href="https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2022/09/Lecture-3.pdf">https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2022/09/Lecture-3.pdf</a>.</li>
-<li>Textbooks: the three-phase chapter of any <a href="../ch08-dc-circuits/">Chapter 8</a> circuit book; Chapman (<a href="../ch11-transformers-psts-hvdc/">Chapter 11</a>) Ch. 2 for per-unit
-  transformer models.</li>
+<li>Textbooks:</li>
+<li>The three-phase chapter of any <a href="../ch08-dc-circuits/">Chapter 8</a> circuit book; Chapman
+    (<a href="../ch11-transformers-psts-hvdc/">Chapter 11</a>) Ch. 2 for per-unit transformer models.</li>
+<li>Glover &amp; Sarma, <em>Sistemas de potencia: análisis y diseño</em> (ES, 3rd ed.; editions and access in
+    <a href="../../part-3-power-systems/ch14-component-models/">Chapter 14</a>): §2.5–2.7 balanced
+    three-phase circuits and their power, §3.3 the per-unit system, §3.5
+    per-unit models of three-phase transformers and, at awareness level, §8.1 symmetrical
+    components.</li>
 <li>Documentation and tools: GeoGebra Classic <a href="https://www.geogebra.org/classic">https://www.geogebra.org/classic</a>; pandas
   <a href="https://pandas.pydata.org/docs/">https://pandas.pydata.org/docs/</a>; GNU Octave "Linear Algebra" <a href="https://docs.octave.org/latest/Linear-Algebra.html">https://docs.octave.org/latest/Linear-Algebra.html</a>.</li>
 </ul>
@@ -2255,7 +2261,7 @@ z_{\text{pu,new}} = z_{\text{pu,old}} \left(\frac{V_{\text{base,old}}}{V_{\text{
 <p>Solutions: <a href="solutions/#lab">Lab</a> · Notebook: <a href="src/lab/">lab.ipynb</a>.</p>
 </div>
 <h2 id="exercises">Exercises<a class="headerlink" href="#exercises" title="Permanent link">&para;</a></h2>
-<p>All statements are also in <a href="src/exercises/">exercises.ipynb</a>; the worked examples run in
+<p>All statements, each followed by its runnable solution, are also in <a href="src/exercises/">exercises.ipynb</a>; the worked examples run in
 <a href="src/examples/">examples.ipynb</a>.</p>
 <ol>
 <li>
@@ -2288,7 +2294,32 @@ z_{\text{pu,new}} = z_{\text{pu,old}} \left(\frac{V_{\text{base,old}}}{V_{\text{
    <span class="arithmatex">\(|V_1| \approx 0.967\)</span>, <span class="arithmatex">\(|V_0| = |V_2| \approx 0.033\)</span> pu.</p>
 <p><strong>Solution:</strong> <a href="solutions/#exercise-5">Exercise 5</a>.</p>
 </li>
+<li>
+<p>Per unit across three voltage zones. A 20 kV generator feeds a 380 kV line through a 600 MVA, 20/400 kV
+   step-up transformer with <span class="arithmatex">\(x = 0.14\)</span> pu on its own rating. The line is 120 km long with
+   <span class="arithmatex">\(z = 0.03 + j0.3\ \Omega/\text{km}\)</span> and no charging. At its far end a 300 MVA, 380/110 kV transformer with
+   <span class="arithmatex">\(x = 0.12\)</span> pu on its own rating feeds a load of 200 MW at power factor 0.9 lagging, held at 110 kV. Take
+   100 MVA and 380 kV in the line zone as the system base.
+   (a) Find the voltage bases of the generator and load zones through the turns ratios, and express the three
+   series elements in per unit on the system base.
+   (b) Compute the current in ampere in each zone, the generator terminal voltage in kV and its angle to the
+   load bus, and the complex power the generator delivers.
+   (c) Build the same grid in pandapower with bus nominal voltages 20, 380, 380 and 110 kV, run
+   <code>pandapower.runpp</code> with the generator voltage set so that the load bus sits at 1.0 pu, and read the <code>TAP</code>
+   and <code>BR_X</code> columns of <code>net._ppc["branch"]</code>. Which branch gets an off-nominal ratio, how large is it, and why
+   does pandapower's <span class="arithmatex">\(x\)</span> for that transformer differ from yours while the generator voltage in kV comes out the
+   same? Relate the ratio to the <span class="arithmatex">\(\tau\)</span> of <a href="../../part-3-power-systems/ch14-component-models/">Chapter 14</a>
+   and the <span class="arithmatex">\(x/\rho\)</span> of <a href="../ch11-transformers-psts-hvdc/">Chapter 11</a>, Exercise 2.
+   <em>(Pen and paper, then Jupyter: pandapower; Octave for (a)–(b))</em> See Glover &amp; Sarma §3.3,
+   Example 3.4 and §3.8.</p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-6">Exercise 6</a>.</p>
+</li>
 </ol>
+<p>Further practice: Glover &amp; Sarma Examples 3.3–3.5 and
+Example 3.8 (per unit across transformer zones), problems 5.1 and 5.8 in
+Ch. 5 (a short line, per phase), and, at awareness level,
+Examples 8.1–8.3 with problems 8.1–8.4 and 8.6 in Ch. 8
+(sequence components).</p>
 
 
 

@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-10-16T18:14:53.675165Z",
+      "created": "2026-12-07T13:00:24.165197Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-10-16T18:14:53.675165Z",
+      "last_modified": "2026-12-07T13:00:24.165197Z",
       "mimetype": null,
       "name": "src",
       "path": "part-3-power-systems/ch14-component-models/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-10-16T18:14:53.673928Z",
+  "created": "2026-12-07T13:00:24.161541Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-10-16T18:14:53.673928Z",
+  "last_modified": "2026-12-07T13:00:24.161541Z",
   "mimetype": null,
   "name": "ch14-component-models",
   "path": "part-3-power-systems/ch14-component-models",

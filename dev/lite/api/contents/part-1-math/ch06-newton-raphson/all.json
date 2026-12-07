@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-10-16T18:14:53.666998Z",
+      "created": "2026-12-07T13:00:24.146322Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-10-16T18:14:53.666998Z",
+      "last_modified": "2026-12-07T13:00:24.146322Z",
       "mimetype": null,
       "name": "src",
       "path": "part-1-math/ch06-newton-raphson/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-10-16T18:14:53.666006Z",
+  "created": "2026-12-07T13:00:24.144339Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-10-16T18:14:53.666006Z",
+  "last_modified": "2026-12-07T13:00:24.144339Z",
   "mimetype": null,
   "name": "ch06-newton-raphson",
   "path": "part-1-math/ch06-newton-raphson",
