@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-07T13:00:24.139555Z",
+      "created": "2026-12-07T13:53:38.606197Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-07T13:00:24.139555Z",
+      "last_modified": "2026-12-07T13:53:38.606197Z",
       "mimetype": null,
       "name": "src",
       "path": "part-1-math/ch03-graph-theory/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-07T13:00:24.137017Z",
+  "created": "2026-12-07T13:53:38.604354Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-07T13:00:24.137017Z",
+  "last_modified": "2026-12-07T13:53:38.604354Z",
   "mimetype": null,
   "name": "ch03-graph-theory",
   "path": "part-1-math/ch03-graph-theory",
