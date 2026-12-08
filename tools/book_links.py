@@ -7,6 +7,7 @@ scheme:
     [§6.6](book:ps/6.6) Newton–Raphson      a section (the heading ``## 6.6 ...``)
     [Ch. 4](book:ps/4)                      a chapter (the file cap-04.md)
     [Example 3.13](book:ps/ex3.13)          a worked example (the heading ``### Ejemplo 3.13 ...``)
+    [Practice 9.1](book:as/pp9.1)           a practice problem (the heading ``### Problema de práctica 9.1``)
 
 By default (CI, ``mike deploy``, ``make docs``) the hook writes the link text alone, so the published site shows
 "§6.6" as plain text and no book is part of it.
@@ -14,15 +15,16 @@ By default (CI, ``mike deploy``, ``make docs``) the hook writes the link text al
 With ``BOOKS=1`` (``BOOKS=1 make docs-serve``) and a book's folder present, the book becomes part of the site,
 to read it and to review the conversion:
 
-- its chapter files and images are added under ``_books/<book>/``, with an id on every numbered section and
-  example heading, and each ``book:`` link points at its heading; a key that names no heading fails the build;
+- its chapter files and images are added under ``_books/<book>/``, with an id on every numbered section,
+  example and practice-problem heading, and each ``book:`` link points at its heading; a key that names no
+  heading fails the build;
 - the nav gets a "Local book copies" section with one entry per chapter;
-- each page marker of the conversion (``<!-- scan page-200.pdf · p. 216 · cap. 5 -->``) becomes a link,
-  "p. 216", to that scan's PDF, added under ``_books/<book>/scans/``, to compare the text with the page;
-- the book's solved examples, ``solutions/capNN/`` (``capNN.ipynb``, ``ejemplo_N_M.m``), are linked under each
-  example heading: "Run in your browser" opens the chapter notebook in the local JupyterLite (built with
-  ``LITE=1``; tools/notebook_hooks.py stages the notebooks under ``_books/<book>/``), and the Octave file is
-  added to the site.
+- each page marker of the conversion (``<!-- scan page-200.pdf · p. 216 · cap. 5 -->``, 3 or 4 digits) becomes
+  a link, "p. 216", to that page's PDF, added under ``_books/<book>/scans/``, to compare the text with the page;
+- the book's solved examples, ``solutions/capNN/`` (``capNN.ipynb``, ``ejemplo_N_M.m``, ``practica_N_M.m``), are
+  linked under each example and practice-problem heading: "Run in your browser" opens the chapter notebook in the
+  local JupyterLite (built with ``LITE=1``; tools/notebook_hooks.py stages the notebooks under
+  ``_books/<book>/``), and the Octave file is added to the site.
 
 ``BOOKS=1`` in GitHub Actions fails the build: never publish a site built with it.
 """
@@ -43,15 +45,24 @@ BOOKS = {
         'scans': ROOT / 'books' / 'free' / 'ps',
         'solutions': ROOT / 'books' / 'free' / 'ps' / 'solutions',
     },
+    'as': {
+        'title': 'Alexander & Sadiku, Fundamentos de circuitos eléctricos (ES)',
+        'md': ROOT / 'books' / 'free' / 'as' / 'md',
+        'scans': ROOT / 'books' / 'free' / 'as',
+        'solutions': ROOT / 'books' / 'free' / 'as' / 'solutions',
+    },
 }
 LITE_URL = 'lite/notebooks/index.html'  # tools/notebook_hooks.py LITE_DIR
 LITE_LINK = re.compile(r'\[([^\]]+)\]\(lite:([^)\s]+)\)')
 SITE_DIR = '_books'
 NAV_TITLE = 'Local book copies'
 LINK = re.compile(r'\[([^\]]+)\]\(book:([a-z0-9_-]+)/([^)\s]+)\)')
-SECTION = re.compile(r'^## (\d+\.\d+) ')
-EXAMPLE = re.compile(r'^### Ejemplo (\d+\.\d+)\b')
-SCAN = re.compile(r'<!-- scan (page-\d{3}\.pdf) · p\. ([^·]+?) · cap\. \S+ -->')
+SECTION = re.compile(r'^## ((?:\d+|[A-G])\.\d+) ')
+EXAMPLE = re.compile(r'^### Ejemplo ((?:\d+|[A-G])\.\d+)\b')
+PRACTICE = re.compile(r'^### Problema de práctica ((?:\d+|[A-G])\.\d+)\b')
+# each numbered heading: its pattern, id prefix, key prefix and the stem of its Octave file
+NUMBERED = ((SECTION, 'sec', '', ''), (EXAMPLE, 'ex', 'ex', 'ejemplo'), (PRACTICE, 'pp', 'pp', 'practica'))
+SCAN = re.compile(r'<!-- scan (page-\d{3,4}\.pdf) · p\. ([^·]+?) · cap\. \S+ -->')
 TITLE = re.compile(r'^# (.+)$', re.MULTILINE)
 
 log = logging.getLogger('mkdocs.hooks.book_links')
@@ -59,12 +70,12 @@ _state: dict = {'enabled': False, 'targets': {}}
 
 
 def anchor(kind: str, number: str) -> str:
-    """Return the heading id of a section or example, e.g. 'sec-6-6' for section 6.6."""
+    """Return the heading id of a section, example or practice problem, e.g. 'sec-6-6' for section 6.6."""
     return f'{kind}-{number.replace(".", "-")}'
 
 
-def solution_links(number: str, solutions: Path | None, name: str, md_name: str) -> str:
-    """The line under an example heading that links its solution, or '' when it has none.
+def solution_links(number: str, solutions: Path | None, name: str, md_name: str, stem: str = 'ejemplo') -> str:
+    """The line under an example heading (``stem='practica'``: a practice problem) linking its solution, or ''.
 
     The notebook is the chapter's ``solutions/capNN/capNN.ipynb``; the link uses the ``lite:`` scheme, which
     on_page_markdown turns into a JupyterLite URL relative to the page.
@@ -73,7 +84,7 @@ def solution_links(number: str, solutions: Path | None, name: str, md_name: str)
         return ''
     chapter = md_name.removesuffix('.md').replace('-', '')  # cap-02.md -> cap02
     folder = solutions / chapter
-    octave = f'ejemplo_{number.replace(".", "_")}.m'
+    octave = f'{stem}_{number.replace(".", "_")}.m'
     links = []
     if (folder / f'{chapter}.ipynb').is_file():
         links.append(f'[Run in your browser](lite:{SITE_DIR}/{name}/{chapter}/{chapter}.ipynb)')
@@ -87,21 +98,23 @@ def index_book(folder: Path, solutions: Path | None = None, name: str = 'ps') ->
 
     Returns the targets, key -> 'cap-06.md#sec-6-6', and each file's text as the site shows it: ids on the
     numbered headings, each scan marker turned into a link to the scan, scans/page-NNN.pdf, and under each
-    solved example (in ``solutions``) the links to its notebook and Octave file.
+    solved example or practice problem (in ``solutions``) the links to its notebook and Octave file.
     """
     targets: dict[str, str] = {}
     texts: dict[str, str] = {}
     for path in sorted(folder.glob('cap-*.md')):
         chapter = path.stem.removeprefix('cap-').lstrip('0') or '0'
+        if len(chapter) == 1 and chapter.isalpha():  # an appendix: cap-b.md -> B, like its examples (exB.1)
+            chapter = chapter.upper()
         targets[chapter] = path.name
         lines = path.read_text(encoding='utf-8').splitlines()
         for i, line in enumerate(lines):
-            for pattern, kind, prefix in ((SECTION, 'sec', ''), (EXAMPLE, 'ex', 'ex')):
+            for pattern, kind, prefix, stem in NUMBERED:
                 m = pattern.match(line)
                 if m:
                     targets.setdefault(prefix + m.group(1), f'{path.name}#{anchor(kind, m.group(1))}')
                     lines[i] = f'{line} {{ #{anchor(kind, m.group(1))} }}'
-                    links = solution_links(m.group(1), solutions, name, path.name) if kind == 'ex' else ''
+                    links = solution_links(m.group(1), solutions, name, path.name, stem) if stem else ''
                     if links:
                         lines[i] += f'\n\n{links}'
         text = '\n'.join(lines) + '\n'
