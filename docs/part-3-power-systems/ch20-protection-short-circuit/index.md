@@ -110,6 +110,11 @@
     symmetrical components and sequence networks, and [Ch. 9](book:ps/9) unsymmetrical faults
     ([§9.2–9.4](book:ps/9.2) single line-to-ground, line-to-line and double line-to-ground,
     [§9.5](book:ps/9.5) sequence bus impedance matrices).
+  - Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and access in
+    [Chapter 8](../../part-2-circuits/ch08-dc-circuits/index.md)), [§7.3](book:as/7.3) the source-free RL
+    circuit and [§7.6](book:as/7.6) its step response ([Examples 7.3–7.5](book:as/ex7.3) and
+    [7.12–7.13](book:as/ex7.12)): the time constant $\tau = L/R$, for a fault $X/(\omega R)$, that sets how
+    fast the DC offset of the fault current decays.
   - IEEE Press, *Protective Relaying for Power Systems II* (1992), a reprint volume of classic relaying papers.
     **BORROW** [`protectiverelayi0000unse_v7i8`](https://archive.org/details/protectiverelayi0000unse_v7i8).
   - Westinghouse, *Electrical Transmission and Distribution Reference Book* (1964): symmetrical components, fault

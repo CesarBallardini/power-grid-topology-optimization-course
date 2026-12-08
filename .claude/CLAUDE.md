@@ -2,7 +2,7 @@
 
 ## Project Goals
 
-Maintain a five-semester university course (36 chapters, 8000+ lines) that takes students from college algebra through GPU-accelerated topology optimization (ToOp). The course is published as an MkDocs book with versioned releases via GitHub Pages.
+Maintain a five-semester university course (36 chapters, 18,000+ lines) that takes students from college algebra through GPU-accelerated topology optimization (ToOp). The course is published as an MkDocs book with versioned releases via GitHub Pages.
 
 ## Course Structure
 
@@ -55,7 +55,7 @@ own environment (`../ToOp/.venv`, the `toop-course` image) is managed by ToOp's 
 - **`make test`** — Run the unit tests of the maintenance tools and of the chapters' `src/` code (ToOp-dependent tests skip)
 - **`make test-toop`** — Run the chapter tests marked `toop` with ToOp's own interpreter (`TOOP_PYTHON`, default `../ToOp/.venv`); the course venv never gets ToOp installed, because ToOp pins its own JAX and Python
 - **`make docs`** — Full strict build: any warning fails the build
-- **`make docs-serve-books`** — Serve the book with `BOOKS=1 LITE=1`: the local Markdown copies of textbooks under `books/` (gitignored, in copyright) join the site under "Local book copies", each scan marker links to its scan PDF, the chapters' `book:` citations become links, and each worked example solved in `books/free/<book>/solutions/capNN/` (module + tests against the printed answers, `capNN.ipynb` built from `capNN.pct.py`, `ejemplo_N_M.m` with `%!test`) gets "Run in your browser" (local JupyterLite) and Octave links. Test them with `uv run --frozen pytest books/free/ps/solutions` and Octave's `test`. Local only: `tools/book_links.py` refuses `BOOKS=1` in GitHub Actions, and without it those citations are plain text
+- **`make docs-serve-books`** — Serve the book with `BOOKS=1 LITE=1`: the local Markdown copies of textbooks under `books/` (gitignored, in copyright) join the site under "Local book copies", each scan marker links to its scan PDF, the chapters' `book:` citations become links, and each worked example or practice problem solved in `books/free/<book>/solutions/capNN/` (module + tests against the printed answers, `capNN.ipynb` built from `capNN.pct.py`, `ejemplo_N_M.m` or `practica_N_M.m` with `%!test`; appendices in `capa/`, `capb/`) gets "Run in your browser" (local JupyterLite) and Octave links. Two books are wired in `tools/book_links.py` `BOOKS`: `ps` (Glover & Sarma, *Sistemas de potencia*, 3rd ed. ES) and `as` (Alexander & Sadiku, *Fundamentos de circuitos eléctricos*, 3rd ed. ES). Test them with `uv run --frozen pytest books/free/<book>/solutions` and Octave's `test`. Local only: `tools/book_links.py` refuses `BOOKS=1` in GitHub Actions, and without it those citations are plain text
 
 ### Release Process
 
@@ -149,7 +149,7 @@ curl -s -L -A "$UA" \
 
 ## Bibliography & Archive.org
 
-Every book has an access label verified against archive.org in September 2026. Update these only if:
+Every book has an access label verified against archive.org in September 2026 (the two Spanish Alexander & Sadiku items, 5th and 3rd ed., in December 2026). Update these only if:
 - A newer edition becomes available
 - Archive.org status changes (use `check_archive_labels.py` to verify)
 - A Spanish translation is found (list it alongside English)
@@ -168,6 +168,8 @@ All tools are plain Python scripts in `tools/`:
 - **`gen_abbreviations.py`** — Auto-generate acronym tooltips from `appendices/d-glossary.md` to `includes/abbreviations.md`. Called by build and `make abbreviations`.
 - **`check_archive_labels.py`** — Validate every archive.org link label against live API (slow, network test).
 - **`check_toop_paths.py`** — Verify every ToOp source path cited in the book exists. Requires `TOOP_REPO=../ToOp` env var.
+- **`make_notebook.py`** — Build a notebook without outputs from a percent-format script (`# %% [markdown]` / `# %%` cells): `uv run --frozen python tools/make_notebook.py <src>.pct.py <dst>.ipynb`. Used for the books' `capNN.ipynb`; the chapters' committed notebooks have no `.pct.py` source, so new cells are appended with nbformat.
+- **`book_links.py`** and **`notebook_hooks.py`** — mkdocs hooks, see Key Files.
 
 ## Key Files
 
@@ -176,7 +178,7 @@ All tools are plain Python scripts in `tools/`:
 - `.pre-commit-config.yaml` — git hooks: ruff (lint/format), commitizen (message validation), markdown-link-check
 - `.markdown-link-check.json` — link checker settings; the only ignore rules are the plugin-injected `../print_page/` link and the `book:` citations that `tools/book_links.py` rewrites, with no per-host exceptions; every request carries the full Chrome header set (global `httpHeaders` entry for `http://` and `https://`, the same headers as in "Checking course pages"); alive status codes are 200, 202 (bot challenges such as eur-lex's) and 206. Udemy, techrxiv and realpython.com still answer 403 to the checker even with these headers (their bot protection appears to look at the TLS fingerprint of Node, which a config cannot change, while `curl` with the same headers gets 200), so judge those three hosts by opening them
 - `Makefile` — convenience targets for all common tasks
-- `tools/book_links.py` — mkdocs hook for citations of local textbook copies: `[§6.6](book:ps/6.6)` (section), `book:ps/4` (chapter), `book:ps/ex3.13` (example). Without `BOOKS=1` it writes the link text alone; with it (and `books/` present) it links to the heading and adds the book to the site and nav, and registers the book's solution notebooks in `config.extra['book_lite']`, which `tools/notebook_hooks.py` stages into JupyterLite under `_books/<book>/` (`stage_tree`). `BOOKS` maps each book name to its Markdown, scan and solutions folders
+- `tools/book_links.py` — mkdocs hook for citations of local textbook copies: `[§6.6](book:ps/6.6)` (section), `book:ps/4` (chapter), `book:ps/ex3.13` (example), `book:as/pp9.1` (practice problem); appendices are upper case, like their examples: `book:as/A` (appendix), `book:as/A.2` (its section), `book:as/exA.1`. A key that names no heading of the local copy fails the `BOOKS=1` build, and `tests/test_book_links.py` checks every chapter citation against the copies present. Without `BOOKS=1` it writes the link text alone; with it (and `books/` present) it links to the heading and adds the book to the site and nav, and registers the book's solution notebooks in `config.extra['book_lite']`, which `tools/notebook_hooks.py` stages into JupyterLite under `_books/<book>/` (`stage_tree`). `BOOKS` maps each book name to its Markdown, scan and solutions folders
 - `tools/notebook_hooks.py` — mkdocs hook for the notebook pages (links, math, Download/Run buttons, shared CSS) and the JupyterLite build (`<site>/lite`); `PYODIDE_OK`, `EXTRA`, `NO_DEPS` and `NOT_RUNNABLE` decide which notebooks run in the browser and what their install cell installs
 - `lite/` — `jupyter-lite.json` (JupyterLite settings), `package.json` / `package-lock.json` (pinned Pyodide for `make test-lite`) and `run_in_pyodide.mjs` (the headless runner)
 - `.github/dependabot.yml` — weekly grouped updates with Conventional Commits titles (`build(deps)`, `ci(deps)`); pulp majors are ignored, matching its `>=3,<4` pin

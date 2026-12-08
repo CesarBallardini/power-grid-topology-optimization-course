@@ -68,8 +68,8 @@
     In the Spanish 3rd ed.: [Ch. 2](book:as/2) basic laws ([§2.4](book:as/2.4) Kirchhoff's laws,
     [§2.7](book:as/2.7) star–delta), [Ch. 3](book:as/3) nodal and mesh analysis
     ([§3.6](book:as/3.6) by inspection), [Ch. 4](book:as/4) linearity, superposition, Thévenin,
-    Norton and maximum power transfer ([§4.2–4.8](book:as/4.2)). Chapters 1, 2, 7, 9, 10, 11 and 14
-    of this course cite its appendices A–B and its chapters 6, 9–13 and 19.
+    Norton and maximum power transfer ([§4.2–4.8](book:as/4.2)). Chapters 1–3, 7, 9–11, 14, 16, 17 and 20
+    of this course cite its appendices A–B and its chapters 2, 4, 6, 7, 9–13 and 19.
   - Hayt, Kemmerly & Durbin, *Engineering Circuit Analysis* (4 syllabi). 2010 Tata McGraw-Hill printing
     **BORROW** [`engineeringcircu0000hayt_n1c5`](https://archive.org/details/engineeringcircu0000hayt_n1c5).
     ES: *Análisis de circuitos en ingeniería* (McGraw-Hill Interamericana, 8th ed. 2012; 7th ed. cited at

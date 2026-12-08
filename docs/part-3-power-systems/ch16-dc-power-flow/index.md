@@ -50,6 +50,10 @@
   <https://matpower.org/docs/MATPOWER-manual.pdf>; pandapower DC power flow
   <https://pandapower.readthedocs.io/en/latest/powerflow/dc.html>.
 - Textbook: Wood, Wollenberg & Sheblé 3rd ed. §6.18 "DC or linear power flow".
+- Circuit background: Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and
+  access in [Chapter 8](../../part-2-circuits/ch08-dc-circuits/index.md)), [§4.2](book:as/4.2) linearity and
+  [§4.3](book:as/4.3) superposition ([Examples 4.1–4.5](book:as/ex4.1)): the DC power flow is a linear
+  circuit, so every flow is a weighted sum of the injections.
 - ToOp: `notebooks/example1_dc_loadflow_example.ipynb`.
 
 ## Worked example
