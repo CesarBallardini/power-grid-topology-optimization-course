@@ -4485,6 +4485,10 @@ denominator vanish; <a href="#part-1-math-ch04-numerical-linear-algebra">Chapter
 <li>Deo, <em>Graph Theory with Applications to Engineering and Computer Science</em> (1974), the most
     engineering-oriented classic (incidence, circuit and cut-set matrices; network analysis). <strong>BORROW</strong>
     <a href="https://archive.org/details/graphtheorywitha0000deon"><code>graphtheorywitha0000deon</code></a>.</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>), §2.3 nodes, branches and
+    loops: the circuit count <span class="arithmatex">\(b = l + n - 1\)</span>, where a spanning tree takes <span class="arithmatex">\(n - 1\)</span> branches and each other
+    branch closes one independent loop (Example 2.4 with its practice problem).</li>
 <li>Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 3rd ed., Ch. 22 (elementary graph
     algorithms; articulation points and bridges appear as a chapter problem) and Ch. 24 (shortest paths).
     <strong>BORROW</strong> <a href="https://archive.org/details/introductiontoal0000unse_t3a6"><code>introductiontoal0000unse_t3a6</code></a>.</li>
@@ -5309,8 +5313,8 @@ all flows after a split.</p>
     In the Spanish 3rd ed.: Ch. 2 basic laws (§2.4 Kirchhoff's laws,
     §2.7 star–delta), Ch. 3 nodal and mesh analysis
     (§3.6 by inspection), Ch. 4 linearity, superposition, Thévenin,
-    Norton and maximum power transfer (§4.2–4.8). Chapters 1, 2, 7, 9, 10, 11 and 14
-    of this course cite its appendices A–B and its chapters 6, 9–13 and 19.</li>
+    Norton and maximum power transfer (§4.2–4.8). Chapters 1–3, 7, 9–11, 14, 16, 17 and 20
+    of this course cite its appendices A–B and its chapters 2, 4, 6, 7, 9–13 and 19.</li>
 <li>Hayt, Kemmerly &amp; Durbin, <em>Engineering Circuit Analysis</em> (4 syllabi). 2010 Tata McGraw-Hill printing
     <strong>BORROW</strong> <a href="https://archive.org/details/engineeringcircu0000hayt_n1c5"><code>engineeringcircu0000hayt_n1c5</code></a>.
     ES: <em>Análisis de circuitos en ingeniería</em> (McGraw-Hill Interamericana, 8th ed. 2012; 7th ed. cited at
@@ -6939,6 +6943,10 @@ combined with bus-split factors; an AC–DC mismatch term corrects DC flows
   <a href="https://matpower.org/docs/MATPOWER-manual.pdf">https://matpower.org/docs/MATPOWER-manual.pdf</a>; pandapower DC power flow
   <a href="https://pandapower.readthedocs.io/en/latest/powerflow/dc.html">https://pandapower.readthedocs.io/en/latest/powerflow/dc.html</a>.</li>
 <li>Textbook: Wood, Wollenberg &amp; Sheblé 3rd ed. §6.18 "DC or linear power flow".</li>
+<li>Circuit background: Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and
+  access in <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>), §4.2 linearity and
+  §4.3 superposition (Examples 4.1–4.5): the DC power flow is a linear
+  circuit, so every flow is a weighted sum of the injections.</li>
 <li>ToOp: <code>notebooks/example1_dc_loadflow_example.ipynb</code>.</li>
 </ul>
 <h2 id="part-3-power-systems-ch16-dc-power-flow-worked-example">Worked example<a class="headerlink" href="#part-3-power-systems-ch16-dc-power-flow-worked-example" title="Permanent link">&para;</a></h2>
@@ -7135,6 +7143,10 @@ timestep.</p>
   §7.4.1 linear sensitivity factors, <strong>Appendix 7B "Calculation of Network Sensitivity Factors"</strong> (7B.1 <abbr title="Power transfer distribution factor">PTDF</abbr>,
   7B.2 <abbr title="Line outage distribution factor">LODF</abbr>, 7B.3 compensated <abbr title="Power transfer distribution factor">PTDF</abbr>). Verified against the publisher's table of contents. Required or
   recommended in 11 syllabi. <strong>NOT ON IA</strong> (3rd ed.), so use a library copy.</li>
+<li>Circuit background: Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and
+  access in <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>), §4.3 superposition,
+  the reason PTDFs add, and §4.5 Thevenin's theorem between two nodes, the compensation behind
+  LODFs (Chapter 8's Exercise 7 closes a branch the way an <abbr title="Line outage distribution factor">LODF</abbr> opens one).</li>
 <li>Courses and videos:</li>
 <li>NPTEL <em>Economic Operations and Control of Power Systems</em> (IIT Kanpur, G. Mirle Vishwanath &amp; N. P. Padhy)
     <a href="https://nptel.ac.in/courses/108104191">https://nptel.ac.in/courses/108104191</a>: Lecture 40 derives generation shift factors, <abbr title="Power transfer distribution factor">PTDF</abbr> and <abbr title="Line outage distribution factor">LODF</abbr> from
@@ -8420,6 +8432,11 @@ angle. ToOp models only part of this, and you need to know which part:</p>
     symmetrical components and sequence networks, and Ch. 9 unsymmetrical faults
     (§9.2–9.4 single line-to-ground, line-to-line and double line-to-ground,
     §9.5 sequence bus impedance matrices).</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>), §7.3 the source-free <abbr title="Reinforcement learning">RL</abbr>
+    circuit and §7.6 its step response (Examples 7.3–7.5 and
+    7.12–7.13): the time constant <span class="arithmatex">\(\tau = L/R\)</span>, for a fault <span class="arithmatex">\(X/(\omega R)\)</span>, that sets how
+    fast the DC offset of the fault current decays.</li>
 <li>IEEE Press, <em>Protective Relaying for Power Systems II</em> (1992), a reprint volume of classic relaying papers.
     <strong>BORROW</strong> <a href="https://archive.org/details/protectiverelayi0000unse_v7i8"><code>protectiverelayi0000unse_v7i8</code></a>.</li>
 <li>Westinghouse, <em>Electrical Transmission and Distribution Reference Book</em> (1964): symmetrical components, fault
@@ -14353,10 +14370,10 @@ library catalogs (Open Library, university catalogs) and publisher sites.</p>
 </tr>
 <tr>
 <td>Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em></td>
-<td>8</td>
+<td>1–3, 7–11, 14, 16, 17, 20</td>
 <td>5</td>
 <td><strong>PRINT-DISABLED</strong></td>
-<td><em>Fundamentos de circuitos eléctricos</em> (McGraw-Hill; syllabus-cited), <strong>USER-UPLOAD (ES)</strong> <a href="https://archive.org/details/fundamentos-de-circuitos-electricos"><code>fundamentos-de-circuitos-electricos</code></a></td>
+<td><em>Fundamentos de circuitos eléctricos</em> (McGraw-Hill; syllabus-cited): 5th ed. (2013) <strong>USER-UPLOAD (ES)</strong> <a href="https://archive.org/details/fundamentos-de-circuitos-electricos"><code>fundamentos-de-circuitos-electricos</code></a>; 3rd ed. (McGraw-Hill/Interamericana, 2006), the edition the chapters cite, <strong>USER-UPLOAD (ES)</strong> <a href="https://archive.org/details/fundamentos-de-circuitos-elc3a9ctricos-3edi-sadiku"><code>fundamentos-de-circuitos-elc3a9ctricos-3edi-sadiku</code></a></td>
 </tr>
 <tr>
 <td>Hayt, Kemmerly &amp; Durbin, <em>Engineering Circuit Analysis</em></td>
@@ -14479,7 +14496,7 @@ library catalogs (Open Library, university catalogs) and publisher sites.</p>
 </tr>
 <tr>
 <td>Glover, Sarma, Overbye &amp; Birchfield, <em>Power System Analysis and Design</em></td>
-<td>14, 15</td>
+<td>1, 4, 6, 9–11, 14, 15, 19, 20</td>
 <td>12</td>
 <td>Recent editions <strong>PRINT-DISABLED</strong>; 1st ed. <strong>BORROW</strong> <a href="https://archive.org/details/powersystemanaly0000glov"><code>powersystemanaly0000glov</code></a> (1987)</td>
 <td><em>Sistemas de potencia: análisis y diseño</em> (Thomson, 3rd ed. 2004)</td>

@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-08T15:46:53.502377Z",
+      "created": "2026-12-08T18:58:03.415134Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-08T15:46:53.502377Z",
+      "last_modified": "2026-12-08T18:58:03.415134Z",
       "mimetype": null,
       "name": "src",
       "path": "part-2-circuits/ch08-dc-circuits/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-08T15:46:53.500123Z",
+  "created": "2026-12-08T18:58:03.413476Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-08T15:46:53.500123Z",
+  "last_modified": "2026-12-08T18:58:03.413476Z",
   "mimetype": null,
   "name": "ch08-dc-circuits",
   "path": "part-2-circuits/ch08-dc-circuits",

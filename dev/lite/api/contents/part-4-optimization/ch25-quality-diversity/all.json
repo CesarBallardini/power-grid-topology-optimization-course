@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-08T15:46:53.549205Z",
+      "created": "2026-12-08T18:58:03.449281Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-08T15:46:53.549205Z",
+      "last_modified": "2026-12-08T18:58:03.449281Z",
       "mimetype": null,
       "name": "src",
       "path": "part-4-optimization/ch25-quality-diversity/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-08T15:46:53.547186Z",
+  "created": "2026-12-08T18:58:03.447746Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-08T15:46:53.547186Z",
+  "last_modified": "2026-12-08T18:58:03.447746Z",
   "mimetype": null,
   "name": "ch25-quality-diversity",
   "path": "part-4-optimization/ch25-quality-diversity",
