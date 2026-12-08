@@ -33,7 +33,7 @@ def test_index_book_targets(book):
         '2.1': 'cap-02.md#sec-2-1',
         'ex2.1': 'cap-02.md#ex-2-1',
         '2.10': 'cap-02.md#sec-2-10',
-        'a': 'cap-a.md',
+        'A': 'cap-a.md',
     }
 
 
@@ -126,6 +126,56 @@ def test_solution_links_only_for_what_exists(tmp_path):
     (tmp_path / 'cap02' / 'ejemplo_2_1.m').write_text('', encoding='utf-8')
     octave = '[Octave: ejemplo_2_1.m](solutions/cap02/ejemplo_2_1.m)'
     assert bl.solution_links('2.1', tmp_path, 'ps', 'cap-02.md') == octave
+
+
+@pytest.fixture
+def circuits(tmp_path: Path) -> Path:
+    """A book with 4-digit page markers, practice problems and an appendix example."""
+    (tmp_path / 'cap-09.md').write_text(
+        '<!-- scan page-0400.pdf · p. 372 · cap. 9 -->\n\n# 9 Senoides y fasores\n\n## 9.3 Fasores\n\n'
+        '### Ejemplo 9.1\n\nTexto.\n\n### Problema de práctica 9.1\n\n**Respuesta:** 12 V.\n',
+        encoding='utf-8',
+    )
+    (tmp_path / 'cap-b.md').write_text(
+        '# Apéndice B Números complejos\n\n## B.2 Operaciones matemáticas\n\n### Ejemplo B.1\n', encoding='utf-8'
+    )
+    return tmp_path
+
+
+def test_practice_problems_and_appendix_examples_are_targets(circuits):
+    targets, texts = bl.index_book(circuits, name='as')
+    assert targets['pp9.1'] == 'cap-09.md#pp-9-1'
+    assert targets['ex9.1'] == 'cap-09.md#ex-9-1'
+    assert targets['exB.1'] == 'cap-b.md#ex-B-1'
+    assert '### Problema de práctica 9.1 { #pp-9-1 }' in texts['cap-09.md']
+
+
+def test_appendix_chapter_and_section_keys_are_upper_case(circuits):
+    targets, texts = bl.index_book(circuits, name='as')
+    assert targets['B'] == 'cap-b.md'
+    assert targets['B.2'] == 'cap-b.md#sec-B-2'
+    assert '## B.2 Operaciones matemáticas { #sec-B-2 }' in texts['cap-b.md']
+
+
+def test_four_digit_page_markers_link_their_pdf(circuits):
+    _, texts = bl.index_book(circuits, name='as')
+    assert texts['cap-09.md'].startswith('[p. 372](scans/page-0400.pdf "scan page-0400.pdf")\n')
+
+
+def test_solution_links_under_practice_problems(circuits, tmp_path_factory):
+    solutions = tmp_path_factory.mktemp('solutions')
+    (solutions / 'cap09').mkdir()
+    (solutions / 'cap09' / 'cap09.ipynb').write_text('{}', encoding='utf-8')
+    (solutions / 'cap09' / 'practica_9_1.m').write_text('', encoding='utf-8')
+    _, texts = bl.index_book(circuits, solutions, 'as')
+    assert (
+        '### Problema de práctica 9.1 { #pp-9-1 }\n\n'
+        '[Run in your browser](lite:_books/as/cap09/cap09.ipynb) · '
+        '[Octave: practica_9_1.m](solutions/cap09/practica_9_1.m)'
+    ) in texts['cap-09.md']
+    # the example has the notebook but no Octave file of its own
+    example = '### Ejemplo 9.1 { #ex-9-1 }\n\n[Run in your browser](lite:_books/as/cap09/cap09.ipynb)\n'
+    assert example in texts['cap-09.md']
 
 
 def test_lite_links_are_relative_to_the_page():
