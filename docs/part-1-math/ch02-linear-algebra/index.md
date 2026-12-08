@@ -80,6 +80,10 @@
     [`linearalgebra00hoff_0`](https://archive.org/details/linearalgebra00hoff_0). ES: *Álgebra lineal* (Prentice Hall Hispanoamericana, 1991).
   - Olver & Shakiban, *Applied Linear Algebra* (ETH), chapter on equilibrium and electrical networks. 1st
     ed. **BORROW** [`isbn_2900131473828`](https://archive.org/details/isbn_2900131473828).
+  - Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and access in
+    [Chapter 8](../../part-2-circuits/ch08-dc-circuits/index.md)): [App. A](book:as/A)
+    simultaneous equations ([§A.1](book:as/A.1) Cramer's rule, [§A.2](book:as/A.2) matrix inversion) and
+    [§3.6](book:as/3.6), nodal and mesh equations written by inspection as matrix systems.
 - Documentation and tools:
   - NumPy linear algebra (`numpy.linalg`): <https://numpy.org/doc/stable/reference/routines.linalg.html>;
     SciPy `null_space`: <https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.null_space.html>.
@@ -187,3 +191,25 @@ All statements, each followed by its runnable solution, are also in [exercises.i
    *(Jupyter: pandas + NumPy)*
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+7. Eliminating a node is a Schur complement. Nodes $a$, $b$, $c$ are joined to an internal node $s$ by
+   conductances $g_a = 2$, $g_b = 3$ and $g_c = 5$ S. (a) Write the $4 \times 4$ weighted Laplacian with the
+   nodes ordered $(a, b, c \mid s)$ and compute $G_{kk} - G_{ks} G_{ss}^{-1} G_{sk}$. (b) Show that the result is
+   the Laplacian of a triangle, read its three conductances and prove $g_{ab} = g_a g_b / (g_a + g_b + g_c)$ in
+   general (the star–delta transformation). (c) Inject 1 A at $a$ and withdraw 0.4 A at $b$ and 0.6 A at $c$.
+   With $c$ as reference, solve the reduced $2 \times 2$ system and the original $3 \times 3$ one (unknowns
+   $v_a$, $v_b$, $v_s$), compare them, and recover $v_s$ from the eliminated row. (d) Eliminate the centre of a
+   four-arm star with $g = 1, 2, 3, 4$ S. How many branches does the equivalent have, and what does that say
+   about eliminating buses from a sparse grid? See Alexander & Sadiku [§2.7](book:as/2.7),
+   [Example 2.14](book:as/ex2.14) and [§A.2](book:as/A.2). *(Pen and paper, then Jupyter: NumPy, or Octave)*
+
+    **Solution:** [Exercise 7](solutions.md#exercise-7).
+
+Further practice: Alexander & Sadiku [Examples A.1–A.4](book:as/exA.1) with
+[Practice problems A.1–A.4](book:as/ppA.1) (Cramer's rule and the inverse matrix,
+[App. A](book:as/A); the third equation of Practice problem A.2 is printed with two signs swapped,
+and the printed answer solves $-2x_1 - 3x_2 + 6x_3 = 6$); [Examples 3.8–3.9](book:as/ex3.8) with
+their practice problems and problems 3.67–3.74 in [Ch. 3](book:as/3) (nodal and mesh matrices
+written by inspection, [§3.6](book:as/3.6)); problems 3.24, 3.25, 3.28, 3.29, 3.53, 3.65 and 3.66,
+which the book sets for MATLAB (Octave runs them unchanged; or use `numpy.linalg.solve`). Answers
+to the odd problems are in [App. G](book:as/G).

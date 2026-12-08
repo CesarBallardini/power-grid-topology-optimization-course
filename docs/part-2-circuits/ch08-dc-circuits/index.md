@@ -61,7 +61,15 @@
     **BORROW** [`isbn_9781323502259`](https://archive.org/details/isbn_9781323502259)).
     ES: *Circuitos eléctricos* (Pearson, 7th ed. 2006; cited at FIUBA, U. de Chile, UPC), **USER-UPLOAD (ES)** [`CIRCUITOSELECTRICOSNILSSONYRIEDEL`](https://archive.org/details/CIRCUITOSELECTRICOSNILSSONYRIEDEL).
   - Alexander & Sadiku, *Fundamentals of Electric Circuits* (5 syllabi). **PRINT-DISABLED**.
-    ES: *Fundamentos de circuitos eléctricos* (McGraw-Hill; 6th ed. required at UPC), **USER-UPLOAD (ES)** [`fundamentos-de-circuitos-electricos`](https://archive.org/details/fundamentos-de-circuitos-electricos).
+    ES: *Fundamentos de circuitos eléctricos* (McGraw-Hill; 6th ed. required at UPC); 5th ed. (2013)
+    **USER-UPLOAD (ES)** [`fundamentos-de-circuitos-electricos`](https://archive.org/details/fundamentos-de-circuitos-electricos);
+    3rd ed. (McGraw-Hill/Interamericana, México, 2006, ISBN 970-10-5606-X), the edition cited in
+    this book, **USER-UPLOAD (ES)** [`fundamentos-de-circuitos-elc3a9ctricos-3edi-sadiku`](https://archive.org/details/fundamentos-de-circuitos-elc3a9ctricos-3edi-sadiku).
+    In the Spanish 3rd ed.: [Ch. 2](book:as/2) basic laws ([§2.4](book:as/2.4) Kirchhoff's laws,
+    [§2.7](book:as/2.7) star–delta), [Ch. 3](book:as/3) nodal and mesh analysis
+    ([§3.6](book:as/3.6) by inspection), [Ch. 4](book:as/4) linearity, superposition, Thévenin,
+    Norton and maximum power transfer ([§4.2–4.8](book:as/4.2)). Chapters 1, 2, 7, 9, 10, 11 and 14
+    of this course cite its appendices A–B and its chapters 6, 9–13 and 19.
   - Hayt, Kemmerly & Durbin, *Engineering Circuit Analysis* (4 syllabi). 2010 Tata McGraw-Hill printing
     **BORROW** [`engineeringcircu0000hayt_n1c5`](https://archive.org/details/engineeringcircu0000hayt_n1c5).
     ES: *Análisis de circuitos en ingeniería* (McGraw-Hill Interamericana, 8th ed. 2012; 7th ed. cited at
@@ -152,3 +160,30 @@ All statements, each followed by its runnable solution, are also in [exercises.i
    formula to the quantities of lab step 5. *(Code reading)*
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).
+7. Thévenin across an open switch. A network has a ground node 0 and nodes 1–4, joined by the conductances
+   $(0, 1)$ 5 S, $(1, 2)$ 2 S, $(1, 3)$ 4 S, $(2, 4)$ 3 S, $(3, 4)$ 1 S and $(0, 4)$ 2 S; 6 A enter at node 1,
+   2 A and 3 A leave at nodes 2 and 4, and ground takes the balance. A switch of $r = 0.5\ \Omega$ between
+   nodes 2 and 3 is open. Branch currents run from the first to the second node of each pair. (a) With
+   `nodal_solve`, compute the open-circuit voltage $V_\text{oc} = v_2 - v_3$ and the Thévenin resistance
+   $R_\text{th}$ between nodes 2 and 3 (a second solve with $+1$ A at node 2, $-1$ A at node 3 and no other
+   source). (b) Predict the current through the switch once it closes; then close it and check. (c) Closing
+   the switch is the same as withdrawing that current at node 2 and injecting it at node 3: predict every
+   other branch current after closing from the open-case currents and those of the 1 A test solve, by
+   superposition, and compare with the closed solve. (d) What current would an ideal coupler ($r \to 0$)
+   carry? (e) In the DC power flow, what plays the role of $V_\text{oc}$ and of $R_\text{th}$, and which
+   ToOp metric of the AC stage watches the first? See Alexander & Sadiku [§4.3](book:as/4.3),
+   [§4.5](book:as/4.5) and [Example 4.8](book:as/ex4.8). *(Jupyter: NumPy, or Octave; pen and paper for (e))*
+
+    **Solution:** [Exercise 7](solutions.md#exercise-7).
+
+Further practice: Alexander & Sadiku [Examples 2.5–2.15](book:as/ex2.5) (Kirchhoff's laws, series
+and parallel resistors, star–delta, [§2.4–2.7](book:as/2.4)); [Examples 3.1–3.9](book:as/ex3.1)
+(nodal and mesh analysis, also with dependent sources and by inspection,
+[§3.2–3.6](book:as/3.2)); [Examples 4.1–4.13](book:as/ex4.1) and
+[Examples 4.16–4.18](book:as/ex4.16) (linearity, superposition, source transformation, Thévenin,
+Norton and maximum power transfer, and a source and a bridge measured from outside,
+[§4.2–4.8](book:as/4.2), [§4.10](book:as/4.10)); each with its practice problem; problems 2.8–2.56
+in [Ch. 2](book:as/2), 3.1–3.74 in [Ch. 3](book:as/3) and 4.1–4.75 in [Ch. 4](book:as/4), answers
+to the odd ones in [App. G](book:as/G). Practice problem 4.11 prints $R_N = 4\ \Omega$; it is $3\ \Omega$.
+Practice problem 2.5 asks for $v_2$ where its figure labels the voltage $v_1$; Example 3.1 and
+Practice problems 3.4 and 3.7 truncate the last printed digit.

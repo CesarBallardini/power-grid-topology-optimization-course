@@ -4,9 +4,10 @@ Solutions of the Lab and the Exercises of [Chapter 2](index.md). Try each task b
 code is in the chapter's `src` folder: [`laplacian.py`](src/laplacian.py) and [`laplacian.m`](src/laplacian.m)
 (the worked example: `incidence`, `laplacian`, `nodal_voltages`), [`lab_network.py`](src/lab_network.py) (the
 six-node network), [`resistor_lab.py`](src/resistor_lab.py) (Lab steps 1–5 and the checks of Exercises 1, 2, 4
-and 5), [`branch_table.py`](src/branch_table.py) (Exercise 6) and [`two_triangles.m`](src/two_triangles.m)
-(Exercise 3). `python resistor_lab.py` and `python branch_table.py` print every number quoted here; the Octave
-file carries its own `%!test` block and was run with Octave 11.3. Node indices are zero-based as in the lab (one-based
+and 5), [`branch_table.py`](src/branch_table.py) (Exercise 6), [`two_triangles.m`](src/two_triangles.m)
+(Exercise 3) and [`star_delta.py`](src/star_delta.py) with [`star_delta.m`](src/star_delta.m) (Exercise 7).
+`python resistor_lab.py`, `python branch_table.py` and `python star_delta.py` print every number quoted here; the
+Octave files carry their own `%!test` blocks and were run with Octave 11.3. Node indices are zero-based as in the lab (one-based
 in Octave).
 
 ## Lab
@@ -206,6 +207,97 @@ The last two are equal because branches (1, 3) and (3, 4) are in series through 
 
 ```python title="branch_table.py"
 --8<-- "docs/part-1-math/ch02-linear-algebra/src/branch_table.py"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-1-math/ch02-linear-algebra/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 7
+
+**(a) The Laplacian and its Schur complement.** Each arm runs from an outer node to $s$, so with the nodes
+ordered $(a, b, c \mid s)$ (`star_delta.star_laplacian`, built with `incidence` and `laplacian` of the worked
+example)
+
+$$
+G = \left(\begin{array}{ccc|c}
+2 & 0 & 0 & -2 \\
+0 & 3 & 0 & -3 \\
+0 & 0 & 5 & -5 \\ \hline
+-2 & -3 & -5 & 10
+\end{array}\right) \text{S},
+\qquad
+G_{kk} - G_{ks} G_{ss}^{-1} G_{sk} =
+\begin{pmatrix}
+1.6 & -0.6 & -1.0 \\
+-0.6 & 2.1 & -1.5 \\
+-1.0 & -1.5 & 2.5
+\end{pmatrix} \text{S}.
+$$
+
+The outer nodes do not touch each other, so $G_{kk}$ is diagonal; $G_{ss}$ is the $1 \times 1$ block $10$, and
+inverting it is a division (`star_delta.schur_complement`).
+
+**(b) A triangle.** The reduced matrix is symmetric, its rows sum to zero (to round-off: the program prints $4.4 \times 10^{-16}$)
+and its off-diagonal entries are negative: it is the Laplacian of a triangle with $g_{ab} = 0.6$,
+$g_{ac} = 1.0$ and $g_{bc} = 1.5$ S. In general, write $g = (g_a, g_b, g_c)$ and $\Sigma = g_a + g_b + g_c$. Then
+$G_{kk} = \operatorname{diag}(g)$, $G_{ks} = -g$, $G_{sk} = -g^\top$ and $G_{ss} = \Sigma$, so
+
+$$
+G_{kk} - G_{ks} G_{ss}^{-1} G_{sk} = \operatorname{diag}(g) - \frac{g\, g^\top}{\Sigma}.
+$$
+
+Its off-diagonal entry $(i, j)$ is $-g_i g_j / \Sigma$, so the branch between $i$ and $j$ has conductance
+$g_{ij} = g_i g_j / \Sigma$; for $a, b$ this is $2 \cdot 3 / 10 = 0.6$ S. Its diagonal entry
+$g_i - g_i^2 / \Sigma = g_i (\Sigma - g_i) / \Sigma$ equals the sum of the other $g_i g_j / \Sigma$ in the row, so
+the rows sum to zero and the result is again a Laplacian. This is the star–delta rule; written in resistances
+it is the familiar $R_{ab} = (R_a R_b + R_b R_c + R_c R_a) / R_c$. The proof never used $n = 3$: it is a diagonal
+matrix minus a rank-1 term, the structure of [Exercise 5](#exercise-5). `star_delta.delta_formula` checks the
+rule against the Schur complement for three, four and five arms.
+
+**(c) Reduced and full solves.** With $c$ grounded, the reduced system is
+
+$$
+\begin{pmatrix} 1.6 & -0.6 \\ -0.6 & 2.1 \end{pmatrix}
+\begin{pmatrix} v_a \\ v_b \end{pmatrix} =
+\begin{pmatrix} 1 \\ -0.4 \end{pmatrix},
+$$
+
+with determinant $3.36 - 0.36 = 3$, so $v_a = (2.1 - 0.24)/3 = 0.62$ V and $v_b = (-0.64 + 0.6)/3 = -0.0133$ V.
+The original system keeps rows and columns $a$, $b$, $s$ of $G$:
+
+$$
+\begin{pmatrix} 2 & 0 & -2 \\ 0 & 3 & -3 \\ -2 & -3 & 10 \end{pmatrix}
+\begin{pmatrix} v_a \\ v_b \\ v_s \end{pmatrix} =
+\begin{pmatrix} 1 \\ -0.4 \\ 0 \end{pmatrix},
+$$
+
+and gives the same $v_a = 0.62$ V and $v_b = -0.0133$ V (largest difference $2.6 \times 10^{-17}$ V) plus
+$v_s = 0.12$ V. The eliminated row, $-2 v_a - 3 v_b - 5 v_c + 10 v_s = 0$, returns the centre by
+back-substitution: $v_s = (g_a v_a + g_b v_b + g_c v_c) / \Sigma = (1.24 - 0.04 + 0) / 10 = 0.12$ V, the
+conductance-weighted average of its neighbours, since no current is injected at $s$. Eliminating a node therefore
+loses nothing: the outer voltages are exact, and the inner one comes back from its own row whenever it is needed.
+
+**(d) Fill-in.** The four-arm star with $g = 1, 2, 3, 4$ S ($\Sigma = 10$) becomes a complete graph on the four
+outer nodes: **6 branches** instead of 4, with $g_{ij} = g_i g_j / 10$, that is $g_{12} = 0.2$, $g_{13} = 0.3$,
+$g_{14} = 0.4$, $g_{23} = 0.6$, $g_{24} = 0.8$ and $g_{34} = 1.2$ S. Every pair of neighbours of the eliminated
+node gets a branch, because $g g^\top$ has no zero entry: a star with $n$ arms becomes $n(n - 1)/2$ branches
+(the program counts 1, 3, 6, 10, 15, 21 and 28 for $n = 2, \ldots, 8$). Only for $n \le 3$ does the count not
+grow. In a grid this is *fill-in*: Gaussian elimination removes one bus at a time and joins all its neighbours,
+so a sparse $G$ gets denser with each step, and the elimination order decides how much
+([Chapter 4](../ch04-numerical-linear-algebra/index.md), Exercise 5). The same block elimination, applied to many
+buses at once, is the Kron reduction behind Ward equivalents
+([Chapter 14](../../part-3-power-systems/ch14-component-models/index.md), Exercise 4), whose equivalent branches
+join every pair of boundary buses; and the auxiliary star bus of a three-winding transformer
+([Chapter 11](../../part-2-circuits/ch11-transformers-psts-hvdc/index.md), Exercise 3) is the same identity read
+the other way, from a delta of pairwise reactances to a star.
+
+```python title="star_delta.py"
+--8<-- "docs/part-1-math/ch02-linear-algebra/src/star_delta.py"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-1-math/ch02-linear-algebra/src){ target="_blank" } to see or download all the files of this chapter.
+
+```octave title="star_delta.m"
+--8<-- "docs/part-1-math/ch02-linear-algebra/src/star_delta.m"
 ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-1-math/ch02-linear-algebra/src){ target="_blank" } to see or download all the files of this chapter.

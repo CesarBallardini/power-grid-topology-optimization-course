@@ -2,8 +2,9 @@
 
 Solutions of the Lab and the Exercises of [Chapter 7](index.md). Try each task before reading its solution.
 The code is in the chapter's `src` folder: [`coil_emf.py`](src/coil_emf.py) (the rotating coil, RMS values and
-the sampling study; `python coil_emf.py` prints every number of the Lab answers and of Exercises 3 and 5) and
-[`conductor.py`](src/conductor.py) (`python conductor.py` prints those of Exercises 1, 2 and 4). The notebooks
+the sampling study; `python coil_emf.py` prints every number of the Lab answers and of Exercises 3 and 5),
+[`conductor.py`](src/conductor.py) (`python conductor.py` prints those of Exercises 1, 2 and 4) and
+[`coupled_coils.py`](src/coupled_coils.py) (`python coupled_coils.py` prints those of Exercise 6). The notebooks
 [`examples.ipynb`](src/examples.ipynb), [`lab.ipynb`](src/lab.ipynb) and [`exercises.ipynb`](src/exercises.ipynb)
 import these modules.
 
@@ -110,3 +111,76 @@ for 0.1 % accuracy with a window of arbitrary length you need the window to hold
 $1/(8\pi \cdot 0.001) \approx 40$ periods (0.8 s at 50 Hz), and a few samples per period are then enough; or
 you synchronise the window to whole periods, as power meters do, and 3 samples per period are exact.
 `rms_window_error` and `rms_window_error_bound` in `coil_emf.py` give the table.
+
+## Exercise 6
+
+Sign the currents with the dot convention: positive when they enter the dotted terminal. The flux linkages are
+then $\lambda_1 = L_1 i_1 + M i_2$ and $\lambda_2 = L_2 i_2 + M i_1$, and the stored energy is
+
+$$
+w = \tfrac12 L_1 i_1^2 + \tfrac12 L_2 i_2^2 + M i_1 i_2 .
+$$
+
+**(a) Coupling coefficient.** $k = M / \sqrt{L_1 L_2} = 54 / \sqrt{40 \times 90} = 54/60 = 0.90$: 90 % of the
+flux of one coil, in the geometric-mean sense, links the other.
+
+**(b) Series connections.** In series the same current flows through both coils. If it enters both dotted
+terminals the mutual fluxes add to the self fluxes and $L_\text{aid} = L_1 + L_2 + 2M = 238$ mH; if it enters
+one dotted and one undotted terminal they subtract and $L_\text{opp} = L_1 + L_2 - 2M = 22$ mH. The difference
+is $4M$, so $M = (L_\text{aid} - L_\text{opp})/4 = (238 - 22)/4 = 54$ mH. For an unmarked pair, measure the
+inductance of the series connection both ways (or apply the same AC voltage and compare the currents): the
+connection with the larger inductance is the aiding one, and the two terminals where the current enters the
+coils in that connection get the dots.
+
+**(c) Stored energy.** The three terms are $\tfrac12 L_1 i_1^2 = 2.00$ J, $\tfrac12 L_2 i_2^2 = 0.72$ J and
+$M i_1 i_2 = 2.16$ J. With both currents entering the dots the mutual term adds: $w = 4.88$ J. With $i_2$
+reversed it subtracts: $w = 0.56$ J. The coupling makes the same two currents store almost nine times more
+energy in one direction than in the other, but both results are positive.
+
+**(d) The minimum energy and why $k \le 1$.** For a fixed $i_1$, $w$ is a parabola in $i_2$, opening upwards.
+Its vertex is where $\partial w / \partial i_2 = L_2 i_2 + M i_1 = 0$, that is
+
+$$
+i_2 = -\frac{M}{L_2}\, i_1 = -6.00\ \text{A}, \qquad
+w_\text{min} = \tfrac12 \Bigl(L_1 - \frac{M^2}{L_2}\Bigr) i_1^2 = 0.38\ \text{J}:
+$$
+
+6 A entering the undotted terminal, against the coupling. The condition $L_2 i_2 + M i_1 = 0$ says that coil 2
+links no flux at the minimum, which is exactly what a short circuit across coil 2 enforces (part (e)). With
+$M = 70$ mH the vertex moves to $i_2 = -7.78$ A and $w_\text{min} = -0.72$ J. A negative stored energy would
+mean that the pair, starting with no currents and no energy, could be brought to a state holding less than
+nothing: it would hand back more energy on the way down to zero currents than it took on the way up, a passive
+device acting as a source. No real pair does that, so $w_\text{min} \ge 0$ for every $i_1$, which needs
+$L_1 - M^2/L_2 \ge 0$:
+
+$$
+M \le \sqrt{L_1 L_2} = 60\ \text{mH}, \qquad k \le 1 .
+$$
+
+Plotting `stored_energy(L1, L2, M, 10, i2)` against $i_2$ shows the parabola with its vertex at $-6$ A above
+zero for 54 mH and below zero for 70 mH.
+
+**(e) The short-circuited coil.** Coil 1 alone has $X_1 = \omega L_1 = 2\pi \cdot 50 \times 0.04 = 12.57\ \Omega$.
+With coil 2 short-circuited, $v_2 = d\lambda_2/dt = 0$, so (with no DC offset) $\lambda_2 = 0$ and
+$i_2 = -M i_1 / L_2$, the current of (d). Substituting into $\lambda_1$ gives
+$\lambda_1 = (L_1 - M^2/L_2)\, i_1 = 7.6\ \text{mH} \times i_1$, so coil 1 shows the reactance
+$\omega (L_1 - M^2/L_2) = 2.39\ \Omega$. The ratio is $2.39/12.57 = 0.19 = 1 - k^2$, since
+$L_1 - M^2/L_2 = L_1 (1 - k^2)$. As $k \to 1$ it tends to zero: $0.2501\ \Omega$ (1.99 % of $X_1$) for
+$k = 0.99$ and $0.0251\ \Omega$ (0.20 %) for $k = 0.999$. What is left is the flux of coil 1 that does not
+reach coil 2, the leakage flux. In a power transformer the iron core makes $k$ very close to 1, so the
+reactance seen from one winding with the other short-circuited is a small fraction of the winding's own
+reactance; it is the short-circuit (leakage) reactance measured in the short-circuit test and the series
+reactance of the transformer model in [Chapter 11](../ch11-transformers-psts-hvdc/index.md), the $x$ that the
+DC power flow keeps.
+
+`python coupled_coils.py` prints every number above; `coupled_coils.m` computes them in Octave.
+
+```python title="coupled_coils.py"
+--8<-- "docs/part-2-circuits/ch07-electromagnetism/src/coupled_coils.py"
+```
+
+```octave title="coupled_coils.m"
+--8<-- "docs/part-2-circuits/ch07-electromagnetism/src/coupled_coils.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch07-electromagnetism/src){ target="_blank" } to see or download all the files of this chapter.

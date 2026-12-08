@@ -63,6 +63,13 @@
     long line models and the π equivalent, [§3.8](book:ps/3.8) off-nominal transformers, and
     [§6.4](book:ps/6.4), which builds $Y_\text{bus}$ from line and transformer data
     ([Example 6.9](book:ps/ex6.9)).
+  - Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and access in
+    [Chapter 8](../../part-2-circuits/ch08-dc-circuits/index.md)), [Ch. 19](book:as/19) two-port
+    networks: [§19.3](book:as/19.3) admittance parameters (the $Y_\text{br}$ of the worked example
+    is one), [§19.5](book:as/19.5) transmission parameters (the $ABCD$ of Exercises 5 and 8),
+    [§19.6](book:as/19.6) conversions and [§19.7](book:as/19.7) the cascade connection (Exercise 8);
+    [§13.4](book:as/13.4) T equivalents of transformers; [§11.8](book:as/11.8) power-factor
+    correction with shunt capacitors.
   - Gómez-Expósito, Conejo & Cañizares (eds.), *Electric Energy Systems: Analysis and Operation* (8 syllabi;
     the European choice). **NOT ON IA**. ES (original): *Análisis y operación de sistemas de energía
     eléctrica* (McGraw-Hill, 2002).
@@ -199,6 +206,20 @@ All statements, each followed by its runnable solution, are also in [exercises.i
 
     **Solution:** [Exercise 7](solutions.md#exercise-7).
 
+8. *(Jupyter: NumPy, or Octave)* Series compensation: cascading two-ports. A 400 kV, 50 Hz line is 300 km
+   long, with $z = 0.03 + j0.32\ \Omega/\text{km}$ and $y = j3.6\ \mu\text{S}/\text{km}$. (a) Compute its exact
+   $ABCD$ matrix as in Exercise 5 and compare $B$ with the nominal series impedance $zl$. (b) A
+   series capacitor cancels 50 % of the nominal series reactance ($X_C = 48\ \Omega$). Build the compensated line
+   as a product of $ABCD$ matrices, once with the capacitor at mid-line (between two 150 km halves) and once at
+   the sending end, and check $AD - BC = 1$ for both. (c) Turn each result into an equivalent $\pi$: series
+   impedance $B$, shunt admittance $(D - 1)/B$ at the sending end and $(A - 1)/B$ at the receiving end. Compare
+   the series reactance with the DC model's $96 - 48 = 48\ \Omega$. Is the end-placed version symmetric?
+   (d) Estimate the transfer limit $V^2/X'$ at 400 kV with and without compensation, and the no-load
+   receiving-end voltage $1/|A|$ (sending end at 1 pu) in the three cases. See Alexander & Sadiku
+   [§19.5](book:as/19.5), [§19.6](book:as/19.6), [§19.7](book:as/19.7) and [Example 19.14](book:as/ex19.14).
+
+    **Solution:** [Exercise 8](solutions.md#exercise-8).
+
 Further practice: Glover & Sarma [Examples 4.4–4.5](book:ps/ex4.4) and
 [Example 4.7](book:ps/ex4.7) (reactance and charging of three-phase and bundled lines);
 [Examples 5.1–5.6](book:ps/ex5.1) with problems 5.1–5.5, 5.8–5.12, 5.15–5.17, 5.19–5.22,
@@ -206,3 +227,15 @@ Further practice: Glover & Sarma [Examples 4.4–4.5](book:ps/ex4.4) and
 problems 5.42, 5.44, 5.46 and 5.48–5.51 (shunt and series compensation,
 [§5.7](book:ps/5.7)); and problems 6.22–6.25 in [Ch. 6](book:ps/6) ($Y_\text{bus}$ by
 inspection, after [Example 6.9](book:ps/ex6.9)).
+
+Further practice: Alexander & Sadiku [Examples 19.1–19.4](book:as/ex19.1) (impedance and admittance
+parameters; Example 19.3 gives the $y$ parameters of a Π network, [§19.2–19.3](book:as/19.2)),
+[Examples 19.8–19.10](book:as/ex19.8) (transmission parameters $ABCD$ and conversions between
+parameter sets, [§19.5–19.6](book:as/19.5)) and [Examples 19.12–19.14](book:as/ex19.12) (series,
+parallel and cascade connections, [§19.7](book:as/19.7)), each with its practice problem; problems
+19.43–19.73 in [Ch. 19](book:as/19), answers to the odd ones in [App. G](book:as/G);
+[Example 13.5](book:as/ex13.5) (the T equivalent of a linear transformer, [§13.4](book:as/13.4));
+[Example 11.15](book:as/ex11.15) and problems 11.69–11.75 in [Ch. 11](book:as/11) (shunt
+capacitors for power-factor correction, [§11.8](book:as/11.8)). The printed answer of Practice
+problem 19.14 is wrong: $A = 29.25$, $B = 2\,200\ \Omega$ belong to a network with an extra 54 Ω in
+series at port 1; the figure gives $A = 6.30$, $B = 472\ \Omega$ ($C$ and $D$ are right).

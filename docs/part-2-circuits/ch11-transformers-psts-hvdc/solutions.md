@@ -292,3 +292,116 @@ from the actions a topology optimizer may propose, not left to a flow check that
 ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch11-transformers-psts-hvdc/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 9
+
+**(a) Coupling.** The coupling coefficient is
+
+$$
+k = \frac{M}{\sqrt{L_1 L_2}} = \frac{12.797}{\sqrt{320 \cdot 0.512}} = \frac{12.797}{12.8} = 0.99977,
+$$
+
+and $\sqrt{L_1/L_2} = \sqrt{625} = 25$, the ratio of the rated voltages: the inductance of a coil grows with the
+square of its turns, so the square root of the inductance ratio is the turns ratio. The coupling falls short
+of 1 by 0.023 %.
+
+**(b) T equivalent.** Referred to the 10 kV side with $a = 25$, the leakage inductances are
+$L_1 - aM = 320 - 319.925 = 0.075$ H and $a^2 L_2 - aM = 320 - 319.925 = 0.075$ H, 75.00 mH each, or
+$\omega L = 23.56\ \Omega$ at 50 Hz; the magnetizing inductance is $aM = 319.925$ H, or $100.51$ kΩ. A coupling
+that rounds to 1 still leaves 75 mH of leakage on each side, because the leakage is the small difference of
+two large inductances.
+
+**(c) Short circuit and no load.** With the 400 V side short-circuited, the 10 kV side sees
+
+$$
+X_{sc} = \omega\left(L_1 - \frac{M^2}{L_2}\right) = 47.12\ \Omega,
+$$
+
+which is the T equivalent's first leakage in series with the second leakage in parallel with the
+magnetizing reactance: $23.56 + 23.56 \parallel 100\,510 \approx 47.12\ \Omega$ (the test checks the identity).
+The base impedance is $10^2/0.1 = 1\,000\ \Omega$, so $x_{sc} = 0.0471$ pu, a typical value for a distribution
+transformer. With the 400 V side open, the 10 kV side draws $V_1/(\omega L_1) = 0.0995$ A, 0.99 % of the 10 A
+rated current. A gap of 0.023 % between $k$ and 1 is thus what produces a short-circuit reactance of 4.7 % and
+a magnetizing current of 1 %: the two numbers that the short-circuit and open-circuit tests of Exercise 7
+measure.
+
+**(d) Loaded.** With $Z = 1.6\ \Omega$ on the 400 V side and 10 kV applied, the mesh equations
+
+$$
+V_1 = j\omega L_1 I_1 - j\omega M I_2, \qquad 0 = -j\omega M I_1 + (j\omega L_2 + Z) I_2
+$$
+
+give $I_1 = 9.989\angle -3.27^\circ$ A, $I_2 = 249.664\angle -2.70^\circ$ A and
+$V_2 = Z I_2 = 399.463\angle -2.70^\circ$ V, 0.134 % below 400 V. The ideal transformer gives 10 A, 250 A and
+400 V. The model that keeps only the series reactance, $I_1 = V_1/(jX_{sc} + a^2 Z)$, gives
+$I_1 = 9.989\angle -2.70^\circ$ A and $V_2 = 399.557$ V. Both magnitudes of $I_1$ agree to four digits; their
+angles differ by $0.57^\circ$, which is the magnetizing current the series model drops: $0.0995$ A at $-90^\circ$
+against $9.989$ A, an angle of $0.0995/9.989$ rad $= 0.57^\circ$. The coupled coils, the T equivalent and the
+series reactance are the same transformer to within a few tenths of a percent at rated load; the DC model keeps
+only $x_{sc}$ (divided by the ratio, Exercise 2), and what it gives up are the 0.13 % voltage drop and the
+1 % magnetizing current, both reactive-power effects.
+
+```python title="coupled_coil_transformer.py"
+--8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/coupled_coil_transformer.py"
+```
+
+```octave title="coupled_coil_transformer.m"
+--8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/coupled_coil_transformer.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch11-transformers-psts-hvdc/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 10
+
+**(a) Rating and currents.** As a two-winding transformer, the 180 kV winding is rated
+$225\ \text{MVA}/(\sqrt{3} \cdot 180\ \text{kV}) = 721.7$ A and the 220 kV winding 590.5 A. Reconnected, the
+180 kV winding becomes the series winding between the 400 kV and the 220 kV terminals, and the 220 kV winding
+becomes the common winding, from the 220 kV terminal to neutral. The 400 kV terminal current is the series
+winding's current, so with that winding at its rated 721.7 A the autotransformer is rated
+
+$$
+S = \sqrt{3} \cdot 400\ \text{kV} \cdot 721.7\ \text{A} = 225 \cdot \frac{400}{180} = 500\ \text{MVA}.
+$$
+
+At the 220 kV terminal the current is 1312.2 A. The common winding carries the difference of the two terminal
+currents, $1312.2 - 721.7 = 590.5$ A, exactly its own rating: every winding works at its rated current, and the
+same copper and iron now carry 500 MVA instead of 225.
+
+**(b) Conduction and induction.** The series winding's current flows from one terminal to the other without
+being transformed. The part passed by conduction is $S\,V_L/V_H = 500 \cdot 220/400 = 275$ MVA, and the part
+passed by induction is $S\,(1 - V_L/V_H) = 225$ MVA, the two-winding rating. The closer the ratio is to 1, the
+less power is transformed, which is why 400/220 kV interconnections, which do not need the isolation between
+windings, are built as autotransformers.
+
+**(c) Reactance.** With the 220 kV terminal short-circuited, the common winding is shorted and the voltage
+applied at 400 kV appears across the series winding alone: the short-circuit test of the original transformer
+from its 180 kV side. Its reactance there is $0.12 \cdot 180^2/225 = 17.28\ \Omega$, and since the 400 kV terminal
+current is the series winding's current, the 400 kV terminal sees the same 17.28 Ω. On the autotransformer's
+own base, $Z_\text{base} = 400^2/500 = 320\ \Omega$, so
+
+$$
+x = \frac{17.28}{320} = 0.0540\ \text{pu} = 0.12 \left(1 - \frac{220}{400}\right),
+$$
+
+and on 100 MVA $x = 0.0540 \cdot 100/500 = 0.0108$ pu. A two-winding 400/220 kV transformer of the same
+500 MVA with $x = 0.12$ pu has $0.12 \cdot 320 = 38.40\ \Omega$, or 0.0240 pu on 100 MVA: the autotransformer
+has less than half its reactance.
+
+**(d) In parallel.** Between the same two buses the DC model shares the flow in inverse proportion to the
+reactances: $600 \cdot 0.024/(0.0108 + 0.024) = 413.8$ MW (69.0 %) through the autotransformer and 186.2 MW
+(31.0 %) through the other unit (the test reproduces the split with `nodal_solve`). At unity power factor and
+1 pu voltage the DC flow in MW is the loading in MVA, so the autotransformer reaches its 500 MVA at a total of
+725.0 MW, while the other unit carries 225.0 MW, less than half its rating. Two units of 500 MVA cannot carry
+1000 MW together: the low-reactance branch attracts the flow and limits the pair. Evening out the loading
+takes a series reactance or a phase shifter on the autotransformer's path, or a different topology, which is
+the kind of choice the chapter's worked example and ToOp's PST actions make.
+
+```python title="autotransformer_rating.py"
+--8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/autotransformer_rating.py"
+```
+
+```octave title="autotransformer_rating.m"
+--8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/autotransformer_rating.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch11-transformers-psts-hvdc/src){ target="_blank" } to see or download all the files of this chapter.

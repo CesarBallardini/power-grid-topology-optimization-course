@@ -52,6 +52,10 @@
     ES: *Física para ciencias e ingeniería* (Cengage; 7th ed. cited at U. de Chile).
   - Tipler & Mosca, *Physics for Scientists and Engineers* (2 syllabi). **PRINT-DISABLED**.
     ES: *Física para la ciencia y la tecnología* (Reverté; 6th ed. required at UPC), vol. 2 **USER-UPLOAD (ES)** [`fisica-para-la-ciencia-y-la-tecnologia-tipler-6-edicion-vol-2-a`](https://archive.org/details/fisica-para-la-ciencia-y-la-tecnologia-tipler-6-edicion-vol-2-a).
+  - Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and access in
+    [Chapter 8](../ch08-dc-circuits/index.md)): [Ch. 6](book:as/6) capacitors and inductors
+    ([§6.2](book:as/6.2), [§6.4](book:as/6.4), energy included) and [§13.2–13.3](book:as/13.2),
+    mutual inductance and the energy of coupled coils.
 - Documentation and tools: GeoGebra Classic <https://www.geogebra.org/classic>; matplotlib
   <https://matplotlib.org/stable/>.
 
@@ -108,3 +112,25 @@ All statements, each followed by its runnable solution, are also in [exercises.i
    $\sin^2$, which the sampling density cannot remove. *(Jupyter: NumPy + matplotlib)*
 
     **Solution:** [Exercise 5](solutions.md#exercise-5).
+6. Two coils have $L_1 = 40$ mH, $L_2 = 90$ mH and mutual inductance $M = 54$ mH. (a) Compute the coupling
+   coefficient $k$. (b) Compute the inductance of the two in series, aiding and opposing, and explain how these
+   two measurements give $M$ and the dots of an unmarked pair. (c) Compute the stored energy for $i_1 = 10$ A and
+   $i_2 = 4$ A, both entering the dotted terminals, and again with $i_2$ reversed. (d) Keep $i_1 = 10$ A, plot the
+   energy against $i_2$, and find the $i_2$ that minimises it and that minimum. Repeat with $M = 70$ mH: why does
+   the result show that such a pair of coils cannot exist, and what bound on $M$ follows? (e) At 50 Hz, compute
+   the reactance of coil 1 alone and the reactance seen from coil 1 with coil 2 short-circuited,
+   $\omega(L_1 - M^2/L_2)$. What is left of it as $k \to 1$? It is the seed of a transformer's series reactance
+   in [Chapter 11](../ch11-transformers-psts-hvdc/index.md). See Alexander & Sadiku [§13.2](book:as/13.2) and
+   [§13.3](book:as/13.3). *(Pen and paper, then Jupyter: NumPy + matplotlib)*
+
+    **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+Further practice: Alexander & Sadiku [Examples 6.1–6.12](book:as/ex6.1) with their practice
+problems (current, voltage and stored energy of capacitors and inductors, and their series and
+parallel combinations, [§6.2–6.5](book:as/6.2)) and problems 6.1–6.66 in [Ch. 6](book:as/6);
+[Examples 13.1–13.3](book:as/ex13.1) with their practice problems (mutual inductance, the dot
+convention and the energy of coupled coils, [§13.2–13.3](book:as/13.2)) and problems 13.1–13.27 in
+[Ch. 13](book:as/13). Answers to the odd problems are in [App. G](book:as/G). Practice problem 6.9's 320 J is
+the energy received between 0 and 4 s (the energy stored at 4 s is 324 J); Practice problem 6.12 c) lists its
+three answers in another order than it asks for them; Practice problem 13.3 prints 9.85 J for 9.81 J, and
+Practice problems 13.1–13.2 round their angles (−90° for −89.43°).
