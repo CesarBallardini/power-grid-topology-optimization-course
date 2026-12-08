@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-07T13:54:27.332869Z",
+      "created": "2026-12-08T15:46:53.552140Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-07T13:54:27.332869Z",
+      "last_modified": "2026-12-08T15:46:53.552140Z",
       "mimetype": null,
       "name": "src",
       "path": "part-4-optimization/ch26-experimental-methodology/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-07T13:54:27.330801Z",
+  "created": "2026-12-08T15:46:53.549205Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-07T13:54:27.330801Z",
+  "last_modified": "2026-12-08T15:46:53.549205Z",
   "mimetype": null,
   "name": "ch26-experimental-methodology",
   "path": "part-4-optimization/ch26-experimental-methodology",

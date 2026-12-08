@@ -2210,6 +2210,11 @@ The DC model that ToOp optimizes on is the small-angle, flat-voltage limit of th
   access).</li>
 <li>Textbooks:</li>
 <li>The sinusoidal steady-state and AC power chapters of the circuit books in <a href="../ch08-dc-circuits/">Chapter 8</a>.</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="../ch08-dc-circuits/">Chapter 8</a>): Ch. 9 sinusoids and phasors,
+    Ch. 10 sinusoidal steady-state analysis, Ch. 11 AC power
+    (§11.6 complex power, §11.7 its conservation,
+    §11.8 power-factor correction).</li>
 <li>Glover &amp; Sarma, <em>Sistemas de potencia: análisis y diseño</em> (ES, 3rd ed.; editions and access in
     <a href="../../part-3-power-systems/ch14-component-models/">Chapter 14</a>), Ch. 2:
     §2.1 phasors, §2.2 instantaneous power, §2.3 complex power,
@@ -2288,7 +2293,44 @@ P_{12} \approx \frac{\delta}{X}.
    limit overestimate the admissible active power? <em>(Pen and paper)</em> <em>Answer:</em> about 5.3%.</p>
 <p><strong>Solution:</strong> <a href="solutions/#exercise-6">Exercise 6</a>.</p>
 </li>
+<li>
+<p>A single-phase 11 kV, 50 Hz feeder with <span class="arithmatex">\(Z = 1.5 + j3\ \Omega\)</span> supplies a 1.2 MW load whose voltage is held at
+   11 kV. (a) For power factors 0.70, 0.85, 0.95 and 1.0 lagging, compute the load's <span class="arithmatex">\(Q\)</span>, the current, the active
+   and reactive losses in the feeder, the sending-end voltage magnitude and the sending-end complex power <span class="arithmatex">\(S_s\)</span>,
+   and check each time that <span class="arithmatex">\(S_s = S_\text{load} + |I|^2 Z\)</span>. (b) Show that at fixed <span class="arithmatex">\(P\)</span> the losses scale as
+   <span class="arithmatex">\(1/\text{pf}^2\)</span>, and check it on your results. (c) Compare the drop <span class="arithmatex">\(|V_s| - |V_r|\)</span> with the approximation
+   <span class="arithmatex">\((RP + XQ)/V_r\)</span>. (d) Size the capacitor at the load end that raises the power factor from 0.70 to 0.95, and
+   give the losses it saves. <em>(Pen and paper, then Jupyter: NumPy + pandas, or Octave)</em> See Alexander &amp; Sadiku
+   §11.6, §11.7, Example 11.13 and §11.8.</p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-7">Exercise 7</a>.</p>
+</li>
+<li>
+<p>Two sources, <span class="arithmatex">\(E_1 = 230\angle 0^\circ\)</span> V behind <span class="arithmatex">\(Z_1 = 0.5 + j2\ \Omega\)</span> and <span class="arithmatex">\(E_2 = 225\angle -10^\circ\)</span> V
+   behind <span class="arithmatex">\(Z_2 = 0.8 + j2.5\ \Omega\)</span>, feed a common node loaded by <span class="arithmatex">\(Z_L = 10 + j4\ \Omega\)</span>. (a) Compute the load
+   current with each source alone and with both, and check superposition. (b) Compute the load's average power
+   with each source alone, add the two, and compare with the power when both sources act; find the missing term.
+   (c) Compute the current through <span class="arithmatex">\(Z_1\)</span> with each source alone and with both, and compare its magnitude with the
+   sum of the partial magnitudes. Why can a current limit not be checked on partial flows? (d) Now let <span class="arithmatex">\(E_2\)</span> run
+   at 150 Hz (same magnitude, every reactance three times larger for it): compute the load power from each
+   source, and check by sampling <span class="arithmatex">\(i_L(t)\)</span> over 20 ms that the powers now add. <em>(Pen and paper for (a)–(b), then
+   Jupyter: NumPy, or Octave)</em> See Alexander &amp; Sadiku §10.4, Example 10.5 and
+   §11.2.</p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-8">Exercise 8</a>.</p>
+</li>
 </ol>
+<p>Further practice: Alexander &amp; Sadiku Examples 9.8–9.12 (phasor relations of R, L
+and C, impedance and admittance and their combinations, §9.4–9.7);
+Examples 10.1–10.10 (nodal and mesh analysis, superposition, source
+transformation, Thevenin and Norton with phasors, §10.2–10.6);
+Examples 11.1–11.15 (instantaneous and average power, maximum average power
+transfer, RMS values, power factor, complex power, its conservation and power-factor correction,
+§11.2–11.8); each with its practice problem; problems 9.35–9.73 in
+Ch. 9, 10.1–10.68 in Ch. 10 and 11.1–11.75 in Ch. 11,
+answers to the odd ones in App. G; optionally Examples 11.17–11.18, electricity
+bills with a demand charge and a power-factor penalty. Example 10.6 prints the phase of <span class="arithmatex">\(v_3\)</span> as
+<span class="arithmatex">\(-80^\circ\)</span> (it is <span class="arithmatex">\(-77.9^\circ\)</span>, so <span class="arithmatex">\(v_o\)</span> leads by <span class="arithmatex">\(12^\circ\)</span>, not <span class="arithmatex">\(10^\circ\)</span>); Examples 9.12,
+10.1, 10.4, 11.1 and 11.14 and Practice problems 10.1, 10.2, 10.6, 10.9, 11.6 and 11.14 differ
+from the exact values in the last printed digit.</p>
 <p>Further reading: Glover &amp; Sarma §6.7 applies this chapter's <span class="arithmatex">\(P\)</span>–<span class="arithmatex">\(\delta\)</span> and
 <span class="arithmatex">\(Q\)</span>–<span class="arithmatex">\(|V|\)</span> relations to a generator behind its reactance: the prime mover sets <span class="arithmatex">\(P\)</span>, the
 excitation sets <span class="arithmatex">\(Q\)</span>.</p>

@@ -2243,6 +2243,10 @@ system versions come in <a href="../../part-3-power-systems/ch16-dc-power-flow/"
     <a href="https://archive.org/details/linearalgebra00hoff_0"><code>linearalgebra00hoff_0</code></a>. ES: <em>Álgebra lineal</em> (Prentice Hall Hispanoamericana, 1991).</li>
 <li>Olver &amp; Shakiban, <em>Applied Linear Algebra</em> (ETH), chapter on equilibrium and electrical networks. 1st
     ed. <strong>BORROW</strong> <a href="https://archive.org/details/isbn_2900131473828"><code>isbn_2900131473828</code></a>.</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="../../part-2-circuits/ch08-dc-circuits/">Chapter 8</a>): App. A
+    simultaneous equations (§A.1 Cramer's rule, §A.2 matrix inversion) and
+    §3.6, nodal and mesh equations written by inspection as matrix systems.</li>
 <li>Documentation and tools:</li>
 <li>NumPy linear algebra (<code>numpy.linalg</code>): <a href="https://numpy.org/doc/stable/reference/routines.linalg.html">https://numpy.org/doc/stable/reference/routines.linalg.html</a>;
     SciPy <code>null_space</code>: <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.null_space.html">https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.null_space.html</a>.</li>
@@ -2399,7 +2403,28 @@ used; the comparison with a power-flow tool is done in
    <em>(Jupyter: pandas + NumPy)</em></p>
 <p><strong>Solution:</strong> <a href="solutions/#exercise-6">Exercise 6</a>.</p>
 </li>
+<li>
+<p>Eliminating a node is a Schur complement. Nodes <span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span> are joined to an internal node <span class="arithmatex">\(s\)</span> by
+   conductances <span class="arithmatex">\(g_a = 2\)</span>, <span class="arithmatex">\(g_b = 3\)</span> and <span class="arithmatex">\(g_c = 5\)</span> S. (a) Write the <span class="arithmatex">\(4 \times 4\)</span> weighted Laplacian with the
+   nodes ordered <span class="arithmatex">\((a, b, c \mid s)\)</span> and compute <span class="arithmatex">\(G_{kk} - G_{ks} G_{ss}^{-1} G_{sk}\)</span>. (b) Show that the result is
+   the Laplacian of a triangle, read its three conductances and prove <span class="arithmatex">\(g_{ab} = g_a g_b / (g_a + g_b + g_c)\)</span> in
+   general (the star–delta transformation). (c) Inject 1 A at <span class="arithmatex">\(a\)</span> and withdraw 0.4 A at <span class="arithmatex">\(b\)</span> and 0.6 A at <span class="arithmatex">\(c\)</span>.
+   With <span class="arithmatex">\(c\)</span> as reference, solve the reduced <span class="arithmatex">\(2 \times 2\)</span> system and the original <span class="arithmatex">\(3 \times 3\)</span> one (unknowns
+   <span class="arithmatex">\(v_a\)</span>, <span class="arithmatex">\(v_b\)</span>, <span class="arithmatex">\(v_s\)</span>), compare them, and recover <span class="arithmatex">\(v_s\)</span> from the eliminated row. (d) Eliminate the centre of a
+   four-arm star with <span class="arithmatex">\(g = 1, 2, 3, 4\)</span> S. How many branches does the equivalent have, and what does that say
+   about eliminating buses from a sparse grid? See Alexander &amp; Sadiku §2.7,
+   Example 2.14 and §A.2. <em>(Pen and paper, then Jupyter: NumPy, or Octave)</em></p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-7">Exercise 7</a>.</p>
+</li>
 </ol>
+<p>Further practice: Alexander &amp; Sadiku Examples A.1–A.4 with
+Practice problems A.1–A.4 (Cramer's rule and the inverse matrix,
+App. A; the third equation of Practice problem A.2 is printed with two signs swapped,
+and the printed answer solves <span class="arithmatex">\(-2x_1 - 3x_2 + 6x_3 = 6\)</span>); Examples 3.8–3.9 with
+their practice problems and problems 3.67–3.74 in Ch. 3 (nodal and mesh matrices
+written by inspection, §3.6); problems 3.24, 3.25, 3.28, 3.29, 3.53, 3.65 and 3.66,
+which the book sets for MATLAB (Octave runs them unchanged; or use <code>numpy.linalg.solve</code>). Answers
+to the odd problems are in App. G.</p>
 
 
 

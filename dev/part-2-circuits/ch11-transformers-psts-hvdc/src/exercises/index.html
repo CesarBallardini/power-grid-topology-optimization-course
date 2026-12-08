@@ -2184,6 +2184,62 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#exercise-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 9
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise 9">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 10
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise 10">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2377,11 +2433,12 @@
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="chapter-11-exercises">Chapter 11 – Exercises<a class="anchor-link" href="#chapter-11-exercises">¶</a></h1><p><a class="md-button" href="exercises.ipynb" download>Download the notebook</a> <a class="md-button md-button--primary" href="../../../../lite/notebooks/index.html?path=part-2-circuits/ch11-transformers-psts-hvdc/src/exercises.ipynb" target="_blank" rel="noopener" title="Opens JupyterLite: Python runs in this browser tab, nothing to install">Run in your browser</a></p>
-<p>The eight exercise statements of <a href="../../">Chapter 11</a>, each followed by an empty cell for your answer.
+<p>The ten exercise statements of <a href="../../">Chapter 11</a>, each followed by an empty cell for your answer.
 Pen-and-paper exercises can be checked numerically here. The chapter's modules (<code>dc_nodal.py</code>,
 <code>trafo_equivalents.py</code>, <code>tap_tables.py</code>, <code>pst_phasors.py</code>, <code>hvdc_ring.py</code>,
-<code>trafo_test_data.py</code>, <code>vector_group_loop.py</code>) are imported for checking, never
-copied. Worked solutions are in <a href="../../solutions/">solutions.md</a>.</p>
+<code>trafo_test_data.py</code>, <code>vector_group_loop.py</code>, <code>coupled_coil_transformer.py</code>,
+<code>autotransformer_rating.py</code>) are imported for checking, never copied. Worked solutions are in
+<a href="../../solutions/">solutions.md</a>.</p>
 </div>
 </div>
 </div>
@@ -2405,7 +2462,9 @@ copied. Worked solutions are in <a href="../../solutions/">solutions.md</a>.</p>
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">dc_nodal</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">autotransformer_rating</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">coupled_coil_transformer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dc_nodal</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">hvdc_ring</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pst_phasors</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tap_tables</span>
@@ -2413,10 +2472,22 @@ copied. Worked solutions are in <a href="../../solutions/">solutions.md</a>.</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">trafo_test_data</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">vector_group_loop</span>
 
-<span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="p">(</span><span class="n">dc_nodal</span><span class="p">,</span> <span class="n">trafo_equivalents</span><span class="p">,</span> <span class="n">tap_tables</span><span class="p">,</span> <span class="n">pst_phasors</span><span class="p">,</span> <span class="n">hvdc_ring</span><span class="p">,</span> <span class="n">trafo_test_data</span><span class="p">,</span> <span class="n">vector_group_loop</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">module</span><span class="o">.</span><span class="vm">__name__</span><span class="si">:</span><span class="s1">18s</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">module</span><span class="o">.</span><span class="vm">__doc__</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="p">(</span>
+    <span class="n">dc_nodal</span><span class="p">,</span>
+    <span class="n">trafo_equivalents</span><span class="p">,</span>
+    <span class="n">tap_tables</span><span class="p">,</span>
+    <span class="n">pst_phasors</span><span class="p">,</span>
+    <span class="n">hvdc_ring</span><span class="p">,</span>
+    <span class="n">trafo_test_data</span><span class="p">,</span>
+    <span class="n">vector_group_loop</span><span class="p">,</span>
+    <span class="n">coupled_coil_transformer</span><span class="p">,</span>
+    <span class="n">autotransformer_rating</span><span class="p">,</span>
+<span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">module</span><span class="o">.</span><span class="vm">__name__</span><span class="si">:</span><span class="s1">24s</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">module</span><span class="o">.</span><span class="vm">__doc__</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-1">import dc_nodal
+<div class="clipboard-copy-txt" id="cell-1">import autotransformer_rating
+import coupled_coil_transformer
+import dc_nodal
 import hvdc_ring
 import pst_phasors
 import tap_tables
@@ -2424,8 +2495,18 @@ import trafo_equivalents
 import trafo_test_data
 import vector_group_loop
 
-for module in (dc_nodal, trafo_equivalents, tap_tables, pst_phasors, hvdc_ring, trafo_test_data, vector_group_loop):
-    print(f'{module.__name__:18s} {module.__doc__.splitlines()[0]}')</div>
+for module in (
+    dc_nodal,
+    trafo_equivalents,
+    tap_tables,
+    pst_phasors,
+    hvdc_ring,
+    trafo_test_data,
+    vector_group_loop,
+    coupled_coil_transformer,
+    autotransformer_rating,
+):
+    print(f'{module.__name__:24s} {module.__doc__.splitlines()[0]}')</div>
 </div>
 </div>
 </div>
@@ -3138,6 +3219,194 @@ Example 3.6. <em>(Pen and paper, then Jupyter: pandapower)</em></p>
 import vector_group_loop
 
 vector_group_loop.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=34">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-9">Exercise 9<a class="anchor-link" href="#exercise-9">¶</a></h2><p>A single-phase 100 kVA, 10 kV/400 V, 50 Hz transformer with negligible winding resistance is two coupled
+coils with <span class="arithmatex">\(L_1 = 320\)</span> H, <span class="arithmatex">\(L_2 = 0.512\)</span> H and <span class="arithmatex">\(M = 12.797\)</span> H. (a) Compute the coupling coefficient <span class="arithmatex">\(k\)</span> and
+<span class="arithmatex">\(\sqrt{L_1/L_2}\)</span>. (b) With the turns ratio <span class="arithmatex">\(a = 25\)</span>, build the T equivalent referred to the 10 kV side: the
+leakage inductances <span class="arithmatex">\(L_1 - aM\)</span> and <span class="arithmatex">\(a^2 L_2 - aM\)</span> and the magnetizing inductance <span class="arithmatex">\(aM\)</span>, with their reactances.
+(c) Compute the reactance seen from the 10 kV side with the 400 V side short-circuited,
+<span class="arithmatex">\(\omega(L_1 - M^2/L_2)\)</span>, in ohms and in per unit on the transformer's rating, and the no-load current at
+10 kV in percent of rated current. (d) Load the 400 V side with 1.6 Ω (rated power at rated voltage) and
+apply 10 kV. Solve the two mesh equations of the coupled coils for <span class="arithmatex">\(I_1\)</span>, <span class="arithmatex">\(I_2\)</span> and <span class="arithmatex">\(V_2\)</span>, and compare them
+with an ideal transformer (Exercise 1) and with a model that keeps only the series reactance of (c), all
+that the DC model keeps (Exercise 2). See Alexander &amp; Sadiku §13.4, Example 13.5 and §13.5. <em>(Pen and paper,
+then Jupyter: NumPy, or Octave)</em></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=35">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-18">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-18"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-9">Exercise 9 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=37">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-19">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># k, T equivalent, short-circuit reactance, no-load current, and the loaded coils against two simpler models</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">coupled_coil_transformer</span>
+
+<span class="n">coupled_coil_transformer</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-19"># k, T equivalent, short-circuit reactance, no-load current, and the loaded coils against two simpler models
+import coupled_coil_transformer
+
+coupled_coil_transformer.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=38">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-10">Exercise 10<a class="anchor-link" href="#exercise-10">¶</a></h2><p>The windings of a three-phase two-winding transformer, 180/220 kV with <span class="arithmatex">\(x = 0.12\)</span> pu on its own 225 MVA
+rating, are reconnected in series as a 400/220 kV autotransformer. (a) Compute the autotransformer's rating
+with every winding at its rated current, and the currents at the 400 kV and 220 kV terminals and in the
+common winding. (b) How much of the rated power passes by conduction and how much by induction?
+(c) Compute the short-circuit reactance seen from the 400 kV terminal with the 220 kV terminal
+short-circuited, in ohms, in per unit on the autotransformer's rating and on 100 MVA, and compare it with a
+500 MVA two-winding 400/220 kV transformer with <span class="arithmatex">\(x = 0.12\)</span> pu. (d) That transformer and the autotransformer
+run in parallel between a 400 kV and a 220 kV bus and carry 600 MW together. How does the DC model share the
+flow, and at what total does the first of them reach its 500 MVA rating (unity power factor)? See Alexander &amp;
+Sadiku §13.6, Example 13.10 (its figure labels the secondary current 4.2 A where the text uses 4 A) and
+§13.7. <em>(Pen and paper)</em></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=39">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-20">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-20"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-10">Exercise 10 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=41">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-21">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># autotransformer rating, currents, conduction and induction, reactance, and the DC share in parallel</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">autotransformer_rating</span>
+
+<span class="n">autotransformer_rating</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-21"># autotransformer rating, currents, conduction and induction, reactance, and the DC share in parallel
+import autotransformer_rating
+
+autotransformer_rating.main()</div>
 </div>
 </div>
 </div>

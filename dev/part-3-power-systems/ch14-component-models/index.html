@@ -2228,6 +2228,13 @@ lines, tie lines (<span class="arithmatex">\(x = x_1 + x_2\)</span>), <abbr titl
     long line models and the π equivalent, §3.8 off-nominal transformers, and
     §6.4, which builds <span class="arithmatex">\(Y_\text{bus}\)</span> from line and transformer data
     (Example 6.9).</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="../../part-2-circuits/ch08-dc-circuits/">Chapter 8</a>), Ch. 19 two-port
+    networks: §19.3 admittance parameters (the <span class="arithmatex">\(Y_\text{br}\)</span> of the worked example
+    is one), §19.5 transmission parameters (the <span class="arithmatex">\(ABCD\)</span> of Exercises 5 and 8),
+    §19.6 conversions and §19.7 the cascade connection (Exercise 8);
+    §13.4 T equivalents of transformers; §11.8 power-factor
+    correction with shunt capacitors.</li>
 <li>Gómez-Expósito, Conejo &amp; Cañizares (eds.), <em>Electric Energy Systems: Analysis and Operation</em> (8 syllabi;
     the European choice). <strong>NOT ON IA</strong>. ES (original): <em>Análisis y operación de sistemas de energía
     eléctrica</em> (McGraw-Hill, 2002).</li>
@@ -2374,6 +2381,20 @@ imaginary part (up to sign) is the DC matrix <span class="arithmatex">\(B_\text{
    §5.7 and Example 5.9.</p>
 <p><strong>Solution:</strong> <a href="solutions/#exercise-7">Exercise 7</a>.</p>
 </li>
+<li>
+<p><em>(Jupyter: NumPy, or Octave)</em> Series compensation: cascading two-ports. A 400 kV, 50 Hz line is 300 km
+   long, with <span class="arithmatex">\(z = 0.03 + j0.32\ \Omega/\text{km}\)</span> and <span class="arithmatex">\(y = j3.6\ \mu\text{S}/\text{km}\)</span>. (a) Compute its exact
+   <span class="arithmatex">\(ABCD\)</span> matrix as in Exercise 5 and compare <span class="arithmatex">\(B\)</span> with the nominal series impedance <span class="arithmatex">\(zl\)</span>. (b) A
+   series capacitor cancels 50 % of the nominal series reactance (<span class="arithmatex">\(X_C = 48\ \Omega\)</span>). Build the compensated line
+   as a product of <span class="arithmatex">\(ABCD\)</span> matrices, once with the capacitor at mid-line (between two 150 km halves) and once at
+   the sending end, and check <span class="arithmatex">\(AD - BC = 1\)</span> for both. (c) Turn each result into an equivalent <span class="arithmatex">\(\pi\)</span>: series
+   impedance <span class="arithmatex">\(B\)</span>, shunt admittance <span class="arithmatex">\((D - 1)/B\)</span> at the sending end and <span class="arithmatex">\((A - 1)/B\)</span> at the receiving end. Compare
+   the series reactance with the DC model's <span class="arithmatex">\(96 - 48 = 48\ \Omega\)</span>. Is the end-placed version symmetric?
+   (d) Estimate the transfer limit <span class="arithmatex">\(V^2/X'\)</span> at 400 kV with and without compensation, and the no-load
+   receiving-end voltage <span class="arithmatex">\(1/|A|\)</span> (sending end at 1 pu) in the three cases. See Alexander &amp; Sadiku
+   §19.5, §19.6, §19.7 and Example 19.14.</p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-8">Exercise 8</a>.</p>
+</li>
 </ol>
 <p>Further practice: Glover &amp; Sarma Examples 4.4–4.5 and
 Example 4.7 (reactance and charging of three-phase and bundled lines);
@@ -2382,6 +2403,17 @@ Examples 5.1–5.6 with problems 5.1–5.5, 5.8–5.12, 5.15–5.17, 5.19–5.22
 problems 5.42, 5.44, 5.46 and 5.48–5.51 (shunt and series compensation,
 §5.7); and problems 6.22–6.25 in Ch. 6 (<span class="arithmatex">\(Y_\text{bus}\)</span> by
 inspection, after Example 6.9).</p>
+<p>Further practice: Alexander &amp; Sadiku Examples 19.1–19.4 (impedance and admittance
+parameters; Example 19.3 gives the <span class="arithmatex">\(y\)</span> parameters of a Π network, §19.2–19.3),
+Examples 19.8–19.10 (transmission parameters <span class="arithmatex">\(ABCD\)</span> and conversions between
+parameter sets, §19.5–19.6) and Examples 19.12–19.14 (series,
+parallel and cascade connections, §19.7), each with its practice problem; problems
+19.43–19.73 in Ch. 19, answers to the odd ones in App. G;
+Example 13.5 (the T equivalent of a linear transformer, §13.4);
+Example 11.15 and problems 11.69–11.75 in Ch. 11 (shunt
+capacitors for power-factor correction, §11.8). The printed answer of Practice
+problem 19.14 is wrong: <span class="arithmatex">\(A = 29.25\)</span>, <span class="arithmatex">\(B = 2\,200\ \Omega\)</span> belong to a network with an extra 54 Ω in
+series at port 1; the figure gives <span class="arithmatex">\(A = 6.30\)</span>, <span class="arithmatex">\(B = 472\ \Omega\)</span> (<span class="arithmatex">\(C\)</span> and <span class="arithmatex">\(D\)</span> are right).</p>
 
 
 

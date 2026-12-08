@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-07T13:54:27.344726Z",
+      "created": "2026-12-08T15:46:53.568290Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-07T13:54:27.344726Z",
+      "last_modified": "2026-12-08T15:46:53.568290Z",
       "mimetype": null,
       "name": "src",
       "path": "part-5-computing/ch34-pipeline-engineering/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-07T13:54:27.343824Z",
+  "created": "2026-12-08T15:46:53.567087Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-07T13:54:27.343824Z",
+  "last_modified": "2026-12-08T15:46:53.567087Z",
   "mimetype": null,
   "name": "ch34-pipeline-engineering",
   "path": "part-5-computing/ch34-pipeline-engineering",

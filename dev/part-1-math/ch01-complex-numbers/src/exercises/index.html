@@ -2100,6 +2100,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#exercise-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise 6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2294,7 +2322,8 @@
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="chapter-1-exercises">Chapter 1 – Exercises<a class="anchor-link" href="#chapter-1-exercises">¶</a></h1><p><a class="md-button" href="exercises.ipynb" download>Download the notebook</a> <a class="md-button md-button--primary" href="../../../../lite/notebooks/index.html?path=part-1-math/ch01-complex-numbers/src/exercises.ipynb" target="_blank" rel="noopener" title="Opens JupyterLite: Python runs in this browser tab, nothing to install">Run in your browser</a></p>
 <p>The exercise statements of <a href="../../">Chapter 1</a>, each followed by an empty cell for your answer. The
-solutions are in <a href="../../solutions/">solutions.md</a>; <code>complex_plane.py</code> in this folder has a numeric check for each.</p>
+solutions are in <a href="../../solutions/">solutions.md</a>; <code>complex_plane.py</code> and <code>coupler_voltage.py</code> in this folder have a
+numeric check for each.</p>
 </div>
 </div>
 </div>
@@ -2321,10 +2350,12 @@ solutions are in <a href="../../solutions/">solutions.md</a>; <code>complex_plan
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">complex_plane</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">coupler_voltage</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-1">import math
 
-import complex_plane</div>
+import complex_plane
+import coupler_voltage</div>
 </div>
 </div>
 </div>
@@ -2800,6 +2831,101 @@ for phi in (90, 60):
 <div class="clipboard-copy-txt" id="cell-13"># Re u = cos(omega t) for omega = 2 pi at t = 0, 0.125, 0.25, 0.5
 for t in (0, 0.125, 0.25, 0.5):
     print(t, round(complex_plane.rotating_phasor(2 * math.pi, t)[1], 4))</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-6">Exercise 6<a class="anchor-link" href="#exercise-6">¶</a></h2><p>After a busbar split, the two halves of a 400 kV substation have phase-to-neutral voltages
+<span class="arithmatex">\(V_1 = 1.02\angle 0^\circ\)</span> pu and <span class="arithmatex">\(V_2 = 0.97\angle -18^\circ\)</span> pu (base <span class="arithmatex">\(400/\sqrt3\)</span> kV), and the open bus
+coupler between them sees <span class="arithmatex">\(v_1(t) - v_2(t)\)</span>. (a) Compute the phasor <span class="arithmatex">\(V_1 - V_2\)</span> across the coupler, in per unit
+and in kV. (b) In this notebook, sample <span class="arithmatex">\(v_1(t) = \sqrt2\,|V_1| \cos(\omega t + \theta_1)\)</span> and <span class="arithmatex">\(v_2(t)\)</span> at
+50 Hz over one period, subtract them and compare the RMS value of the difference (the square root of the mean of
+its squared samples) with (a). (c) With <span class="arithmatex">\(|V_1| = |V_2| = 1\)</span> pu, show that <span class="arithmatex">\(|V_1 - V_2| = 2\sin(\Delta\theta/2)\)</span>
+and tabulate it for <span class="arithmatex">\(\Delta\theta = 10^\circ, 20^\circ, 30^\circ, 60^\circ\)</span> next to the small-angle value
+<span class="arithmatex">\(\Delta\theta\)</span> in radians. At which angle is the voltage across the breaker as large as the phase voltage
+itself? (d) ToOp flags an angle difference above <span class="arithmatex">\(20^\circ\)</span> (<code>critical_va_diff_degree</code>, Chapter 20). How many
+kV stand across the open breaker at that limit? <em>(Pen and paper, Jupyter: NumPy, or Octave; GeoGebra for the
+phasor diagram)</em> See Alexander &amp; Sadiku §9.3, Example 9.6 and §B.2.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=25">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-14">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-14"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-6">Exercise 6 in solutions.md</a></p>
+<p>The phasor of <span class="arithmatex">\(v_1(t) - v_2(t)\)</span> is <span class="arithmatex">\(V_1 - V_2\)</span>, so the sampled RMS equals <span class="arithmatex">\(|V_1 - V_2|\)</span>. For equal magnitudes,
+<span class="arithmatex">\(|1 - e^{-j\Delta\theta}| = 2\sin(\Delta\theta/2)\)</span>, the chord of the unit circle; it reaches 1 pu at
+<span class="arithmatex">\(60^\circ\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=27">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-15">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># (a) V1 - V2 in pu and kV, (b) the RMS of the sampled difference, (c) the 2 sin(dtheta/2) table, (d) the</span>
+<span class="c1"># 20 degree limit in kV</span>
+<span class="n">coupler_voltage</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-15"># (a) V1 - V2 in pu and kV, (b) the RMS of the sampled difference, (c) the 2 sin(dtheta/2) table, (d) the
+# 20 degree limit in kV
+coupler_voltage.main()</div>
 </div>
 </div>
 </div>

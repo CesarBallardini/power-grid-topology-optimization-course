@@ -2128,6 +2128,62 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#exercise-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 7
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise 7">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 8
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise 8">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2321,9 +2377,10 @@
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="chapter-9-exercises">Chapter 9 – Exercises<a class="anchor-link" href="#chapter-9-exercises">¶</a></h1><p><a class="md-button" href="exercises.ipynb" download>Download the notebook</a> <a class="md-button md-button--primary" href="../../../../lite/notebooks/index.html?path=part-2-circuits/ch09-ac-steady-state/src/exercises.ipynb" target="_blank" rel="noopener" title="Opens JupyterLite: Python runs in this browser tab, nothing to install">Run in your browser</a></p>
-<p>The six exercise statements of <a href="../../">Chapter 9</a>, each followed by an empty cell for your answer.
+<p>The eight exercise statements of <a href="../../">Chapter 9</a>, each followed by an empty cell for your answer.
 Pen-and-paper exercises can be checked numerically here. The chapter's modules (<code>ac_transfer.py</code>,
-<code>rl_load.py</code>, <code>instantaneous_power.py</code>, <code>ac_nodal.py</code>) are imported for checking, never copied. Worked
+<code>rl_load.py</code>, <code>instantaneous_power.py</code>, <code>ac_nodal.py</code>,
+<code>feeder_power_factor.py</code>, <code>power_superposition.py</code>) are imported for checking, never copied. Worked
 solutions are in <a href="../../solutions/">solutions.md</a>.</p>
 </div>
 </div>
@@ -2350,18 +2407,22 @@ solutions are in <a href="../../solutions/">solutions.md</a>.</p>
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ac_nodal</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ac_transfer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">feeder_power_factor</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">instantaneous_power</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">power_superposition</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">rl_load</span>
 
-<span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ac_transfer</span><span class="p">,</span> <span class="n">rl_load</span><span class="p">,</span> <span class="n">instantaneous_power</span><span class="p">,</span> <span class="n">ac_nodal</span><span class="p">):</span>
+<span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ac_transfer</span><span class="p">,</span> <span class="n">rl_load</span><span class="p">,</span> <span class="n">instantaneous_power</span><span class="p">,</span> <span class="n">ac_nodal</span><span class="p">,</span> <span class="n">feeder_power_factor</span><span class="p">,</span> <span class="n">power_superposition</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">module</span><span class="o">.</span><span class="vm">__name__</span><span class="si">:</span><span class="s1">20s</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">module</span><span class="o">.</span><span class="vm">__doc__</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-1">import ac_nodal
 import ac_transfer
+import feeder_power_factor
 import instantaneous_power
+import power_superposition
 import rl_load
 
-for module in (ac_transfer, rl_load, instantaneous_power, ac_nodal):
+for module in (ac_transfer, rl_load, instantaneous_power, ac_nodal, feeder_power_factor, power_superposition):
     print(f'{module.__name__:20s} {module.__doc__.splitlines()[0]}')</div>
 </div>
 </div>
@@ -2855,6 +2916,192 @@ limit overestimate the admissible active power? <em>(Pen and paper)</em> <em>Ans
 from ac_transfer import dc_limit_overestimate
 
 print(f'DC limit overestimate = {100 * dc_limit_overestimate(0.95):.2f} %')</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-7">Exercise 7<a class="anchor-link" href="#exercise-7">¶</a></h2><p>A single-phase 11 kV, 50 Hz feeder with <span class="arithmatex">\(Z = 1.5 + j3\ \Omega\)</span> supplies a 1.2 MW load whose voltage is held at
+11 kV. (a) For power factors 0.70, 0.85, 0.95 and 1.0 lagging, compute the load's <span class="arithmatex">\(Q\)</span>, the current, the active
+and reactive losses in the feeder, the sending-end voltage magnitude and the sending-end complex power <span class="arithmatex">\(S_s\)</span>,
+and check each time that <span class="arithmatex">\(S_s = S_\text{load} + |I|^2 Z\)</span>. (b) Show that at fixed <span class="arithmatex">\(P\)</span> the losses scale as
+<span class="arithmatex">\(1/\text{pf}^2\)</span>, and check it on your results. (c) Compare the drop <span class="arithmatex">\(|V_s| - |V_r|\)</span> with the approximation
+<span class="arithmatex">\((RP + XQ)/V_r\)</span>. (d) Size the capacitor at the load end that raises the power factor from 0.70 to 0.95, and
+give the losses it saves. <em>(Pen and paper, then Jupyter: NumPy + pandas, or Octave)</em></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=26">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-13">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-13"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-7">Exercise 7 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=28">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-14">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># the table of (a) and (c), the power balance and quadrature drop per power factor, the 1/pf^2 ratio</span>
+<span class="c1"># and the capacitor of (d) with the losses it saves</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">feeder_power_factor</span>
+
+<span class="n">feeder_power_factor</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-14"># the table of (a) and (c), the power balance and quadrature drop per power factor, the 1/pf^2 ratio
+# and the capacitor of (d) with the losses it saves
+import feeder_power_factor
+
+feeder_power_factor.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=29">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-8">Exercise 8<a class="anchor-link" href="#exercise-8">¶</a></h2><p>Two sources, <span class="arithmatex">\(E_1 = 230\angle 0^\circ\)</span> V behind <span class="arithmatex">\(Z_1 = 0.5 + j2\ \Omega\)</span> and <span class="arithmatex">\(E_2 = 225\angle -10^\circ\)</span> V
+behind <span class="arithmatex">\(Z_2 = 0.8 + j2.5\ \Omega\)</span>, feed a common node loaded by <span class="arithmatex">\(Z_L = 10 + j4\ \Omega\)</span>. (a) Compute the load
+current with each source alone and with both, and check superposition. (b) Compute the load's average power
+with each source alone, add the two, and compare with the power when both sources act; find the missing term.
+(c) Compute the current through <span class="arithmatex">\(Z_1\)</span> with each source alone and with both, and compare its magnitude with the
+sum of the partial magnitudes. Why can a current limit not be checked on partial flows? (d) Now let <span class="arithmatex">\(E_2\)</span> run
+at 150 Hz (same magnitude, every reactance three times larger for it): compute the load power from each
+source, and check by sampling <span class="arithmatex">\(i_L(t)\)</span> over 20 ms that the powers now add. <em>(Pen and paper for (a)–(b), then
+Jupyter: NumPy, or Octave)</em></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=30">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-15">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-15"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-8">Exercise 8 in solutions.md</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=32">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-16">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># partial and total load currents, load powers and the cross term, the currents through Z1,</span>
+<span class="c1"># and the powers with E2 at 150 Hz against the sampled mean</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">power_superposition</span>
+
+<span class="n">power_superposition</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-16"># partial and total load currents, load powers and the cross term, the currents through Z1,
+# and the powers with E2 at 150 Hz against the sampled mean
+import power_superposition
+
+power_superposition.main()</div>
 </div>
 </div>
 </div>

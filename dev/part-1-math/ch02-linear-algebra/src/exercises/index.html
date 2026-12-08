@@ -2128,6 +2128,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#exercise-7-pen-and-paper-then-jupyter-numpy-or-octave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 7 (Pen and paper, then Jupyter: NumPy, or Octave)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise 7 (Pen and paper, then Jupyter: NumPy, or Octave)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2322,8 +2350,8 @@
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="chapter-2-exercises">Chapter 2 – Exercises<a class="anchor-link" href="#chapter-2-exercises">¶</a></h1><p><a class="md-button" href="exercises.ipynb" download>Download the notebook</a> <a class="md-button md-button--primary" href="../../../../lite/notebooks/index.html?path=part-1-math/ch02-linear-algebra/src/exercises.ipynb" target="_blank" rel="noopener" title="Opens JupyterLite: Python runs in this browser tab, nothing to install">Run in your browser</a></p>
 <p>The exercise statements of <a href="../../">Chapter 2</a>, each followed by an empty cell for your answer. The
-solutions are in <a href="../../solutions/">solutions.md</a>; <code>resistor_lab.py</code>, <code>branch_table.py</code> and <code>two_triangles.m</code> in
-this folder hold the numeric checks.</p>
+solutions are in <a href="../../solutions/">solutions.md</a>; <code>resistor_lab.py</code>, <code>branch_table.py</code>, <code>star_delta.py</code> and
+<code>two_triangles.m</code> in this folder hold the numeric checks.</p>
 </div>
 </div>
 </div>
@@ -2350,12 +2378,14 @@ this folder hold the numeric checks.</p>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">branch_table</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">resistor_lab</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">star_delta</span>
 
 <span class="n">np</span><span class="o">.</span><span class="n">set_printoptions</span><span class="p">(</span><span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">suppress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">119</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-1">import branch_table
 import numpy as np
 import resistor_lab
+import star_delta
 
 np.set_printoptions(precision=4, suppress=True, linewidth=119)</div>
 </div>
@@ -2934,6 +2964,97 @@ rebuild <span class="arithmatex">\(A\)</span> from the file. Add a column with t
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-15"># CSV round trip, A rebuilt from the file, and the branch table sorted by absolute current
 branch_table.main()</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=28">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-7-pen-and-paper-then-jupyter-numpy-or-octave">Exercise 7 <em>(Pen and paper, then Jupyter: NumPy, or Octave)</em><a class="anchor-link" href="#exercise-7-pen-and-paper-then-jupyter-numpy-or-octave">¶</a></h2><p>Eliminating a node is a Schur complement. Nodes <span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span> are joined to an internal node <span class="arithmatex">\(s\)</span> by
+conductances <span class="arithmatex">\(g_a = 2\)</span>, <span class="arithmatex">\(g_b = 3\)</span> and <span class="arithmatex">\(g_c = 5\)</span> S. (a) Write the <span class="arithmatex">\(4 \times 4\)</span> weighted Laplacian with the
+nodes ordered <span class="arithmatex">\((a, b, c \mid s)\)</span> and compute <span class="arithmatex">\(G_{kk} - G_{ks} G_{ss}^{-1} G_{sk}\)</span>. (b) Show that the result is
+the Laplacian of a triangle, read its three conductances and prove <span class="arithmatex">\(g_{ab} = g_a g_b / (g_a + g_b + g_c)\)</span> in
+general (the star–delta transformation). (c) Inject 1 A at <span class="arithmatex">\(a\)</span> and withdraw 0.4 A at <span class="arithmatex">\(b\)</span> and 0.6 A at <span class="arithmatex">\(c\)</span>.
+With <span class="arithmatex">\(c\)</span> as reference, solve the reduced <span class="arithmatex">\(2 \times 2\)</span> system and the original <span class="arithmatex">\(3 \times 3\)</span> one (unknowns
+<span class="arithmatex">\(v_a\)</span>, <span class="arithmatex">\(v_b\)</span>, <span class="arithmatex">\(v_s\)</span>), compare them, and recover <span class="arithmatex">\(v_s\)</span> from the eliminated row. (d) Eliminate the centre of a
+four-arm star with <span class="arithmatex">\(g = 1, 2, 3, 4\)</span> S. How many branches does the equivalent have, and what does that say
+about eliminating buses from a sparse grid? (<code>star_delta.m</code> in this folder is the Octave version.)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=29">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-16">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-16"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-7">Exercise 7 in solutions.md</a></p>
+<p>The Schur complement is <span class="arithmatex">\(\operatorname{diag}(g) - g g^\top / \Sigma\)</span>: a Laplacian whose branch <span class="arithmatex">\((i, j)\)</span> has
+<span class="arithmatex">\(g_{ij} = g_i g_j / \Sigma\)</span>, here 0.6, 1.0 and 1.5 S. Both solves give <span class="arithmatex">\(v_a = 0.62\)</span> V and <span class="arithmatex">\(v_b = -0.0133\)</span> V, and
+the eliminated row returns <span class="arithmatex">\(v_s = 0.12\)</span> V. A star with <span class="arithmatex">\(n\)</span> arms becomes <span class="arithmatex">\(n(n - 1)/2\)</span> branches: fill-in.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=31">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-17">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># The star Laplacian, its Schur complement, the delta conductances, both solves and the fill-in count</span>
+<span class="n">star_delta</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-17"># The star Laplacian, its Schur complement, the delta conductances, both solves and the fill-in count
+star_delta.main()</div>
 </div>
 </div>
 </div>

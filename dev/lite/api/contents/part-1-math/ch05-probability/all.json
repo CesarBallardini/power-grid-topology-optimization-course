@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-07T13:54:27.295873Z",
+      "created": "2026-12-08T15:46:53.496104Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-07T13:54:27.295873Z",
+      "last_modified": "2026-12-08T15:46:53.496104Z",
       "mimetype": null,
       "name": "src",
       "path": "part-1-math/ch05-probability/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-07T13:54:27.294641Z",
+  "created": "2026-12-08T15:46:53.494413Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-07T13:54:27.294641Z",
+  "last_modified": "2026-12-08T15:46:53.494413Z",
   "mimetype": null,
   "name": "ch05-probability",
   "path": "part-1-math/ch05-probability",

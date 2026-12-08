@@ -3981,6 +3981,9 @@ in disguise.</p>
 <li>Spiegel, <em>Schaum's Outline of Complex Variables</em>, Ch. 1. 1964 <strong>BORROW</strong>
     <a href="https://archive.org/details/schaumsoutlineof0000spie_b4h6"><code>schaumsoutlineof0000spie_b4h6</code></a>.
     ES: <em>Variable compleja</em> (Schaum, McGraw-Hill).</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>), App. B complex
+    numbers (§B.2 operations, §B.3 Euler's formula) and §9.3 phasors.</li>
 <li>Documentation and tools:</li>
 <li>GeoGebra Classic (free, runs in the browser): <a href="https://www.geogebra.org/classic">https://www.geogebra.org/classic</a>; manual page
     "Complex Numbers" (<code>abs</code>, <code>arg</code>, <code>conjugate</code>): <a href="https://geogebra.github.io/docs/manual/en/Complex_Numbers/">https://geogebra.github.io/docs/manual/en/Complex_Numbers/</a>.</li>
@@ -4122,9 +4125,31 @@ yet; <a href="#part-5-computing-ch30-scientific-python">Chapter 30</a> starts in
    <em>(GeoGebra)</em></p>
 <p><strong>Solution:</strong> <a href="#part-1-math-ch01-complex-numbers-solutions-exercise-5">Exercise 5</a>.</p>
 </li>
+<li>
+<p>After a busbar split, the two halves of a 400 kV substation have phase-to-neutral voltages
+   <span class="arithmatex">\(V_1 = 1.02\angle 0^\circ\)</span> pu and <span class="arithmatex">\(V_2 = 0.97\angle -18^\circ\)</span> pu (base <span class="arithmatex">\(400/\sqrt3\)</span> kV), and the open bus
+   coupler between them sees <span class="arithmatex">\(v_1(t) - v_2(t)\)</span>. (a) Compute the phasor <span class="arithmatex">\(V_1 - V_2\)</span> across the coupler, in per unit
+   and in kV. (b) In a notebook, sample <span class="arithmatex">\(v_1(t) = \sqrt2\,|V_1| \cos(\omega t + \theta_1)\)</span> and
+   <span class="arithmatex">\(v_2(t)\)</span> at 50 Hz over one period, subtract them and compare the RMS value of the difference (the square root of
+   the mean of its squared samples) with (a). (c) With <span class="arithmatex">\(|V_1| = |V_2| = 1\)</span> pu, show that <span class="arithmatex">\(|V_1 - V_2| =
+   2\sin(\Delta\theta/2)\)</span> and tabulate it for <span class="arithmatex">\(\Delta\theta = 10^\circ, 20^\circ, 30^\circ, 60^\circ\)</span> next to the
+   small-angle value <span class="arithmatex">\(\Delta\theta\)</span> in radians. At which angle is the voltage across the breaker as large as the
+   phase voltage itself? (d) ToOp flags an angle difference above <span class="arithmatex">\(20^\circ\)</span> (<code>critical_va_diff_degree</code>,
+   <a href="#part-3-power-systems-ch20-protection-short-circuit">Chapter 20</a>). How many kV stand across the
+   open breaker at that limit? <em>(Pen and paper, Jupyter: NumPy, or Octave; GeoGebra for the phasor diagram)</em> See
+   Alexander &amp; Sadiku §9.3, Example 9.6 and §B.2.</p>
+<p><strong>Solution:</strong> <a href="#part-1-math-ch01-complex-numbers-solutions-exercise-6">Exercise 6</a>.</p>
+</li>
 </ol>
 <p>Further practice: Glover &amp; Sarma problems 8.1–8.2 in Ch. 8, powers and sums of the
-operator <span class="arithmatex">\(a\)</span> (§8.1).</p></section><section class="print-page" id="part-1-math-ch02-linear-algebra" heading-number="4.2"><h1 id="part-1-math-ch02-linear-algebra-chapter-2-linear-algebra-for-networks">Chapter 2. Linear algebra for networks<a class="headerlink" href="#part-1-math-ch02-linear-algebra-chapter-2-linear-algebra-for-networks" title="Permanent link">&para;</a></h1>
+operator <span class="arithmatex">\(a\)</span> (§8.1).</p>
+<p>Further practice: Alexander &amp; Sadiku Examples B.1–B.5 with
+Practice problems B.1–B.5 (rectangular, polar and exponential forms, powers and
+roots, App. B), and Examples 9.3–9.6 with
+Practice problems 9.3–9.6 (from sinusoids to phasors and back, and the sum of two
+sinusoids, §9.3); problems 9.1–9.27 in Ch. 9, answers to the odd ones
+in App. G. The printed answer of Practice problem B.3 c) has two digits transposed: the real part
+is 6.045, not 6.054.</p></section><section class="print-page" id="part-1-math-ch02-linear-algebra" heading-number="4.2"><h1 id="part-1-math-ch02-linear-algebra-chapter-2-linear-algebra-for-networks">Chapter 2. Linear algebra for networks<a class="headerlink" href="#part-1-math-ch02-linear-algebra-chapter-2-linear-algebra-for-networks" title="Permanent link">&para;</a></h1>
 <p><strong>Weeks:</strong> 4 · <strong>Semester:</strong> 1 · <strong>Prerequisites:</strong> none</p>
 <div class="admonition info">
 <p class="admonition-title">Why it matters for ToOp</p>
@@ -4202,6 +4227,10 @@ system versions come in <a href="#part-3-power-systems-ch16-dc-power-flow">Chapt
     <a href="https://archive.org/details/linearalgebra00hoff_0"><code>linearalgebra00hoff_0</code></a>. ES: <em>Álgebra lineal</em> (Prentice Hall Hispanoamericana, 1991).</li>
 <li>Olver &amp; Shakiban, <em>Applied Linear Algebra</em> (ETH), chapter on equilibrium and electrical networks. 1st
     ed. <strong>BORROW</strong> <a href="https://archive.org/details/isbn_2900131473828"><code>isbn_2900131473828</code></a>.</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>): App. A
+    simultaneous equations (§A.1 Cramer's rule, §A.2 matrix inversion) and
+    §3.6, nodal and mesh equations written by inspection as matrix systems.</li>
 <li>Documentation and tools:</li>
 <li>NumPy linear algebra (<code>numpy.linalg</code>): <a href="https://numpy.org/doc/stable/reference/routines.linalg.html">https://numpy.org/doc/stable/reference/routines.linalg.html</a>;
     SciPy <code>null_space</code>: <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.null_space.html">https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.null_space.html</a>.</li>
@@ -4358,7 +4387,28 @@ used; the comparison with a power-flow tool is done in
    <em>(Jupyter: pandas + NumPy)</em></p>
 <p><strong>Solution:</strong> <a href="#part-1-math-ch02-linear-algebra-solutions-exercise-6">Exercise 6</a>.</p>
 </li>
-</ol></section><section class="print-page" id="part-1-math-ch03-graph-theory" heading-number="4.3"><h1 id="part-1-math-ch03-graph-theory-chapter-3-graph-theory-for-power-grids">Chapter 3. Graph theory for power grids<a class="headerlink" href="#part-1-math-ch03-graph-theory-chapter-3-graph-theory-for-power-grids" title="Permanent link">&para;</a></h1>
+<li>
+<p>Eliminating a node is a Schur complement. Nodes <span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span> are joined to an internal node <span class="arithmatex">\(s\)</span> by
+   conductances <span class="arithmatex">\(g_a = 2\)</span>, <span class="arithmatex">\(g_b = 3\)</span> and <span class="arithmatex">\(g_c = 5\)</span> S. (a) Write the <span class="arithmatex">\(4 \times 4\)</span> weighted Laplacian with the
+   nodes ordered <span class="arithmatex">\((a, b, c \mid s)\)</span> and compute <span class="arithmatex">\(G_{kk} - G_{ks} G_{ss}^{-1} G_{sk}\)</span>. (b) Show that the result is
+   the Laplacian of a triangle, read its three conductances and prove <span class="arithmatex">\(g_{ab} = g_a g_b / (g_a + g_b + g_c)\)</span> in
+   general (the star–delta transformation). (c) Inject 1 A at <span class="arithmatex">\(a\)</span> and withdraw 0.4 A at <span class="arithmatex">\(b\)</span> and 0.6 A at <span class="arithmatex">\(c\)</span>.
+   With <span class="arithmatex">\(c\)</span> as reference, solve the reduced <span class="arithmatex">\(2 \times 2\)</span> system and the original <span class="arithmatex">\(3 \times 3\)</span> one (unknowns
+   <span class="arithmatex">\(v_a\)</span>, <span class="arithmatex">\(v_b\)</span>, <span class="arithmatex">\(v_s\)</span>), compare them, and recover <span class="arithmatex">\(v_s\)</span> from the eliminated row. (d) Eliminate the centre of a
+   four-arm star with <span class="arithmatex">\(g = 1, 2, 3, 4\)</span> S. How many branches does the equivalent have, and what does that say
+   about eliminating buses from a sparse grid? See Alexander &amp; Sadiku §2.7,
+   Example 2.14 and §A.2. <em>(Pen and paper, then Jupyter: NumPy, or Octave)</em></p>
+<p><strong>Solution:</strong> <a href="#part-1-math-ch02-linear-algebra-solutions-exercise-7">Exercise 7</a>.</p>
+</li>
+</ol>
+<p>Further practice: Alexander &amp; Sadiku Examples A.1–A.4 with
+Practice problems A.1–A.4 (Cramer's rule and the inverse matrix,
+App. A; the third equation of Practice problem A.2 is printed with two signs swapped,
+and the printed answer solves <span class="arithmatex">\(-2x_1 - 3x_2 + 6x_3 = 6\)</span>); Examples 3.8–3.9 with
+their practice problems and problems 3.67–3.74 in Ch. 3 (nodal and mesh matrices
+written by inspection, §3.6); problems 3.24, 3.25, 3.28, 3.29, 3.53, 3.65 and 3.66,
+which the book sets for MATLAB (Octave runs them unchanged; or use <code>numpy.linalg.solve</code>). Answers
+to the odd problems are in App. G.</p></section><section class="print-page" id="part-1-math-ch03-graph-theory" heading-number="4.3"><h1 id="part-1-math-ch03-graph-theory-chapter-3-graph-theory-for-power-grids">Chapter 3. Graph theory for power grids<a class="headerlink" href="#part-1-math-ch03-graph-theory-chapter-3-graph-theory-for-power-grids" title="Permanent link">&para;</a></h1>
 <p><strong>Weeks:</strong> 2 · <strong>Semester:</strong> 1 · <strong>Prerequisites:</strong> <a href="#part-1-math-ch02-linear-algebra">Chapter 2</a></p>
 <div class="admonition info">
 <p class="admonition-title">Why it matters for ToOp</p>
@@ -5116,6 +5166,10 @@ over current, Ohm's law in its complex form
     ES: <em>Física para ciencias e ingeniería</em> (Cengage; 7th ed. cited at U. de Chile).</li>
 <li>Tipler &amp; Mosca, <em>Physics for Scientists and Engineers</em> (2 syllabi). <strong>PRINT-DISABLED</strong>.
     ES: <em>Física para la ciencia y la tecnología</em> (Reverté; 6th ed. required at UPC), vol. 2 <strong>USER-UPLOAD (ES)</strong> <a href="https://archive.org/details/fisica-para-la-ciencia-y-la-tecnologia-tipler-6-edicion-vol-2-a"><code>fisica-para-la-ciencia-y-la-tecnologia-tipler-6-edicion-vol-2-a</code></a>.</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>): Ch. 6 capacitors and inductors
+    (§6.2, §6.4, energy included) and §13.2–13.3,
+    mutual inductance and the energy of coupled coils.</li>
 <li>Documentation and tools: GeoGebra Classic <a href="https://www.geogebra.org/classic">https://www.geogebra.org/classic</a>; matplotlib
   <a href="https://matplotlib.org/stable/">https://matplotlib.org/stable/</a>.</li>
 </ul>
@@ -5165,9 +5219,29 @@ over current, Ohm's law in its complex form
    meter avoids the question by synchronising the window to whole periods. One would expect denser sampling to
    help; it does not, because the error is a window effect, the extra fraction of a period in the mean of
    <span class="arithmatex">\(\sin^2\)</span>, which the sampling density cannot remove. <em>(Jupyter: NumPy + matplotlib)</em></p>
-<p><strong>Solution:</strong> <a href="#part-2-circuits-ch07-electromagnetism-solutions-exercise-5">Exercise 5</a>.</p>
+<p><strong>Solution:</strong> <a href="#part-2-circuits-ch07-electromagnetism-solutions-exercise-5">Exercise 5</a>.
+6. Two coils have <span class="arithmatex">\(L_1 = 40\)</span> mH, <span class="arithmatex">\(L_2 = 90\)</span> mH and mutual inductance <span class="arithmatex">\(M = 54\)</span> mH. (a) Compute the coupling
+   coefficient <span class="arithmatex">\(k\)</span>. (b) Compute the inductance of the two in series, aiding and opposing, and explain how these
+   two measurements give <span class="arithmatex">\(M\)</span> and the dots of an unmarked pair. (c) Compute the stored energy for <span class="arithmatex">\(i_1 = 10\)</span> A and
+   <span class="arithmatex">\(i_2 = 4\)</span> A, both entering the dotted terminals, and again with <span class="arithmatex">\(i_2\)</span> reversed. (d) Keep <span class="arithmatex">\(i_1 = 10\)</span> A, plot the
+   energy against <span class="arithmatex">\(i_2\)</span>, and find the <span class="arithmatex">\(i_2\)</span> that minimises it and that minimum. Repeat with <span class="arithmatex">\(M = 70\)</span> mH: why does
+   the result show that such a pair of coils cannot exist, and what bound on <span class="arithmatex">\(M\)</span> follows? (e) At 50 Hz, compute
+   the reactance of coil 1 alone and the reactance seen from coil 1 with coil 2 short-circuited,
+   <span class="arithmatex">\(\omega(L_1 - M^2/L_2)\)</span>. What is left of it as <span class="arithmatex">\(k \to 1\)</span>? It is the seed of a transformer's series reactance
+   in <a href="#part-2-circuits-ch11-transformers-psts-hvdc">Chapter 11</a>. See Alexander &amp; Sadiku §13.2 and
+   §13.3. <em>(Pen and paper, then Jupyter: NumPy + matplotlib)</em></p>
+<p><strong>Solution:</strong> <a href="#part-2-circuits-ch07-electromagnetism-solutions-exercise-6">Exercise 6</a>.</p>
 </li>
-</ol></section><section class="print-page" id="part-2-circuits-ch08-dc-circuits" heading-number="5.2"><h1 id="part-2-circuits-ch08-dc-circuits-chapter-8-dc-circuits-and-nodal-analysis-in-matrix-form">Chapter 8. DC circuits and nodal analysis in matrix form<a class="headerlink" href="#part-2-circuits-ch08-dc-circuits-chapter-8-dc-circuits-and-nodal-analysis-in-matrix-form" title="Permanent link">&para;</a></h1>
+</ol>
+<p>Further practice: Alexander &amp; Sadiku Examples 6.1–6.12 with their practice
+problems (current, voltage and stored energy of capacitors and inductors, and their series and
+parallel combinations, §6.2–6.5) and problems 6.1–6.66 in Ch. 6;
+Examples 13.1–13.3 with their practice problems (mutual inductance, the dot
+convention and the energy of coupled coils, §13.2–13.3) and problems 13.1–13.27 in
+Ch. 13. Answers to the odd problems are in App. G. Practice problem 6.9's 320 J is
+the energy received between 0 and 4 s (the energy stored at 4 s is 324 J); Practice problem 6.12 c) lists its
+three answers in another order than it asks for them; Practice problem 13.3 prints 9.85 J for 9.81 J, and
+Practice problems 13.1–13.2 round their angles (−90° for −89.43°).</p></section><section class="print-page" id="part-2-circuits-ch08-dc-circuits" heading-number="5.2"><h1 id="part-2-circuits-ch08-dc-circuits-chapter-8-dc-circuits-and-nodal-analysis-in-matrix-form">Chapter 8. DC circuits and nodal analysis in matrix form<a class="headerlink" href="#part-2-circuits-ch08-dc-circuits-chapter-8-dc-circuits-and-nodal-analysis-in-matrix-form" title="Permanent link">&para;</a></h1>
 <p><strong>Weeks:</strong> 2.5 · <strong>Semester:</strong> 2 · <strong>Prerequisites:</strong> <a href="#part-1-math-ch02-linear-algebra">Chapter 2</a>, <a href="#part-1-math-ch03-graph-theory">Chapter 3</a>, <a href="#part-2-circuits-ch07-electromagnetism">Chapter 7</a></p>
 <div class="admonition info">
 <p class="admonition-title">Why it matters for ToOp</p>
@@ -5228,7 +5302,15 @@ all flows after a split.</p>
     <strong>BORROW</strong> <a href="https://archive.org/details/isbn_9781323502259"><code>isbn_9781323502259</code></a>).
     ES: <em>Circuitos eléctricos</em> (Pearson, 7th ed. 2006; cited at FIUBA, U. de Chile, UPC), <strong>USER-UPLOAD (ES)</strong> <a href="https://archive.org/details/CIRCUITOSELECTRICOSNILSSONYRIEDEL"><code>CIRCUITOSELECTRICOSNILSSONYRIEDEL</code></a>.</li>
 <li>Alexander &amp; Sadiku, <em>Fundamentals of Electric Circuits</em> (5 syllabi). <strong>PRINT-DISABLED</strong>.
-    ES: <em>Fundamentos de circuitos eléctricos</em> (McGraw-Hill; 6th ed. required at UPC), <strong>USER-UPLOAD (ES)</strong> <a href="https://archive.org/details/fundamentos-de-circuitos-electricos"><code>fundamentos-de-circuitos-electricos</code></a>.</li>
+    ES: <em>Fundamentos de circuitos eléctricos</em> (McGraw-Hill; 6th ed. required at UPC); 5th ed. (2013)
+    <strong>USER-UPLOAD (ES)</strong> <a href="https://archive.org/details/fundamentos-de-circuitos-electricos"><code>fundamentos-de-circuitos-electricos</code></a>;
+    3rd ed. (McGraw-Hill/Interamericana, México, 2006, ISBN 970-10-5606-X), the edition cited in
+    this book, <strong>USER-UPLOAD (ES)</strong> <a href="https://archive.org/details/fundamentos-de-circuitos-elc3a9ctricos-3edi-sadiku"><code>fundamentos-de-circuitos-elc3a9ctricos-3edi-sadiku</code></a>.
+    In the Spanish 3rd ed.: Ch. 2 basic laws (§2.4 Kirchhoff's laws,
+    §2.7 star–delta), Ch. 3 nodal and mesh analysis
+    (§3.6 by inspection), Ch. 4 linearity, superposition, Thévenin,
+    Norton and maximum power transfer (§4.2–4.8). Chapters 1, 2, 7, 9, 10, 11 and 14
+    of this course cite its appendices A–B and its chapters 6, 9–13 and 19.</li>
 <li>Hayt, Kemmerly &amp; Durbin, <em>Engineering Circuit Analysis</em> (4 syllabi). 2010 Tata McGraw-Hill printing
     <strong>BORROW</strong> <a href="https://archive.org/details/engineeringcircu0000hayt_n1c5"><code>engineeringcircu0000hayt_n1c5</code></a>.
     ES: <em>Análisis de circuitos en ingeniería</em> (McGraw-Hill Interamericana, 8th ed. 2012; 7th ed. cited at
@@ -5307,9 +5389,34 @@ incidence matrix of the three branches over the nodes <span class="arithmatex">\
 <p><strong>Solution:</strong> <a href="#part-2-circuits-ch08-dc-circuits-solutions-exercise-5">Exercise 5</a>.
 6. Read <code>_compute_bus_a_imbalance</code> in ToOp's <code>dc_solver/jax/cross_coupler_flow.py</code> and map each term of its
    formula to the quantities of lab step 5. <em>(Code reading)</em></p>
-<p><strong>Solution:</strong> <a href="#part-2-circuits-ch08-dc-circuits-solutions-exercise-6">Exercise 6</a>.</p>
+<p><strong>Solution:</strong> <a href="#part-2-circuits-ch08-dc-circuits-solutions-exercise-6">Exercise 6</a>.
+7. Thévenin across an open switch. A network has a ground node 0 and nodes 1–4, joined by the conductances
+   <span class="arithmatex">\((0, 1)\)</span> 5 S, <span class="arithmatex">\((1, 2)\)</span> 2 S, <span class="arithmatex">\((1, 3)\)</span> 4 S, <span class="arithmatex">\((2, 4)\)</span> 3 S, <span class="arithmatex">\((3, 4)\)</span> 1 S and <span class="arithmatex">\((0, 4)\)</span> 2 S; 6 A enter at node 1,
+   2 A and 3 A leave at nodes 2 and 4, and ground takes the balance. A switch of <span class="arithmatex">\(r = 0.5\ \Omega\)</span> between
+   nodes 2 and 3 is open. Branch currents run from the first to the second node of each pair. (a) With
+   <code>nodal_solve</code>, compute the open-circuit voltage <span class="arithmatex">\(V_\text{oc} = v_2 - v_3\)</span> and the Thévenin resistance
+   <span class="arithmatex">\(R_\text{th}\)</span> between nodes 2 and 3 (a second solve with <span class="arithmatex">\(+1\)</span> A at node 2, <span class="arithmatex">\(-1\)</span> A at node 3 and no other
+   source). (b) Predict the current through the switch once it closes; then close it and check. (c) Closing
+   the switch is the same as withdrawing that current at node 2 and injecting it at node 3: predict every
+   other branch current after closing from the open-case currents and those of the 1 A test solve, by
+   superposition, and compare with the closed solve. (d) What current would an ideal coupler (<span class="arithmatex">\(r \to 0\)</span>)
+   carry? (e) In the DC power flow, what plays the role of <span class="arithmatex">\(V_\text{oc}\)</span> and of <span class="arithmatex">\(R_\text{th}\)</span>, and which
+   ToOp metric of the AC stage watches the first? See Alexander &amp; Sadiku §4.3,
+   §4.5 and Example 4.8. <em>(Jupyter: NumPy, or Octave; pen and paper for (e))</em></p>
+<p><strong>Solution:</strong> <a href="#part-2-circuits-ch08-dc-circuits-solutions-exercise-7">Exercise 7</a>.</p>
 </li>
-</ol></section><section class="print-page" id="part-2-circuits-ch09-ac-steady-state" heading-number="5.3"><h1 id="part-2-circuits-ch09-ac-steady-state-chapter-9-ac-steady-state-and-complex-power">Chapter 9. AC steady state and complex power<a class="headerlink" href="#part-2-circuits-ch09-ac-steady-state-chapter-9-ac-steady-state-and-complex-power" title="Permanent link">&para;</a></h1>
+</ol>
+<p>Further practice: Alexander &amp; Sadiku Examples 2.5–2.15 (Kirchhoff's laws, series
+and parallel resistors, star–delta, §2.4–2.7); Examples 3.1–3.9
+(nodal and mesh analysis, also with dependent sources and by inspection,
+§3.2–3.6); Examples 4.1–4.13 and
+Examples 4.16–4.18 (linearity, superposition, source transformation, Thévenin,
+Norton and maximum power transfer, and a source and a bridge measured from outside,
+§4.2–4.8, §4.10); each with its practice problem; problems 2.8–2.56
+in Ch. 2, 3.1–3.74 in Ch. 3 and 4.1–4.75 in Ch. 4, answers
+to the odd ones in App. G. Practice problem 4.11 prints <span class="arithmatex">\(R_N = 4\ \Omega\)</span>; it is <span class="arithmatex">\(3\ \Omega\)</span>.
+Practice problem 2.5 asks for <span class="arithmatex">\(v_2\)</span> where its figure labels the voltage <span class="arithmatex">\(v_1\)</span>; Example 3.1 and
+Practice problems 3.4 and 3.7 truncate the last printed digit.</p></section><section class="print-page" id="part-2-circuits-ch09-ac-steady-state" heading-number="5.3"><h1 id="part-2-circuits-ch09-ac-steady-state-chapter-9-ac-steady-state-and-complex-power">Chapter 9. AC steady state and complex power<a class="headerlink" href="#part-2-circuits-ch09-ac-steady-state-chapter-9-ac-steady-state-and-complex-power" title="Permanent link">&para;</a></h1>
 <p><strong>Weeks:</strong> 2.5 · <strong>Semester:</strong> 2 · <strong>Prerequisites:</strong> <a href="#part-1-math-ch01-complex-numbers">Chapter 1</a>, <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a></p>
 <div class="admonition info">
 <p class="admonition-title">Why it matters for ToOp</p>
@@ -5354,6 +5461,11 @@ The DC model that ToOp optimizes on is the small-angle, flat-voltage limit of th
   access).</li>
 <li>Textbooks:</li>
 <li>The sinusoidal steady-state and AC power chapters of the circuit books in <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>.</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>): Ch. 9 sinusoids and phasors,
+    Ch. 10 sinusoidal steady-state analysis, Ch. 11 AC power
+    (§11.6 complex power, §11.7 its conservation,
+    §11.8 power-factor correction).</li>
 <li>Glover &amp; Sarma, <em>Sistemas de potencia: análisis y diseño</em> (ES, 3rd ed.; editions and access in
     <a href="#part-3-power-systems-ch14-component-models">Chapter 14</a>), Ch. 2:
     §2.1 phasors, §2.2 instantaneous power, §2.3 complex power,
@@ -5432,7 +5544,44 @@ P_{12} \approx \frac{\delta}{X}.
    limit overestimate the admissible active power? <em>(Pen and paper)</em> <em>Answer:</em> about 5.3%.</p>
 <p><strong>Solution:</strong> <a href="#part-2-circuits-ch09-ac-steady-state-solutions-exercise-6">Exercise 6</a>.</p>
 </li>
+<li>
+<p>A single-phase 11 kV, 50 Hz feeder with <span class="arithmatex">\(Z = 1.5 + j3\ \Omega\)</span> supplies a 1.2 MW load whose voltage is held at
+   11 kV. (a) For power factors 0.70, 0.85, 0.95 and 1.0 lagging, compute the load's <span class="arithmatex">\(Q\)</span>, the current, the active
+   and reactive losses in the feeder, the sending-end voltage magnitude and the sending-end complex power <span class="arithmatex">\(S_s\)</span>,
+   and check each time that <span class="arithmatex">\(S_s = S_\text{load} + |I|^2 Z\)</span>. (b) Show that at fixed <span class="arithmatex">\(P\)</span> the losses scale as
+   <span class="arithmatex">\(1/\text{pf}^2\)</span>, and check it on your results. (c) Compare the drop <span class="arithmatex">\(|V_s| - |V_r|\)</span> with the approximation
+   <span class="arithmatex">\((RP + XQ)/V_r\)</span>. (d) Size the capacitor at the load end that raises the power factor from 0.70 to 0.95, and
+   give the losses it saves. <em>(Pen and paper, then Jupyter: NumPy + pandas, or Octave)</em> See Alexander &amp; Sadiku
+   §11.6, §11.7, Example 11.13 and §11.8.</p>
+<p><strong>Solution:</strong> <a href="#part-2-circuits-ch09-ac-steady-state-solutions-exercise-7">Exercise 7</a>.</p>
+</li>
+<li>
+<p>Two sources, <span class="arithmatex">\(E_1 = 230\angle 0^\circ\)</span> V behind <span class="arithmatex">\(Z_1 = 0.5 + j2\ \Omega\)</span> and <span class="arithmatex">\(E_2 = 225\angle -10^\circ\)</span> V
+   behind <span class="arithmatex">\(Z_2 = 0.8 + j2.5\ \Omega\)</span>, feed a common node loaded by <span class="arithmatex">\(Z_L = 10 + j4\ \Omega\)</span>. (a) Compute the load
+   current with each source alone and with both, and check superposition. (b) Compute the load's average power
+   with each source alone, add the two, and compare with the power when both sources act; find the missing term.
+   (c) Compute the current through <span class="arithmatex">\(Z_1\)</span> with each source alone and with both, and compare its magnitude with the
+   sum of the partial magnitudes. Why can a current limit not be checked on partial flows? (d) Now let <span class="arithmatex">\(E_2\)</span> run
+   at 150 Hz (same magnitude, every reactance three times larger for it): compute the load power from each
+   source, and check by sampling <span class="arithmatex">\(i_L(t)\)</span> over 20 ms that the powers now add. <em>(Pen and paper for (a)–(b), then
+   Jupyter: NumPy, or Octave)</em> See Alexander &amp; Sadiku §10.4, Example 10.5 and
+   §11.2.</p>
+<p><strong>Solution:</strong> <a href="#part-2-circuits-ch09-ac-steady-state-solutions-exercise-8">Exercise 8</a>.</p>
+</li>
 </ol>
+<p>Further practice: Alexander &amp; Sadiku Examples 9.8–9.12 (phasor relations of R, L
+and C, impedance and admittance and their combinations, §9.4–9.7);
+Examples 10.1–10.10 (nodal and mesh analysis, superposition, source
+transformation, Thevenin and Norton with phasors, §10.2–10.6);
+Examples 11.1–11.15 (instantaneous and average power, maximum average power
+transfer, RMS values, power factor, complex power, its conservation and power-factor correction,
+§11.2–11.8); each with its practice problem; problems 9.35–9.73 in
+Ch. 9, 10.1–10.68 in Ch. 10 and 11.1–11.75 in Ch. 11,
+answers to the odd ones in App. G; optionally Examples 11.17–11.18, electricity
+bills with a demand charge and a power-factor penalty. Example 10.6 prints the phase of <span class="arithmatex">\(v_3\)</span> as
+<span class="arithmatex">\(-80^\circ\)</span> (it is <span class="arithmatex">\(-77.9^\circ\)</span>, so <span class="arithmatex">\(v_o\)</span> leads by <span class="arithmatex">\(12^\circ\)</span>, not <span class="arithmatex">\(10^\circ\)</span>); Examples 9.12,
+10.1, 10.4, 11.1 and 11.14 and Practice problems 10.1, 10.2, 10.6, 10.9, 11.6 and 11.14 differ
+from the exact values in the last printed digit.</p>
 <p>Further reading: Glover &amp; Sarma §6.7 applies this chapter's <span class="arithmatex">\(P\)</span>–<span class="arithmatex">\(\delta\)</span> and
 <span class="arithmatex">\(Q\)</span>–<span class="arithmatex">\(|V|\)</span> relations to a generator behind its reactance: the prime mover sets <span class="arithmatex">\(P\)</span>, the
 excitation sets <span class="arithmatex">\(Q\)</span>.</p></section><section class="print-page" id="part-2-circuits-ch10-three-phase-per-unit" heading-number="5.4"><h1 id="part-2-circuits-ch10-three-phase-per-unit-chapter-10-three-phase-systems-and-the-per-unit-system">Chapter 10. Three-phase systems and the per-unit system<a class="headerlink" href="#part-2-circuits-ch10-three-phase-per-unit-chapter-10-three-phase-systems-and-the-per-unit-system" title="Permanent link">&para;</a></h1>
@@ -5480,6 +5629,10 @@ open breaker matters for closing it (synchro-check) is left to
 <li>Textbooks:</li>
 <li>The three-phase chapter of any <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a> circuit book; Chapman
     (<a href="#part-2-circuits-ch11-transformers-psts-hvdc">Chapter 11</a>) Ch. 2 for per-unit transformer models.</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>): Ch. 12, §12.2–12.6
+    balanced Y and Δ connections, §12.7 power in a balanced system and, at awareness
+    level, §12.8 unbalanced systems.</li>
 <li>Glover &amp; Sarma, <em>Sistemas de potencia: análisis y diseño</em> (ES, 3rd ed.; editions and access in
     <a href="#part-3-power-systems-ch14-component-models">Chapter 14</a>): §2.5–2.7 balanced
     three-phase circuits and their power, §3.3 the per-unit system, §3.5
@@ -5584,12 +5737,56 @@ z_{\text{pu,new}} = z_{\text{pu,old}} \left(\frac{V_{\text{base,old}}}{V_{\text{
    Example 3.4 and §3.8.</p>
 <p><strong>Solution:</strong> <a href="#part-2-circuits-ch10-three-phase-per-unit-solutions-exercise-6">Exercise 6</a>.</p>
 </li>
+<li>
+<p>Voltage stiffness from the short-circuit power, and a capacitor bank. A 110 kV bus is fed by a grid whose
+   Thevenin equivalent is a 1.0 pu source behind the impedance given by the short-circuit power
+   <span class="arithmatex">\(S_k'' = 2\,500\)</span> MVA and <span class="arithmatex">\(X/R = 8\)</span>. Use a 100 MVA base.
+   (a) Compute the Thevenin impedance in per unit and in ohms.
+   (b) A balanced constant-power load of 80 MW + 40 Mvar connects. Find the bus voltage magnitude and angle by
+   iterating <span class="arithmatex">\(V = 1 - z_\text{th}(S/V)^*\)</span>, and compare the drop with <span class="arithmatex">\(rP + xQ\)</span> in per unit.
+   (c) Add a three-phase capacitor bank rated 40 Mvar at 110 kV, 50 Hz. Compute its capacitance per phase
+   connected in Y and in Δ, the new bus voltage (model the bank as a constant susceptance) and the Mvar it
+   actually delivers.
+   (d) Repeat (b)–(c) for a weak bus with <span class="arithmatex">\(S_k'' = 500\)</span> MVA and compare the voltage rise with <span class="arithmatex">\(Q/S_k''\)</span>. When
+   a station is split into two halves, what happens to <span class="arithmatex">\(S_k''\)</span> at each half, and to the voltage change that
+   switching the same bank causes there?
+   <em>(Pen and paper, then Jupyter: NumPy or Octave)</em> See Alexander &amp; Sadiku §12.7,
+   §11.8 and §10.6.</p>
+<p><strong>Solution:</strong> <a href="#part-2-circuits-ch10-three-phase-per-unit-solutions-exercise-7">Exercise 7</a>.</p>
+</li>
+<li>
+<p>An unbalanced load on three wires. A Y-connected load without a neutral wire,
+   <span class="arithmatex">\(Z_a = Z_b = 20\angle 36.87^\circ\ \Omega\)</span> and <span class="arithmatex">\(Z_c = 40\angle 36.87^\circ\ \Omega\)</span>, is supplied by a balanced
+   400 V (line-to-line), positive-sequence source; take the phase voltage of phase <span class="arithmatex">\(a\)</span> at <span class="arithmatex">\(0^\circ\)</span>.
+   (a) Compute the voltage of the load's star point with respect to the source neutral (nodal analysis with one
+   unknown).
+   (b) Compute the three line currents, the voltage across each phase of the load and the total complex power.
+   (c) Decompose the line currents into symmetrical components (as in Exercise 5) and give <span class="arithmatex">\(|I_2|/|I_1|\)</span>.
+   (d) Connect the neutral and repeat (b); compute the neutral current.
+   (e) A balanced per-phase model draws the total complex power of (b). What line current does it give, and by
+   how much does it underestimate the largest line current? What does this say about a positive-sequence power
+   flow such as ToOp's?
+   <em>(Pen and paper, then Jupyter: NumPy or Octave)</em> See Alexander &amp; Sadiku §12.8 and
+   Example 12.9.</p>
+<p><strong>Solution:</strong> <a href="#part-2-circuits-ch10-three-phase-per-unit-solutions-exercise-8">Exercise 8</a>.</p>
+</li>
 </ol>
 <p>Further practice: Glover &amp; Sarma Examples 3.3–3.5 and
 Example 3.8 (per unit across transformer zones), problems 5.1 and 5.8 in
 Ch. 5 (a short line, per phase), and, at awareness level,
 Examples 8.1–8.3 with problems 8.1–8.4 and 8.6 in Ch. 8
-(sequence components).</p></section><section class="print-page" id="part-2-circuits-ch11-transformers-psts-hvdc" heading-number="5.5"><h1 id="part-2-circuits-ch11-transformers-psts-hvdc-chapter-11-transformers-phase-shifting-transformers-machines-and-hvdc">Chapter 11. Transformers, phase-shifting transformers, machines and <abbr title="High-voltage direct current">HVDC</abbr><a class="headerlink" href="#part-2-circuits-ch11-transformers-psts-hvdc-chapter-11-transformers-phase-shifting-transformers-machines-and-hvdc" title="Permanent link">&para;</a></h1>
+(sequence components).</p>
+<p>Further practice: Alexander &amp; Sadiku Examples 12.1–12.8 with their practice
+problems (balanced sources; Y–Y, Y–Δ, Δ–Δ and Δ–Y connections; three-phase power and a capacitor
+bank for power-factor correction, §12.2–12.7) and problems 12.1–12.50 in
+Ch. 12, answers to the odd ones in App. G; at awareness level,
+Examples 12.9–12.10 and problems 12.51–12.57 (unbalanced systems,
+§12.8). Several printed answers of this chapter are wrong: Example 12.5 and
+Practice problems 12.2, 12.3 and 12.5 give one current angle with the wrong sign (they are 178°,
+111.34°, 150° and 173.66°), Practice problem 12.4 gives 281.5 V for 281.0 V, and Example 12.8 has
+an addition slip in <span class="arithmatex">\(I_a\)</span> (204.472 for 204.476 mA) and prints the formula for <span class="arithmatex">\(C\)</span> without the
+square of the voltage; Practice problem 12.8 rounds 15.76 kvar to 15.7, and Example 12.10 computes
+its powers from rounded currents (off by a few units in the last digits).</p></section><section class="print-page" id="part-2-circuits-ch11-transformers-psts-hvdc" heading-number="5.5"><h1 id="part-2-circuits-ch11-transformers-psts-hvdc-chapter-11-transformers-phase-shifting-transformers-machines-and-hvdc">Chapter 11. Transformers, phase-shifting transformers, machines and <abbr title="High-voltage direct current">HVDC</abbr><a class="headerlink" href="#part-2-circuits-ch11-transformers-psts-hvdc-chapter-11-transformers-phase-shifting-transformers-machines-and-hvdc" title="Permanent link">&para;</a></h1>
 <p><strong>Weeks:</strong> 3 · <strong>Semester:</strong> 2 · <strong>Prerequisites:</strong> <a href="#part-2-circuits-ch10-three-phase-per-unit">Chapter 10</a></p>
 <div class="admonition info">
 <p class="admonition-title">Why it matters for ToOp</p>
@@ -5673,6 +5870,11 @@ implemented yet in the solver", and preprocessing always writes <code>hvdc_range
     three-phase connections and phase shifts, §3.6 three-winding transformers,
     §3.7 autotransformers and §3.8 off-nominal turns ratios, with
     voltage-regulating and phase-angle-regulating transformers (Example 3.13).</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>), Ch. 13, transformers from the circuit
+    side: §13.2 mutual inductance, §13.4 linear transformers and
+    their T and Π equivalents, §13.5 ideal transformers, §13.6
+    ideal autotransformers and §13.7 three-phase transformers.</li>
 <li>Documentation and tools: GeoGebra Classic <a href="https://www.geogebra.org/classic">https://www.geogebra.org/classic</a>; NumPy <code>numpy.linalg</code>
   <a href="https://numpy.org/doc/stable/reference/routines.linalg.html">https://numpy.org/doc/stable/reference/routines.linalg.html</a>.</li>
 </ul>
@@ -5789,11 +5991,47 @@ The sign of <span class="arithmatex">\(\alpha\)</span> here is a modeling choice
    §3.4 and Example 3.6. <em>(Pen and paper, then Jupyter: pandapower)</em></p>
 <p><strong>Solution:</strong> <a href="#part-2-circuits-ch11-transformers-psts-hvdc-solutions-exercise-8">Exercise 8</a>.</p>
 </li>
+<li>
+<p>A single-phase 100 kVA, 10 kV/400 V, 50 Hz transformer with negligible winding resistance is two coupled
+   coils with <span class="arithmatex">\(L_1 = 320\)</span> H, <span class="arithmatex">\(L_2 = 0.512\)</span> H and <span class="arithmatex">\(M = 12.797\)</span> H. (a) Compute the coupling coefficient <span class="arithmatex">\(k\)</span> and
+   <span class="arithmatex">\(\sqrt{L_1/L_2}\)</span>. (b) With the turns ratio <span class="arithmatex">\(a = 25\)</span>, build the T equivalent referred to the 10 kV side: the
+   leakage inductances <span class="arithmatex">\(L_1 - aM\)</span> and <span class="arithmatex">\(a^2 L_2 - aM\)</span> and the magnetizing inductance <span class="arithmatex">\(aM\)</span>, with their reactances.
+   (c) Compute the reactance seen from the 10 kV side with the 400 V side short-circuited,
+   <span class="arithmatex">\(\omega(L_1 - M^2/L_2)\)</span>, in ohms and in per unit on the transformer's rating, and the no-load current at
+   10 kV in percent of rated current. (d) Load the 400 V side with 1.6 Ω (rated power at rated voltage) and
+   apply 10 kV. Solve the two mesh equations of the coupled coils for <span class="arithmatex">\(I_1\)</span>, <span class="arithmatex">\(I_2\)</span> and <span class="arithmatex">\(V_2\)</span>, and compare them
+   with an ideal transformer (Exercise 1) and with a model that keeps only the series reactance of (c), all
+   that the DC model keeps (Exercise 2). See Alexander &amp; Sadiku §13.4,
+   Example 13.5 and §13.5. <em>(Pen and paper, then Jupyter: NumPy, or Octave)</em></p>
+<p><strong>Solution:</strong> <a href="#part-2-circuits-ch11-transformers-psts-hvdc-solutions-exercise-9">Exercise 9</a>.</p>
+</li>
+<li>
+<p>The windings of a three-phase two-winding transformer, 180/220 kV with <span class="arithmatex">\(x = 0.12\)</span> pu on its own 225 MVA
+    rating, are reconnected in series as a 400/220 kV autotransformer. (a) Compute the autotransformer's rating
+    with every winding at its rated current, and the currents at the 400 kV and 220 kV terminals and in the
+    common winding. (b) How much of the rated power passes by conduction and how much by induction?
+    (c) Compute the short-circuit reactance seen from the 400 kV terminal with the 220 kV terminal
+    short-circuited, in ohms, in per unit on the autotransformer's rating and on 100 MVA, and compare it with
+    a 500 MVA two-winding 400/220 kV transformer with <span class="arithmatex">\(x = 0.12\)</span> pu. (d) That transformer and the
+    autotransformer run in parallel between a 400 kV and a 220 kV bus and carry 600 MW together. How does the
+    DC model share the flow, and at what total does the first of them reach its 500 MVA rating (unity power
+    factor)? See Alexander &amp; Sadiku §13.6, Example 13.10 (its figure labels
+    the secondary current 4.2 A where the text uses 4 A) and §13.7. <em>(Pen and paper)</em></p>
+<p><strong>Solution:</strong> <a href="#part-2-circuits-ch11-transformers-psts-hvdc-solutions-exercise-10">Exercise 10</a>.</p>
+</li>
 </ol>
 <p>Further practice: Glover &amp; Sarma Examples 3.1–3.2,
 Example 3.6 and Examples 3.9–3.13: ideal and practical
 transformers, the Δ–Y phase shift, three-winding transformers, autotransformers, and
-voltage-regulating and phase-shifting transformers.</p></section></section>
+voltage-regulating and phase-shifting transformers.</p>
+<p>Further practice: Alexander &amp; Sadiku Examples 13.4–13.12 with their practice
+problems (linear transformers and reflected impedance, T and Π equivalents of coupled coils, ideal
+transformers, ideal autotransformers and three-phase transformer connections,
+§13.4–13.7) and problems 13.29–13.77 in Ch. 13, answers to the odd
+ones in App. G; Example 13.17, a distribution transformer feeding a household.
+Example 13.9 prints three of its equations with sign errors although its results are right;
+Example 13.12 prints the phase current of the secondary delta as 58.39 A (it is 58.33 A);
+Practice problem 13.4 rounds 1.1656 A to 1.165 A.</p></section></section>
                     <section class='print-page md-section' id='section-6' heading-number='6'>
                         <h1>Part III — Power systems and grid computations<a class='headerlink' href='#section-6' title='Permanent link'></a>
                         </h1>
@@ -6179,6 +6417,13 @@ lines, tie lines (<span class="arithmatex">\(x = x_1 + x_2\)</span>), <abbr titl
     long line models and the π equivalent, §3.8 off-nominal transformers, and
     §6.4, which builds <span class="arithmatex">\(Y_\text{bus}\)</span> from line and transformer data
     (Example 6.9).</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="#part-2-circuits-ch08-dc-circuits">Chapter 8</a>), Ch. 19 two-port
+    networks: §19.3 admittance parameters (the <span class="arithmatex">\(Y_\text{br}\)</span> of the worked example
+    is one), §19.5 transmission parameters (the <span class="arithmatex">\(ABCD\)</span> of Exercises 5 and 8),
+    §19.6 conversions and §19.7 the cascade connection (Exercise 8);
+    §13.4 T equivalents of transformers; §11.8 power-factor
+    correction with shunt capacitors.</li>
 <li>Gómez-Expósito, Conejo &amp; Cañizares (eds.), <em>Electric Energy Systems: Analysis and Operation</em> (8 syllabi;
     the European choice). <strong>NOT ON IA</strong>. ES (original): <em>Análisis y operación de sistemas de energía
     eléctrica</em> (McGraw-Hill, 2002).</li>
@@ -6325,6 +6570,20 @@ imaginary part (up to sign) is the DC matrix <span class="arithmatex">\(B_\text{
    §5.7 and Example 5.9.</p>
 <p><strong>Solution:</strong> <a href="#part-3-power-systems-ch14-component-models-solutions-exercise-7">Exercise 7</a>.</p>
 </li>
+<li>
+<p><em>(Jupyter: NumPy, or Octave)</em> Series compensation: cascading two-ports. A 400 kV, 50 Hz line is 300 km
+   long, with <span class="arithmatex">\(z = 0.03 + j0.32\ \Omega/\text{km}\)</span> and <span class="arithmatex">\(y = j3.6\ \mu\text{S}/\text{km}\)</span>. (a) Compute its exact
+   <span class="arithmatex">\(ABCD\)</span> matrix as in Exercise 5 and compare <span class="arithmatex">\(B\)</span> with the nominal series impedance <span class="arithmatex">\(zl\)</span>. (b) A
+   series capacitor cancels 50 % of the nominal series reactance (<span class="arithmatex">\(X_C = 48\ \Omega\)</span>). Build the compensated line
+   as a product of <span class="arithmatex">\(ABCD\)</span> matrices, once with the capacitor at mid-line (between two 150 km halves) and once at
+   the sending end, and check <span class="arithmatex">\(AD - BC = 1\)</span> for both. (c) Turn each result into an equivalent <span class="arithmatex">\(\pi\)</span>: series
+   impedance <span class="arithmatex">\(B\)</span>, shunt admittance <span class="arithmatex">\((D - 1)/B\)</span> at the sending end and <span class="arithmatex">\((A - 1)/B\)</span> at the receiving end. Compare
+   the series reactance with the DC model's <span class="arithmatex">\(96 - 48 = 48\ \Omega\)</span>. Is the end-placed version symmetric?
+   (d) Estimate the transfer limit <span class="arithmatex">\(V^2/X'\)</span> at 400 kV with and without compensation, and the no-load
+   receiving-end voltage <span class="arithmatex">\(1/|A|\)</span> (sending end at 1 pu) in the three cases. See Alexander &amp; Sadiku
+   §19.5, §19.6, §19.7 and Example 19.14.</p>
+<p><strong>Solution:</strong> <a href="#part-3-power-systems-ch14-component-models-solutions-exercise-8">Exercise 8</a>.</p>
+</li>
 </ol>
 <p>Further practice: Glover &amp; Sarma Examples 4.4–4.5 and
 Example 4.7 (reactance and charging of three-phase and bundled lines);
@@ -6332,7 +6591,18 @@ Examples 5.1–5.6 with problems 5.1–5.5, 5.8–5.12, 5.15–5.17, 5.19–5.22
 5.24–5.28 and 5.30 in Ch. 5 (line models, lossless lines, maximum power flow);
 problems 5.42, 5.44, 5.46 and 5.48–5.51 (shunt and series compensation,
 §5.7); and problems 6.22–6.25 in Ch. 6 (<span class="arithmatex">\(Y_\text{bus}\)</span> by
-inspection, after Example 6.9).</p></section><section class="print-page" id="part-3-power-systems-ch15-ac-power-flow" heading-number="6.4"><h1 id="part-3-power-systems-ch15-ac-power-flow-chapter-15-ac-power-flow">Chapter 15. AC power flow<a class="headerlink" href="#part-3-power-systems-ch15-ac-power-flow-chapter-15-ac-power-flow" title="Permanent link">&para;</a></h1>
+inspection, after Example 6.9).</p>
+<p>Further practice: Alexander &amp; Sadiku Examples 19.1–19.4 (impedance and admittance
+parameters; Example 19.3 gives the <span class="arithmatex">\(y\)</span> parameters of a Π network, §19.2–19.3),
+Examples 19.8–19.10 (transmission parameters <span class="arithmatex">\(ABCD\)</span> and conversions between
+parameter sets, §19.5–19.6) and Examples 19.12–19.14 (series,
+parallel and cascade connections, §19.7), each with its practice problem; problems
+19.43–19.73 in Ch. 19, answers to the odd ones in App. G;
+Example 13.5 (the T equivalent of a linear transformer, §13.4);
+Example 11.15 and problems 11.69–11.75 in Ch. 11 (shunt
+capacitors for power-factor correction, §11.8). The printed answer of Practice
+problem 19.14 is wrong: <span class="arithmatex">\(A = 29.25\)</span>, <span class="arithmatex">\(B = 2\,200\ \Omega\)</span> belong to a network with an extra 54 Ω in
+series at port 1; the figure gives <span class="arithmatex">\(A = 6.30\)</span>, <span class="arithmatex">\(B = 472\ \Omega\)</span> (<span class="arithmatex">\(C\)</span> and <span class="arithmatex">\(D\)</span> are right).</p></section><section class="print-page" id="part-3-power-systems-ch15-ac-power-flow" heading-number="6.4"><h1 id="part-3-power-systems-ch15-ac-power-flow-chapter-15-ac-power-flow">Chapter 15. AC power flow<a class="headerlink" href="#part-3-power-systems-ch15-ac-power-flow-chapter-15-ac-power-flow" title="Permanent link">&para;</a></h1>
 <p><strong>Weeks:</strong> 2.5 · <strong>Semester:</strong> 3 · <strong>Prerequisites:</strong> <a href="#part-1-math-ch06-newton-raphson">Chapter 6</a>, <a href="#part-3-power-systems-ch14-component-models">Chapter 14</a></p>
 <div class="admonition info">
 <p class="admonition-title">Why it matters for ToOp</p>

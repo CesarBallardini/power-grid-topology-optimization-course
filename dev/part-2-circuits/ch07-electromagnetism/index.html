@@ -2195,6 +2195,10 @@ over current, Ohm's law in its complex form
     ES: <em>Física para ciencias e ingeniería</em> (Cengage; 7th ed. cited at U. de Chile).</li>
 <li>Tipler &amp; Mosca, <em>Physics for Scientists and Engineers</em> (2 syllabi). <strong>PRINT-DISABLED</strong>.
     ES: <em>Física para la ciencia y la tecnología</em> (Reverté; 6th ed. required at UPC), vol. 2 <strong>USER-UPLOAD (ES)</strong> <a href="https://archive.org/details/fisica-para-la-ciencia-y-la-tecnologia-tipler-6-edicion-vol-2-a"><code>fisica-para-la-ciencia-y-la-tecnologia-tipler-6-edicion-vol-2-a</code></a>.</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="../ch08-dc-circuits/">Chapter 8</a>): Ch. 6 capacitors and inductors
+    (§6.2, §6.4, energy included) and §13.2–13.3,
+    mutual inductance and the energy of coupled coils.</li>
 <li>Documentation and tools: GeoGebra Classic <a href="https://www.geogebra.org/classic">https://www.geogebra.org/classic</a>; matplotlib
   <a href="https://matplotlib.org/stable/">https://matplotlib.org/stable/</a>.</li>
 </ul>
@@ -2244,9 +2248,29 @@ over current, Ohm's law in its complex form
    meter avoids the question by synchronising the window to whole periods. One would expect denser sampling to
    help; it does not, because the error is a window effect, the extra fraction of a period in the mean of
    <span class="arithmatex">\(\sin^2\)</span>, which the sampling density cannot remove. <em>(Jupyter: NumPy + matplotlib)</em></p>
-<p><strong>Solution:</strong> <a href="solutions/#exercise-5">Exercise 5</a>.</p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-5">Exercise 5</a>.
+6. Two coils have <span class="arithmatex">\(L_1 = 40\)</span> mH, <span class="arithmatex">\(L_2 = 90\)</span> mH and mutual inductance <span class="arithmatex">\(M = 54\)</span> mH. (a) Compute the coupling
+   coefficient <span class="arithmatex">\(k\)</span>. (b) Compute the inductance of the two in series, aiding and opposing, and explain how these
+   two measurements give <span class="arithmatex">\(M\)</span> and the dots of an unmarked pair. (c) Compute the stored energy for <span class="arithmatex">\(i_1 = 10\)</span> A and
+   <span class="arithmatex">\(i_2 = 4\)</span> A, both entering the dotted terminals, and again with <span class="arithmatex">\(i_2\)</span> reversed. (d) Keep <span class="arithmatex">\(i_1 = 10\)</span> A, plot the
+   energy against <span class="arithmatex">\(i_2\)</span>, and find the <span class="arithmatex">\(i_2\)</span> that minimises it and that minimum. Repeat with <span class="arithmatex">\(M = 70\)</span> mH: why does
+   the result show that such a pair of coils cannot exist, and what bound on <span class="arithmatex">\(M\)</span> follows? (e) At 50 Hz, compute
+   the reactance of coil 1 alone and the reactance seen from coil 1 with coil 2 short-circuited,
+   <span class="arithmatex">\(\omega(L_1 - M^2/L_2)\)</span>. What is left of it as <span class="arithmatex">\(k \to 1\)</span>? It is the seed of a transformer's series reactance
+   in <a href="../ch11-transformers-psts-hvdc/">Chapter 11</a>. See Alexander &amp; Sadiku §13.2 and
+   §13.3. <em>(Pen and paper, then Jupyter: NumPy + matplotlib)</em></p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-6">Exercise 6</a>.</p>
 </li>
 </ol>
+<p>Further practice: Alexander &amp; Sadiku Examples 6.1–6.12 with their practice
+problems (current, voltage and stored energy of capacitors and inductors, and their series and
+parallel combinations, §6.2–6.5) and problems 6.1–6.66 in Ch. 6;
+Examples 13.1–13.3 with their practice problems (mutual inductance, the dot
+convention and the energy of coupled coils, §13.2–13.3) and problems 13.1–13.27 in
+Ch. 13. Answers to the odd problems are in App. G. Practice problem 6.9's 320 J is
+the energy received between 0 and 4 s (the energy stored at 4 s is 324 J); Practice problem 6.12 c) lists its
+three answers in another order than it asks for them; Practice problem 13.3 prints 9.85 J for 9.81 J, and
+Practice problems 13.1–13.2 round their angles (−90° for −89.43°).</p>
 
 
 

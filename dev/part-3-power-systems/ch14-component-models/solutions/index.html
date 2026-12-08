@@ -2048,6 +2048,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#exercise-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 8
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2074,8 +2085,9 @@ code is in the chapter's <code>src</code> folder: <a href="../src/ybus_check.m">
 and <a href="../src/ybus_numpy.py"><code>ybus_numpy.py</code></a> (the same in NumPy against pandapower, Lab steps 1–4),
 <a href="../src/small_ybus.py"><code>small_ybus.py</code></a> (Exercises 1–2), <a href="../src/bdc_check.m"><code>bdc_check.m</code></a> (Exercise 3, Octave),
 <a href="../src/kron_reduction.py"><code>kron_reduction.py</code></a> (Exercise 4), <a href="../src/long_line.py"><code>long_line.py</code></a> (Exercise 5),
-<a href="../src/line_parameters.py"><code>line_parameters.py</code></a> (Exercise 6) and <a href="../src/open_ended_line.py"><code>open_ended_line.py</code></a>
-(Exercise 7), the last two with Octave versions.
+<a href="../src/line_parameters.py"><code>line_parameters.py</code></a> (Exercise 6), <a href="../src/open_ended_line.py"><code>open_ended_line.py</code></a>
+(Exercise 7) and <a href="../src/series_compensation.py"><code>series_compensation.py</code></a> (Exercise 8), the last three with Octave
+versions.
 Each Python module's <code>main()</code> prints every number quoted below; the Octave numbers come from GNU Octave 11.3 with
 MATPOWER 8.1 (pandapower 3.5 for the Python path). Where the two paths overlap they agree to round-off.</p>
 <h2 id="lab">Lab<a class="headerlink" href="#lab" title="Permanent link">&para;</a></h2>
@@ -3085,6 +3097,260 @@ pandapower (MATPOWER, which also uses a single <span class="arithmatex">\(\pi\)<
 <a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a><span class="c">%! assert(r.v_open, 1.0061, 5e-5)</span>
 <a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a><span class="c">%! assert(r.q_charging, 403.7, 0.05)</span>
 <a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a><span class="c">%! assert(r.q_reactor, 201.3, 0.05)</span>
+</code></pre></div>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
+<h2 id="exercise-8">Exercise 8<a class="headerlink" href="#exercise-8" title="Permanent link">&para;</a></h2>
+<p><strong>(a) The line alone.</strong> <code>series_compensation.line_abcd</code> calls <code>long_line.abcd</code> of <a href="#exercise-5">Exercise 5</a> with
+<span class="arithmatex">\(r = 0.03\ \Omega/\text{km}\)</span>, <span class="arithmatex">\(x = 0.32\ \Omega/\text{km}\)</span> and <span class="arithmatex">\(b = 3.6\ \mu\text{S/km}\)</span>. Over 300 km,</p>
+<div class="arithmatex">\[
+A = D = 0.9486 + j0.0048, \qquad B = 8.69 + j94.36\ \Omega, \qquad C = -0.0017 + j1.0614\ \text{mS},
+\]</div>
+<p>against the nominal <span class="arithmatex">\(zl = 9 + j96\ \Omega\)</span>: the exact series reactance is 1.7 % smaller, the distributed-line
+correction of Exercise 5. Its equivalent <span class="arithmatex">\(\pi\)</span> has <span class="arithmatex">\(j0.545\)</span> mS at each end.</p>
+<p><strong>(b) Cascading.</strong> A series element <span class="arithmatex">\(Z\)</span> is the two-port <span class="arithmatex">\(\begin{bmatrix} 1 &amp; Z \\ 0 &amp; 1 \end{bmatrix}\)</span> (the current
+goes through unchanged, the voltage drops by <span class="arithmatex">\(Z I\)</span>), so the capacitor is <span class="arithmatex">\(\begin{bmatrix} 1 &amp; -jX_C \\ 0 &amp; 1
+\end{bmatrix}\)</span> with <span class="arithmatex">\(X_C = 48\ \Omega\)</span>. Two-ports in cascade multiply their <span class="arithmatex">\(ABCD\)</span> matrices in the order the power
+crosses them, because the output pair <span class="arithmatex">\((V, I)\)</span> of one is the input pair of the next:</p>
+<div class="arithmatex">\[
+M_\text{mid} = M_{150}\, M_C\, M_{150}, \qquad M_\text{send} = M_C\, M_{300} .
+\]</div>
+<table>
+<thead>
+<tr>
+<th>placement</th>
+<th><span class="arithmatex">\(A\)</span></th>
+<th><span class="arithmatex">\(B\)</span> (<span class="arithmatex">\(\Omega\)</span>)</th>
+<th><span class="arithmatex">\(C\)</span> (mS)</th>
+<th><span class="arithmatex">\(D\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td><span class="arithmatex">\(0.9486 + j0.0048\)</span></td>
+<td><span class="arithmatex">\(8.69 + j94.36\)</span></td>
+<td><span class="arithmatex">\(-0.0017 + j1.0614\)</span></td>
+<td><span class="arithmatex">\(0.9486 + j0.0048\)</span></td>
+</tr>
+<tr>
+<td>mid-line</td>
+<td><span class="arithmatex">\(0.9741 + j0.0048\)</span></td>
+<td><span class="arithmatex">\(8.81 + j47.60\)</span></td>
+<td><span class="arithmatex">\(-0.0017 + j1.0753\)</span></td>
+<td><span class="arithmatex">\(0.9741 + j0.0048\)</span></td>
+</tr>
+<tr>
+<td>sending end</td>
+<td><span class="arithmatex">\(0.9996 + j0.0049\)</span></td>
+<td><span class="arithmatex">\(8.92 + j48.83\)</span></td>
+<td><span class="arithmatex">\(-0.0017 + j1.0614\)</span></td>
+<td><span class="arithmatex">\(0.9486 + j0.0048\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="arithmatex">\(|AD - BC - 1|\)</span> is <span class="arithmatex">\(2.2 \times 10^{-16}\)</span> or less in the three cases, round-off: each factor has determinant 1, and
+the determinant of a product is the product of the determinants, so every cascade of reciprocal two-ports is
+reciprocal. The product does not commute: with the capacitor at the receiving end (<span class="arithmatex">\(M_{300} M_C\)</span>) the program
+gives <span class="arithmatex">\(A = 0.9486 + j0.0048\)</span> and <span class="arithmatex">\(D = 0.9996 + j0.0049\)</span>, the sending-end values swapped.</p>
+<p><strong>(c) Equivalent <span class="arithmatex">\(\pi\)</span>.</strong> Matching <span class="arithmatex">\(\begin{bmatrix} 1 + Z Y_2 &amp; Z \\ \cdot &amp; 1 + Z Y_1 \end{bmatrix}\)</span> with a
+<span class="arithmatex">\(\pi\)</span> of series impedance <span class="arithmatex">\(Z\)</span>, shunt <span class="arithmatex">\(Y_1\)</span> at the sending end and <span class="arithmatex">\(Y_2\)</span> at the receiving end gives <span class="arithmatex">\(Z = B\)</span>,
+<span class="arithmatex">\(Y_1 = (D - 1)/B\)</span> and <span class="arithmatex">\(Y_2 = (A - 1)/B\)</span>:</p>
+<ul>
+<li>mid-line: <span class="arithmatex">\(X' = 47.60\ \Omega\)</span>, 0.8 % below the DC model's <span class="arithmatex">\(96 - 48 = 48\ \Omega\)</span>; both shunts <span class="arithmatex">\(j0.545\)</span> mS, as on the
+  bare line. <span class="arithmatex">\(A = D\)</span>, so the <span class="arithmatex">\(\pi\)</span> is symmetric.</li>
+<li>sending end: <span class="arithmatex">\(X' = 48.83\ \Omega\)</span>, 1.7 % above 48 Ω; shunts <span class="arithmatex">\(-0.091 + j1.036\)</span> mS (sending) and
+  <span class="arithmatex">\(0.095 + j0.026\)</span> mS (receiving). <span class="arithmatex">\(A \neq D\)</span>, so the <span class="arithmatex">\(\pi\)</span> is asymmetric, like the off-nominal transformer of
+  <a href="#exercise-2">Exercise 2</a>: nearly all the charging is lumped at the sending end, and the negative conductance
+  belongs to the equivalent, not to any physical element (the cascade is passive).</li>
+</ul>
+<p>The DC model keeps only <span class="arithmatex">\(x_\text{line} - X_C = 48\ \Omega\)</span> and cannot tell the two placements apart; the exact
+reactances bracket it within 2 %. A power-flow case stores the capacitor as a branch of its own with a negative
+series reactance, between two line sections or between the line and its bus: exactly the cascade built here, so
+the branch tables of the worked example reproduce it without any special model.</p>
+<p><strong>(d) Transfer limit and no-load voltage.</strong> Neglecting resistance and shunts, a line carries at most about
+<span class="arithmatex">\(V^2/X'\)</span> (the sending and receiving voltages <span class="arithmatex">\(90°\)</span> apart):</p>
+<table>
+<thead>
+<tr>
+<th>placement</th>
+<th><span class="arithmatex">\(V^2/X'\)</span> at 400 kV (MW)</th>
+<th>ratio to the bare line</th>
+<th>no-load receiving voltage <span class="arithmatex">\(1/\lvert A\rvert\)</span> (pu)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>1696</td>
+<td>1</td>
+<td>1.054</td>
+</tr>
+<tr>
+<td>mid-line</td>
+<td>3362</td>
+<td>1.98</td>
+<td>1.027</td>
+</tr>
+<tr>
+<td>sending end</td>
+<td>3277</td>
+<td>1.93</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table>
+<p>Cancelling half the nominal reactance roughly doubles the transfer capability: by a factor of 1.98 with the
+capacitor at mid-line and 1.93 at the sending end, whose <span class="arithmatex">\(X'\)</span> is the larger of the two. The no-load voltage tells the other half of the
+story. With the receiving end open the line draws its charging current, which leads the voltage; flowing through the
+series inductance it raises the voltage toward the open end (the Ferranti effect of <a href="#exercise-7">Exercise 7</a>,
+5.4 % here). Through a series capacitor the same leading current produces a drop instead, so the capacitor cancels
+part of the rise: half of it at mid-line, where about half the charging current flows through the capacitor, and all
+of it at the sending end, where the whole charging current does. That is why the placement matters in
+practice even though the DC model ignores it: it changes the voltage profile along the line, the voltages the
+capacitor bank and its protection see, and the line's behaviour when one end trips. <code>series_compensation.main()</code>
+prints every number above.</p>
+<div class="highlight"><span class="filename">series_compensation.py</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sd">"""Series compensation of a long line as a cascade of two-ports (Chapter 14, Exercise 8).</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="sd">Two two-ports in cascade have the product of their ABCD matrices, in the order the power flows through them. A</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="sd">series capacitor of reactance X_C is the two-port [[1, −j X_C], [0, 1]]; the line is the exact long-line ABCD of</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="sd">long_line.abcd. With the capacitor at mid-line the compensated line is half · capacitor · half, with the capacitor</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="sd">at the sending end capacitor · line. Every passive two-port is reciprocal, AD − BC = 1.</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="sd">An ABCD matrix is an equivalent pi with series impedance B, shunt admittance (D − 1)/B at the sending end and</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="sd">(A − 1)/B at the receiving end; it is symmetric only when A = D. The maximum transfer of a lossless line is about</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="sd">V² / X' with X' = Im(B), and with the receiving end open (I_R = 0) the receiving-end voltage is V_S / |A|.</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="sd">"""</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="kn">from</span><span class="w"> </span><span class="nn">long_line</span><span class="w"> </span><span class="kn">import</span> <span class="n">abcd</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="n">V_KV</span> <span class="o">=</span> <span class="mf">400.0</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="n">R_PER_KM</span> <span class="o">=</span> <span class="mf">0.03</span>  <span class="c1"># ohm/km</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="n">X_PER_KM</span> <span class="o">=</span> <span class="mf">0.32</span>  <span class="c1"># ohm/km</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="n">B_PER_KM</span> <span class="o">=</span> <span class="mf">3.6e-6</span>  <span class="c1"># S/km</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="n">LENGTH_KM</span> <span class="o">=</span> <span class="mf">300.0</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="n">COMPENSATION</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># share of the nominal series reactance the capacitor cancels</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="n">X_C</span> <span class="o">=</span> <span class="n">COMPENSATION</span> <span class="o">*</span> <span class="n">X_PER_KM</span> <span class="o">*</span> <span class="n">LENGTH_KM</span>  <span class="c1"># 48 ohm</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>
+<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>
+<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a><span class="k">def</span><span class="w"> </span><span class="nf">line_abcd</span><span class="p">(</span><span class="n">length_km</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">LENGTH_KM</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a><span class="w">    </span><span class="sd">"""The exact ABCD matrix of the exercise's line over the given length."""</span>
+<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>    <span class="k">return</span> <span class="n">abcd</span><span class="p">(</span><span class="n">length_km</span><span class="p">,</span> <span class="n">R_PER_KM</span><span class="p">,</span> <span class="n">X_PER_KM</span><span class="p">,</span> <span class="n">B_PER_KM</span><span class="p">)</span>
+<a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>
+<a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>
+<a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a><span class="k">def</span><span class="w"> </span><span class="nf">capacitor_abcd</span><span class="p">(</span><span class="n">x_c</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">X_C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a><span class="w">    </span><span class="sd">"""The ABCD matrix of a series capacitor of reactance x_c ohm: a series impedance −j x_c."""</span>
+<a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">x_c</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+<a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>
+<a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a>
+<a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a><span class="k">def</span><span class="w"> </span><span class="nf">compensated_abcd</span><span class="p">(</span><span class="n">placement</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">x_c</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">X_C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a><span class="w">    </span><span class="sd">"""The ABCD matrix of the line with a series capacitor 'mid' (at mid-line) or at the 'sending' end."""</span>
+<a id="__codelineno-9-37" name="__codelineno-9-37" href="#__codelineno-9-37"></a>    <span class="k">if</span> <span class="n">placement</span> <span class="o">==</span> <span class="s1">'mid'</span><span class="p">:</span>
+<a id="__codelineno-9-38" name="__codelineno-9-38" href="#__codelineno-9-38"></a>        <span class="n">half</span> <span class="o">=</span> <span class="n">line_abcd</span><span class="p">(</span><span class="n">LENGTH_KM</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-9-39" name="__codelineno-9-39" href="#__codelineno-9-39"></a>        <span class="k">return</span> <span class="n">half</span> <span class="o">@</span> <span class="n">capacitor_abcd</span><span class="p">(</span><span class="n">x_c</span><span class="p">)</span> <span class="o">@</span> <span class="n">half</span>
+<a id="__codelineno-9-40" name="__codelineno-9-40" href="#__codelineno-9-40"></a>    <span class="k">if</span> <span class="n">placement</span> <span class="o">==</span> <span class="s1">'sending'</span><span class="p">:</span>
+<a id="__codelineno-9-41" name="__codelineno-9-41" href="#__codelineno-9-41"></a>        <span class="k">return</span> <span class="n">capacitor_abcd</span><span class="p">(</span><span class="n">x_c</span><span class="p">)</span> <span class="o">@</span> <span class="n">line_abcd</span><span class="p">()</span>
+<a id="__codelineno-9-42" name="__codelineno-9-42" href="#__codelineno-9-42"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'unknown placement </span><span class="si">{</span><span class="n">placement</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-9-43" name="__codelineno-9-43" href="#__codelineno-9-43"></a>
+<a id="__codelineno-9-44" name="__codelineno-9-44" href="#__codelineno-9-44"></a>
+<a id="__codelineno-9-45" name="__codelineno-9-45" href="#__codelineno-9-45"></a><span class="k">def</span><span class="w"> </span><span class="nf">equivalent_pi</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">complex</span><span class="p">,</span> <span class="nb">complex</span><span class="p">,</span> <span class="nb">complex</span><span class="p">]:</span>
+<a id="__codelineno-9-46" name="__codelineno-9-46" href="#__codelineno-9-46"></a><span class="w">    </span><span class="sd">"""Series impedance B, sending-end shunt (D − 1)/B and receiving-end shunt (A − 1)/B of a two-port."""</span>
+<a id="__codelineno-9-47" name="__codelineno-9-47" href="#__codelineno-9-47"></a>    <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">=</span> <span class="n">m</span>
+<a id="__codelineno-9-48" name="__codelineno-9-48" href="#__codelineno-9-48"></a>    <span class="k">return</span> <span class="n">b</span><span class="p">,</span> <span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">b</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">b</span>
+<a id="__codelineno-9-49" name="__codelineno-9-49" href="#__codelineno-9-49"></a>
+<a id="__codelineno-9-50" name="__codelineno-9-50" href="#__codelineno-9-50"></a>
+<a id="__codelineno-9-51" name="__codelineno-9-51" href="#__codelineno-9-51"></a><span class="k">def</span><span class="w"> </span><span class="nf">max_transfer_mw</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">v_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">V_KV</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-9-52" name="__codelineno-9-52" href="#__codelineno-9-52"></a><span class="w">    </span><span class="sd">"""The transfer limit V² / X' (MW), with X' = Im(B) the series reactance of the equivalent pi."""</span>
+<a id="__codelineno-9-53" name="__codelineno-9-53" href="#__codelineno-9-53"></a>    <span class="k">return</span> <span class="n">v_kv</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span>
+<a id="__codelineno-9-54" name="__codelineno-9-54" href="#__codelineno-9-54"></a>
+<a id="__codelineno-9-55" name="__codelineno-9-55" href="#__codelineno-9-55"></a>
+<a id="__codelineno-9-56" name="__codelineno-9-56" href="#__codelineno-9-56"></a><span class="k">def</span><span class="w"> </span><span class="nf">no_load_voltage_pu</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-9-57" name="__codelineno-9-57" href="#__codelineno-9-57"></a><span class="w">    </span><span class="sd">"""The receiving-end voltage (pu) with the receiving end open and 1 pu at the sending end: 1/|A|."""</span>
+<a id="__codelineno-9-58" name="__codelineno-9-58" href="#__codelineno-9-58"></a>    <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-9-59" name="__codelineno-9-59" href="#__codelineno-9-59"></a>
+<a id="__codelineno-9-60" name="__codelineno-9-60" href="#__codelineno-9-60"></a>
+<a id="__codelineno-9-61" name="__codelineno-9-61" href="#__codelineno-9-61"></a><span class="k">def</span><span class="w"> </span><span class="nf">cases</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<a id="__codelineno-9-62" name="__codelineno-9-62" href="#__codelineno-9-62"></a><span class="w">    </span><span class="sd">"""The three two-ports of the exercise: the bare line and the line compensated at mid-line or at the end."""</span>
+<a id="__codelineno-9-63" name="__codelineno-9-63" href="#__codelineno-9-63"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="__codelineno-9-64" name="__codelineno-9-64" href="#__codelineno-9-64"></a>        <span class="s1">'uncompensated'</span><span class="p">:</span> <span class="n">line_abcd</span><span class="p">(),</span>
+<a id="__codelineno-9-65" name="__codelineno-9-65" href="#__codelineno-9-65"></a>        <span class="s1">'mid-line'</span><span class="p">:</span> <span class="n">compensated_abcd</span><span class="p">(</span><span class="s1">'mid'</span><span class="p">),</span>
+<a id="__codelineno-9-66" name="__codelineno-9-66" href="#__codelineno-9-66"></a>        <span class="s1">'sending end'</span><span class="p">:</span> <span class="n">compensated_abcd</span><span class="p">(</span><span class="s1">'sending'</span><span class="p">),</span>
+<a id="__codelineno-9-67" name="__codelineno-9-67" href="#__codelineno-9-67"></a>    <span class="p">}</span>
+<a id="__codelineno-9-68" name="__codelineno-9-68" href="#__codelineno-9-68"></a>
+<a id="__codelineno-9-69" name="__codelineno-9-69" href="#__codelineno-9-69"></a>
+<a id="__codelineno-9-70" name="__codelineno-9-70" href="#__codelineno-9-70"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-9-71" name="__codelineno-9-71" href="#__codelineno-9-71"></a><span class="w">    </span><span class="sd">"""Print the ABCD matrices, their equivalent pi, the transfer limits and the no-load voltages."""</span>
+<a id="__codelineno-9-72" name="__codelineno-9-72" href="#__codelineno-9-72"></a>    <span class="n">z_nom</span> <span class="o">=</span> <span class="p">(</span><span class="n">R_PER_KM</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">X_PER_KM</span><span class="p">)</span> <span class="o">*</span> <span class="n">LENGTH_KM</span>
+<a id="__codelineno-9-73" name="__codelineno-9-73" href="#__codelineno-9-73"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(a) nominal series impedance z l = </span><span class="si">{</span><span class="n">z_nom</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> ohm, X_C = </span><span class="si">{</span><span class="n">X_C</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> ohm'</span><span class="p">)</span>
+<a id="__codelineno-9-74" name="__codelineno-9-74" href="#__codelineno-9-74"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    exact X / nominal X - 1 = </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">line_abcd</span><span class="p">()[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">z_nom</span><span class="o">.</span><span class="n">imag</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s1">+.1f</span><span class="si">}</span><span class="s1"> %'</span><span class="p">)</span>
+<a id="__codelineno-9-75" name="__codelineno-9-75" href="#__codelineno-9-75"></a>    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-9-76" name="__codelineno-9-76" href="#__codelineno-9-76"></a>        <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">=</span> <span class="n">m</span>
+<a id="__codelineno-9-77" name="__codelineno-9-77" href="#__codelineno-9-77"></a>        <span class="n">series</span><span class="p">,</span> <span class="n">shunt_s</span><span class="p">,</span> <span class="n">shunt_r</span> <span class="o">=</span> <span class="n">equivalent_pi</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<a id="__codelineno-9-78" name="__codelineno-9-78" href="#__codelineno-9-78"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">:'</span><span class="p">)</span>
+<a id="__codelineno-9-79" name="__codelineno-9-79" href="#__codelineno-9-79"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  A = </span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">, B = </span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> ohm, C = </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> mS, D = </span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-9-80" name="__codelineno-9-80" href="#__codelineno-9-80"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  |AD - BC - 1| = </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s1">.1e</span><span class="si">}</span><span class="s1">, A - D = </span><span class="si">{</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">d</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-9-81" name="__codelineno-9-81" href="#__codelineno-9-81"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  pi: X' = </span><span class="si">{</span><span class="n">series</span><span class="o">.</span><span class="n">imag</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ohm, sending shunt = </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">shunt_s</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> mS, "</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+<a id="__codelineno-9-82" name="__codelineno-9-82" href="#__codelineno-9-82"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'receiving shunt = </span><span class="si">{</span><span class="mf">1e3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">shunt_r</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> mS'</span><span class="p">)</span>
+<a id="__codelineno-9-83" name="__codelineno-9-83" href="#__codelineno-9-83"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  V^2/X' = </span><span class="si">{</span><span class="n">max_transfer_mw</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> MW, no-load receiving voltage = </span><span class="si">{</span><span class="n">no_load_voltage_pu</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> pu"</span><span class="p">)</span>
+<a id="__codelineno-9-84" name="__codelineno-9-84" href="#__codelineno-9-84"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">max_transfer_mw</span><span class="p">(</span><span class="n">line_abcd</span><span class="p">())</span>
+<a id="__codelineno-9-85" name="__codelineno-9-85" href="#__codelineno-9-85"></a>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'mid-line'</span><span class="p">,</span> <span class="s1">'sending end'</span><span class="p">):</span>
+<a id="__codelineno-9-86" name="__codelineno-9-86" href="#__codelineno-9-86"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'transfer ratio </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> / uncompensated = </span><span class="si">{</span><span class="n">max_transfer_mw</span><span class="p">(</span><span class="n">cases</span><span class="p">()[</span><span class="n">name</span><span class="p">])</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">base</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-9-87" name="__codelineno-9-87" href="#__codelineno-9-87"></a>    <span class="n">x_dc</span> <span class="o">=</span> <span class="n">X_PER_KM</span> <span class="o">*</span> <span class="n">LENGTH_KM</span> <span class="o">-</span> <span class="n">X_C</span>
+<a id="__codelineno-9-88" name="__codelineno-9-88" href="#__codelineno-9-88"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'DC model: x = </span><span class="si">{</span><span class="n">X_PER_KM</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LENGTH_KM</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> - </span><span class="si">{</span><span class="n">X_C</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> = </span><span class="si">{</span><span class="n">x_dc</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> ohm'</span><span class="p">)</span>
+<a id="__codelineno-9-89" name="__codelineno-9-89" href="#__codelineno-9-89"></a>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'mid-line'</span><span class="p">,</span> <span class="s1">'sending end'</span><span class="p">):</span>
+<a id="__codelineno-9-90" name="__codelineno-9-90" href="#__codelineno-9-90"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  X' / x_DC - 1 (</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">cases</span><span class="p">()[</span><span class="n">name</span><span class="p">][</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">x_dc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">+.1f</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
+<a id="__codelineno-9-91" name="__codelineno-9-91" href="#__codelineno-9-91"></a>    <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">=</span> <span class="n">line_abcd</span><span class="p">()</span> <span class="o">@</span> <span class="n">capacitor_abcd</span><span class="p">()</span>
+<a id="__codelineno-9-92" name="__codelineno-9-92" href="#__codelineno-9-92"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'line . capacitor (capacitor at the receiving end): A = </span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">, D = </span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-9-93" name="__codelineno-9-93" href="#__codelineno-9-93"></a>
+<a id="__codelineno-9-94" name="__codelineno-9-94" href="#__codelineno-9-94"></a>
+<a id="__codelineno-9-95" name="__codelineno-9-95" href="#__codelineno-9-95"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<a id="__codelineno-9-96" name="__codelineno-9-96" href="#__codelineno-9-96"></a>    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<p><code>series_compensation.m</code> computes the same matrices, equivalent <span class="arithmatex">\(\pi\)</span>, transfer limits and no-load voltages in
+Octave.</p>
+<div class="highlight"><span class="filename">series_compensation.m</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">function</span><span class="w"> </span>r<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">series_compensation</span><span class="p">(</span>length_km, z_per_km, y_per_km, x_c, v_kv<span class="p">)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  <span class="c">% A long line with a series capacitor, as a cascade of two-ports (Chapter 14, Exercise 8). The line is the</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>  <span class="c">% exact long-line ABCD (gamma = sqrt(z*y), Zc = sqrt(z/y)), the capacitor [1, -j*x_c; 0, 1]. Returns the</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>  <span class="c">% ABCD matrices of the bare line (r.line), the capacitor at mid-line (r.mid = half*cap*half) and at the</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>  <span class="c">% sending end (r.sending = cap*line), and for each one the equivalent pi (series B, sending shunt (D-1)/B,</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>  <span class="c">% receiving shunt (A-1)/B, in r.pi_*), the transfer limit v_kv^2/Im(B) in MW (r.p_max) and the no-load</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>  <span class="c">% receiving-end voltage 1/|A| in pu (r.v_open).</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>  <span class="n">cap</span> <span class="p">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">x_c</span><span class="p">;</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">];</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>  <span class="n">half</span> <span class="p">=</span> <span class="n">line_abcd</span><span class="p">(</span><span class="n">length_km</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">z_per_km</span><span class="p">,</span> <span class="n">y_per_km</span><span class="p">);</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>  <span class="n">r</span><span class="p">.</span><span class="nb">line</span> <span class="p">=</span> <span class="n">line_abcd</span><span class="p">(</span><span class="n">length_km</span><span class="p">,</span> <span class="n">z_per_km</span><span class="p">,</span> <span class="n">y_per_km</span><span class="p">);</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>  <span class="n">r</span><span class="p">.</span><span class="n">mid</span> <span class="p">=</span> <span class="n">half</span> <span class="o">*</span> <span class="n">cap</span> <span class="o">*</span> <span class="n">half</span><span class="p">;</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>  <span class="n">r</span><span class="p">.</span><span class="n">sending</span> <span class="p">=</span> <span class="n">cap</span> <span class="o">*</span> <span class="n">r</span><span class="p">.</span><span class="nb">line</span><span class="p">;</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>  <span class="n">names</span> <span class="p">=</span> <span class="p">{</span><span class="s">'line'</span><span class="p">,</span> <span class="s">'mid'</span><span class="p">,</span> <span class="s">'sending'</span><span class="p">};</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>  <span class="k">for</span> <span class="n">k</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="mi">3</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>    <span class="n">m</span> <span class="p">=</span> <span class="n">r</span><span class="p">.(</span><span class="n">names</span><span class="p">{</span><span class="n">k</span><span class="p">});</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>    <span class="n">r</span><span class="p">.([</span><span class="s">'pi_'</span> <span class="n">names</span><span class="p">{</span><span class="n">k</span><span class="p">}])</span> <span class="p">=</span> <span class="p">[</span><span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="n">m</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)];</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>    <span class="n">r</span><span class="p">.</span><span class="n">p_max</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="p">=</span> <span class="n">v_kv</span><span class="o">^</span><span class="mi">2</span> <span class="o">/</span> <span class="nb">imag</span><span class="p">(</span><span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">));</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>    <span class="n">r</span><span class="p">.</span><span class="n">v_open</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="p">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">m</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">));</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>  <span class="k">end</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="k">end</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>
+<a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="k">function</span><span class="w"> </span>m<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">line_abcd</span><span class="p">(</span>length_km, z, y<span class="p">)</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a>  <span class="n">gl</span> <span class="p">=</span> <span class="nb">sqrt</span><span class="p">(</span><span class="n">z</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="n">length_km</span><span class="p">;</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a>  <span class="n">zc</span> <span class="p">=</span> <span class="nb">sqrt</span><span class="p">(</span><span class="n">z</span> <span class="o">/</span> <span class="n">y</span><span class="p">);</span>
+<a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a>  <span class="n">m</span> <span class="p">=</span> <span class="p">[</span><span class="nb">cosh</span><span class="p">(</span><span class="n">gl</span><span class="p">),</span> <span class="n">zc</span> <span class="o">*</span> <span class="nb">sinh</span><span class="p">(</span><span class="n">gl</span><span class="p">);</span> <span class="nb">sinh</span><span class="p">(</span><span class="n">gl</span><span class="p">)</span> <span class="o">/</span> <span class="n">zc</span><span class="p">,</span> <span class="nb">cosh</span><span class="p">(</span><span class="n">gl</span><span class="p">)];</span>
+<a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="k">end</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a>
+<a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a><span class="c">%!test</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a><span class="c">%! % the exercise's 400 kV, 300 km line with 48 ohm of series capacitors</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="c">%! r = series_compensation(300, 0.03 + 0.32j, 3.6e-6j, 48, 400);</span>
+<a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a><span class="c">%! assert(r.line(1, 2), 8.69 + 94.36j, 0.005)</span>
+<a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a><span class="c">%! assert(r.mid(1, 1), r.mid(2, 2), 1e-12)</span>
+<a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a><span class="c">%! assert(r.mid(1, 2), 8.81 + 47.60j, 0.005)</span>
+<a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a><span class="c">%! assert(r.sending(1, 1), 0.9996 + 0.0049j, 1e-4)</span>
+<a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a><span class="c">%! assert(r.sending(2, 2), 0.9486 + 0.0048j, 1e-4)</span>
+<a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a><span class="c">%! assert(det(r.mid), 1, 1e-14)</span>
+<a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a><span class="c">%! assert(det(r.sending), 1, 1e-14)</span>
+<a id="__codelineno-10-38" name="__codelineno-10-38" href="#__codelineno-10-38"></a><span class="c">%!test</span>
+<a id="__codelineno-10-39" name="__codelineno-10-39" href="#__codelineno-10-39"></a><span class="c">%! r = series_compensation(300, 0.03 + 0.32j, 3.6e-6j, 48, 400);</span>
+<a id="__codelineno-10-40" name="__codelineno-10-40" href="#__codelineno-10-40"></a><span class="c">%! assert(r.pi_mid(2), r.pi_mid(3), 1e-12)</span>
+<a id="__codelineno-10-41" name="__codelineno-10-41" href="#__codelineno-10-41"></a><span class="c">%! assert(1e3 * r.pi_sending(2:3), [-0.091 + 1.036j, 0.095 + 0.026j], 1e-3)</span>
+<a id="__codelineno-10-42" name="__codelineno-10-42" href="#__codelineno-10-42"></a><span class="c">%! assert(round(r.p_max), [1696, 3362, 3277])</span>
+<a id="__codelineno-10-43" name="__codelineno-10-43" href="#__codelineno-10-43"></a><span class="c">%! assert(r.v_open, [1.054, 1.027, 1.000], 5e-4)</span>
 </code></pre></div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 

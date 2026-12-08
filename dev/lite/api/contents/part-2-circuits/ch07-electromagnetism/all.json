@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-07T13:54:27.298407Z",
+      "created": "2026-12-08T15:46:53.500123Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-07T13:54:27.298407Z",
+      "last_modified": "2026-12-08T15:46:53.500123Z",
       "mimetype": null,
       "name": "src",
       "path": "part-2-circuits/ch07-electromagnetism/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-07T13:54:27.297303Z",
+  "created": "2026-12-08T15:46:53.498074Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-07T13:54:27.297303Z",
+  "last_modified": "2026-12-08T15:46:53.498074Z",
   "mimetype": null,
   "name": "ch07-electromagnetism",
   "path": "part-2-circuits/ch07-electromagnetism",

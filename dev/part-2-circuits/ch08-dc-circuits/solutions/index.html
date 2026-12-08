@@ -2037,6 +2037,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#exercise-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 7
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2061,8 +2072,9 @@
 <p>Solutions of the Lab and the Exercises of <a href="../">Chapter 8</a>. Try each task before reading its solution.
 The code is in the chapter's <code>src</code> folder: <a href="../src/nodal.py"><code>nodal.py</code></a> (the nodal solver and the lab network;
 <code>python nodal.py</code> prints every number of the Lab answers and of Exercises 4 and 5), <a href="../src/wheatstone.py"><code>wheatstone.py</code></a>
-(<code>python wheatstone.py</code> prints those of Exercises 1 and 3) and <a href="../src/mesh_nodal.m"><code>mesh_nodal.m</code></a> (Exercise 2,
-Octave). The notebooks <a href="../src/examples/"><code>examples.ipynb</code></a>, <a href="../src/lab/"><code>lab.ipynb</code></a> and
+(<code>python wheatstone.py</code> prints those of Exercises 1 and 3), <a href="../src/mesh_nodal.m"><code>mesh_nodal.m</code></a> (Exercise 2,
+Octave) and <a href="../src/switch_closing.py"><code>switch_closing.py</code></a> with <a href="../src/switch_closing.m"><code>switch_closing.m</code></a>
+(Exercise 7). The notebooks <a href="../src/examples/"><code>examples.ipynb</code></a>, <a href="../src/lab/"><code>lab.ipynb</code></a> and
 <a href="../src/exercises/"><code>exercises.ipynb</code></a> import these modules. The ToOp function of Exercise 6 was read at
 commit <code>ba1874e</code>.</p>
 <p>Node numbers start at 0 and branch <span class="arithmatex">\(k\)</span> runs from <code>fr[k]</code> to <code>to[k]</code>; a positive branch current flows that
@@ -2376,6 +2388,125 @@ power (MW) where the lab works in amperes, and over many timesteps at once (the 
 formula is the <abbr title="Kirchhoff's current law">KCL</abbr> of lab step 5 and nothing more: with the flows of the unsplit grid it is exact for a closed
 ideal coupler (<a href="#exercise-5">Exercise 5</a>), and <a href="../../../part-3-power-systems/ch18-sensitivity-factors-2/">Chapter 18</a>
 shows how this one number then updates every other flow.</p>
+<h2 id="exercise-7">Exercise 7<a class="headerlink" href="#exercise-7" title="Permanent link">&para;</a></h2>
+<p>Branches in order <span class="arithmatex">\((0, 1)\)</span>, <span class="arithmatex">\((1, 2)\)</span>, <span class="arithmatex">\((1, 3)\)</span>, <span class="arithmatex">\((2, 4)\)</span>, <span class="arithmatex">\((3, 4)\)</span>, <span class="arithmatex">\((0, 4)\)</span>; the injection vector is
+<span class="arithmatex">\((-1, 6, -2, 0, -3)\)</span> A, ground taking the 1 A balance. <code>switch_closing.py</code> prints every number below.</p>
+<p>(a) <strong>Two solves.</strong> With the switch open, <code>nodal_solve</code> gives <span class="arithmatex">\(v_1, \dots, v_4 = 0.5167, -0.6683, 0.2550,
+-0.7917\)</span> V and the branch currents <span class="arithmatex">\(-2.5833, 2.3700, 1.0467, 0.3700, 1.0467, 1.5833\)</span> A. The open-circuit
+voltage is <span class="arithmatex">\(V_\text{oc} = v_2 - v_3 = -0.9233\)</span> V: node 3 sits higher than node 2. The test solve, <span class="arithmatex">\(+1\)</span> A at
+node 2 and <span class="arithmatex">\(-1\)</span> A at node 3 with no other source, gives <span class="arithmatex">\(R_\text{th} = v_2 - v_3 = 0.4467\ \Omega\)</span> and the
+branch currents per ampere sent from node 2 to node 3 through the network, <span class="arithmatex">\(0.1667, -0.5400, 0.7067, 0.4600,
+-0.2933, -0.1667\)</span> A. Neither node is ground, so both numbers are voltage differences, not node voltages;
+the lab's <code>thevenin_resistance</code>, which grounds node 3 instead, returns the
+same <span class="arithmatex">\(0.4467\ \Omega\)</span> to <span class="arithmatex">\(10^{-12}\)</span> (the currents and the voltage differences do not depend on the choice of
+ground, <a href="#exercise-4">Exercise 4</a>).</p>
+<p>(b) <strong>The closing current.</strong> Seen from the switch, the network is a source <span class="arithmatex">\(V_\text{oc}\)</span> behind
+<span class="arithmatex">\(R_\text{th}\)</span>; closing the switch puts <span class="arithmatex">\(r\)</span> in series, so</p>
+<div class="arithmatex">\[
+I = \frac{V_\text{oc}}{R_\text{th} + r} = \frac{-0.9233}{0.4467 + 0.5} = -0.9754\ \text{A},
+\]</div>
+<p>that is <span class="arithmatex">\(0.9754\)</span> A from node 3 to node 2. Adding the branch <span class="arithmatex">\((2, 3)\)</span> with <span class="arithmatex">\(1/r = 2\)</span> S and solving again gives
+the same <span class="arithmatex">\(-0.9754\)</span> A to <span class="arithmatex">\(10^{-12}\)</span>.</p>
+<p>(c) <strong>Compensation.</strong> The closed switch carries <span class="arithmatex">\(I\)</span> from node 2 to node 3, so for the rest of the network it
+withdraws <span class="arithmatex">\(I\)</span> at node 2 and injects it at node 3: an extra injection of <span class="arithmatex">\(-I\)</span> times the test pattern. By
+superposition every branch current becomes <span class="arithmatex">\(i_\text{open} - I\, i_\text{test}\)</span>: <span class="arithmatex">\(-2.4208\)</span>, <span class="arithmatex">\(1.8433\)</span>,
+<span class="arithmatex">\(1.7359\)</span>, <span class="arithmatex">\(0.8187\)</span>, <span class="arithmatex">\(0.7606\)</span>, <span class="arithmatex">\(1.4208\)</span> A for <span class="arithmatex">\((0, 1)\)</span> … <span class="arithmatex">\((0, 4)\)</span>, equal to the closed solve to
+<span class="arithmatex">\(4.4\cdot10^{-16}\)</span> A. For example, branch <span class="arithmatex">\((1, 3)\)</span> goes from <span class="arithmatex">\(1.0467\)</span> A to <span class="arithmatex">\(1.0467 + 0.9754 \cdot 0.7067 =
+1.7359\)</span> A. One open solve, one test solve and a scalar division predict the whole closed network; this is the
+same superposition that <a href="../../../part-3-power-systems/ch17-sensitivity-factors-1/">Chapter 17</a> runs in
+reverse to predict what happens when a branch opens (LODFs), and that
+<a href="../../../part-3-power-systems/ch18-sensitivity-factors-2/">Chapter 18</a> uses for busbar couplers.</p>
+<p>(d) <strong>Ideal coupler.</strong> With <span class="arithmatex">\(r \to 0\)</span>, <span class="arithmatex">\(I = V_\text{oc}/R_\text{th} = -2.0672\)</span> A, that is <span class="arithmatex">\(2.067\)</span> A from
+node 3 to node 2; <code>closed_solve(1e-9)</code> reproduces it to <span class="arithmatex">\(10^{-6}\)</span>. This is the short-circuit (Norton)
+current between the two nodes: the more strongly the rest of the network ties them (small <span class="arithmatex">\(R_\text{th}\)</span>), the
+larger the current a given standing voltage drives once they are joined.</p>
+<p>(e) <strong>In the DC power flow</strong> (<a href="../../../part-3-power-systems/ch16-dc-power-flow/">Chapter 16</a>) voltages
+become voltage angles, conductances become susceptances and currents become active power. <span class="arithmatex">\(V_\text{oc}\)</span> is
+the voltage-angle difference across the open coupler (or open line) between the two busbars, and
+<span class="arithmatex">\(R_\text{th}\)</span> is the reactance between them through the rest of the grid, the effective reactance of
+<a href="../../../part-1-math/ch03-graph-theory/">Chapter 3</a>; <span class="arithmatex">\(I\)</span> is the power that flows through the coupler
+once it is closed again. In ToOp's AC stage the first quantity is watched directly: the voltage-angle
+difference across open retained switches and across the ends of outaged branches (<code>max_va_diff_n_1</code>,
+<code>critical_va_diff_count_n_1</code>, with the threshold <code>critical_va_diff_degree</code>), a proxy for the synchro-check
+before reclosing (<a href="../../../part-3-power-systems/ch20-protection-short-circuit/">Chapter 20</a>). A large
+standing angle across a small Thévenin reactance means a large flow surge when the switch closes.</p>
+<div class="highlight"><span class="filename">switch_closing.py: thevenin_across</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">thevenin_across</span><span class="p">(</span><span class="n">fr</span><span class="p">,</span> <span class="n">to</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">inj</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">float</span><span class="p">]:</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="sd">"""Thévenin equivalent between nodes a and b, neither of them ground, from two linear solves.</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="sd">    The open solve gives the voltages and branch currents with the switch open and V_oc = v_a − v_b; the test</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="sd">    solve (+1 A at a, −1 A at b, no other source) gives R_th = v_a − v_b and the branch currents per ampere</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="sd">    sent from a to b through the network.</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="sd">    """</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">v_open</span><span class="p">,</span> <span class="n">i_open</span> <span class="o">=</span> <span class="n">nodal_solve</span><span class="p">(</span><span class="n">fr</span><span class="p">,</span> <span class="n">to</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">inj</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="n">test</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">test</span><span class="p">[</span><span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="n">v_test</span><span class="p">,</span> <span class="n">i_test</span> <span class="o">=</span> <span class="n">nodal_solve</span><span class="p">(</span><span class="n">fr</span><span class="p">,</span> <span class="n">to</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">test</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        <span class="s1">'v_open'</span><span class="p">:</span> <span class="n">v_open</span><span class="p">,</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        <span class="s1">'i_open'</span><span class="p">:</span> <span class="n">i_open</span><span class="p">,</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>        <span class="s1">'voc'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">v_open</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">-</span> <span class="n">v_open</span><span class="p">[</span><span class="n">b</span><span class="p">]),</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>        <span class="s1">'rth'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">v_test</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">-</span> <span class="n">v_test</span><span class="p">[</span><span class="n">b</span><span class="p">]),</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>        <span class="s1">'i_test'</span><span class="p">:</span> <span class="n">i_test</span><span class="p">,</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>    <span class="p">}</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="k">def</span><span class="w"> </span><span class="nf">closing_current</span><span class="p">(</span><span class="n">voc</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">rth</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="w">    </span><span class="sd">"""Current through a switch of resistance r once it closes, positive from a to b: I = V_oc / (R_th + r)."""</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>    <span class="k">return</span> <span class="n">voc</span> <span class="o">/</span> <span class="p">(</span><span class="n">rth</span> <span class="o">+</span> <span class="n">r</span><span class="p">)</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a><span class="k">def</span><span class="w"> </span><span class="nf">predicted_after_closing</span><span class="p">(</span><span class="n">i_open</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">i_test</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">i_switch</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="w">    </span><span class="sd">"""Branch currents after closing, by superposition: i_open − I · i_test (withdraw I at a, inject it at b)."""</span>
+<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>    <span class="k">return</span> <span class="n">i_open</span> <span class="o">-</span> <span class="n">i_switch</span> <span class="o">*</span> <span class="n">i_test</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">switch_closing.m</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">function</span><span class="w"> </span>s<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">switch_closing</span><span class="p">()</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  <span class="c">% Thevenin equivalent across an open switch and the currents after it closes (Chapter 8, Exercise 7).</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  <span class="c">% Ground node 0 and nodes 1-4 (Octave rows 1-5); 6 A enter at node 1, 2 A and 3 A leave at nodes 2 and 4.</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  <span class="c">% The open switch (0.5 ohm) joins nodes 2 and 3. Two solves give Voc = v2 - v3 and Rth; closing the switch</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  <span class="c">% makes I = Voc / (Rth + r) flow from 2 to 3, and every branch current becomes i_open - I * i_test.</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  <span class="n">fr</span> <span class="p">=</span> <span class="p">[</span><span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">2</span> <span class="mi">3</span> <span class="mi">0</span><span class="p">];</span> <span class="n">to</span> <span class="p">=</span> <span class="p">[</span><span class="mi">1</span> <span class="mi">2</span> <span class="mi">3</span> <span class="mi">4</span> <span class="mi">4</span> <span class="mi">4</span><span class="p">];</span> <span class="n">g</span> <span class="p">=</span> <span class="p">[</span><span class="mi">5</span> <span class="mi">2</span> <span class="mi">4</span> <span class="mi">3</span> <span class="mi">1</span> <span class="mi">2</span><span class="p">];</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>  <span class="n">inj</span> <span class="p">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span> <span class="mi">6</span> <span class="o">-</span><span class="mi">2</span> <span class="mi">0</span> <span class="o">-</span><span class="mi">3</span><span class="p">];</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>  <span class="n">a</span> <span class="p">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">b</span> <span class="p">=</span> <span class="mi">3</span><span class="p">;</span> <span class="n">r</span> <span class="p">=</span> <span class="mf">0.5</span><span class="p">;</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>  <span class="p">[</span><span class="n">s</span><span class="p">.</span><span class="n">v_open</span><span class="p">,</span> <span class="n">s</span><span class="p">.</span><span class="n">i_open</span><span class="p">]</span> <span class="p">=</span> <span class="n">nodal_solve</span><span class="p">(</span><span class="n">fr</span><span class="p">,</span> <span class="n">to</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">inj</span><span class="p">);</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>  <span class="nb">test</span> <span class="p">=</span> <span class="nb">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">);</span> <span class="nb">test</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">=</span> <span class="mi">1</span><span class="p">;</span> <span class="nb">test</span><span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>  <span class="p">[</span><span class="n">v_test</span><span class="p">,</span> <span class="n">s</span><span class="p">.</span><span class="n">i_test</span><span class="p">]</span> <span class="p">=</span> <span class="n">nodal_solve</span><span class="p">(</span><span class="n">fr</span><span class="p">,</span> <span class="n">to</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="nb">test</span><span class="p">);</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>  <span class="n">s</span><span class="p">.</span><span class="n">voc</span> <span class="p">=</span> <span class="n">s</span><span class="p">.</span><span class="n">v_open</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">s</span><span class="p">.</span><span class="n">v_open</span><span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>  <span class="n">s</span><span class="p">.</span><span class="n">rth</span> <span class="p">=</span> <span class="n">v_test</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">v_test</span><span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>  <span class="n">s</span><span class="p">.</span><span class="n">i_switch</span> <span class="p">=</span> <span class="n">s</span><span class="p">.</span><span class="n">voc</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">rth</span> <span class="o">+</span> <span class="n">r</span><span class="p">);</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>  <span class="n">s</span><span class="p">.</span><span class="n">i_pred</span> <span class="p">=</span> <span class="n">s</span><span class="p">.</span><span class="n">i_open</span> <span class="o">-</span> <span class="n">s</span><span class="p">.</span><span class="n">i_switch</span> <span class="o">*</span> <span class="n">s</span><span class="p">.</span><span class="n">i_test</span><span class="p">;</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>  <span class="p">[</span><span class="o">~</span><span class="p">,</span> <span class="n">i_closed</span><span class="p">]</span> <span class="p">=</span> <span class="n">nodal_solve</span><span class="p">([</span><span class="n">fr</span> <span class="n">a</span><span class="p">],</span> <span class="p">[</span><span class="n">to</span> <span class="n">b</span><span class="p">],</span> <span class="p">[</span><span class="n">g</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">r</span><span class="p">],</span> <span class="n">inj</span><span class="p">);</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>  <span class="n">s</span><span class="p">.</span><span class="n">i_closed</span> <span class="p">=</span> <span class="n">i_closed</span><span class="p">;</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>  <span class="n">s</span><span class="p">.</span><span class="n">i_ideal</span> <span class="p">=</span> <span class="n">s</span><span class="p">.</span><span class="n">voc</span> <span class="o">/</span> <span class="n">s</span><span class="p">.</span><span class="n">rth</span><span class="p">;</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="k">end</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>v, i<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">nodal_solve</span><span class="p">(</span>fr, to, g, inj<span class="p">)</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>  <span class="c">% The lab's solver: G = A' diag(g) A with node 0 (row 1) grounded; branch currents g .* (A v), from fr to to.</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>  <span class="n">n</span> <span class="p">=</span> <span class="nb">numel</span><span class="p">(</span><span class="n">inj</span><span class="p">);</span> <span class="n">m</span> <span class="p">=</span> <span class="nb">numel</span><span class="p">(</span><span class="n">fr</span><span class="p">);</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>  <span class="n">A</span> <span class="p">=</span> <span class="nb">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">);</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>  <span class="n">A</span><span class="p">(</span><span class="n">sub2ind</span><span class="p">([</span><span class="n">m</span> <span class="n">n</span><span class="p">],</span> <span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="p">,</span> <span class="n">fr</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span> <span class="p">=</span> <span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>  <span class="n">A</span><span class="p">(</span><span class="n">sub2ind</span><span class="p">([</span><span class="n">m</span> <span class="n">n</span><span class="p">],</span> <span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="p">,</span> <span class="n">to</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span> <span class="p">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>  <span class="n">G</span> <span class="p">=</span> <span class="n">A</span><span class="o">'</span> <span class="o">*</span> <span class="nb">diag</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">*</span> <span class="n">A</span><span class="p">;</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>  <span class="n">v</span> <span class="p">=</span> <span class="nb">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>  <span class="n">v</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="p">)</span> <span class="p">=</span> <span class="n">G</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="p">)</span> <span class="o">\</span> <span class="n">inj</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="o">'</span><span class="p">;</span>
+<a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a>  <span class="n">i</span> <span class="p">=</span> <span class="n">g</span><span class="o">'</span> <span class="o">.*</span> <span class="p">(</span><span class="n">A</span> <span class="o">*</span> <span class="n">v</span><span class="p">);</span>
+<a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a><span class="k">end</span>
+<a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a>
+<a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a><span class="c">%!test</span>
+<a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a><span class="c">%! s = switch_closing();</span>
+<a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a><span class="c">%! assert(s.v_open', [0 0.5167 -0.6683 0.2550 -0.7917], 5e-5)</span>
+<a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a><span class="c">%! assert(s.i_open', [-2.5833 2.3700 1.0467 0.3700 1.0467 1.5833], 5e-5)</span>
+<a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a><span class="c">%! assert(s.voc, -0.9233, 5e-5)       % node 3 is higher than node 2</span>
+<a id="__codelineno-8-38" name="__codelineno-8-38" href="#__codelineno-8-38"></a><span class="c">%! assert(s.rth, 0.4467, 5e-5)</span>
+<a id="__codelineno-8-39" name="__codelineno-8-39" href="#__codelineno-8-39"></a>
+<a id="__codelineno-8-40" name="__codelineno-8-40" href="#__codelineno-8-40"></a><span class="c">%!test</span>
+<a id="__codelineno-8-41" name="__codelineno-8-41" href="#__codelineno-8-41"></a><span class="c">%! s = switch_closing();</span>
+<a id="__codelineno-8-42" name="__codelineno-8-42" href="#__codelineno-8-42"></a><span class="c">%! assert(s.i_switch, -0.9754, 5e-5)  % 0.9754 A from node 3 to node 2</span>
+<a id="__codelineno-8-43" name="__codelineno-8-43" href="#__codelineno-8-43"></a><span class="c">%! assert(s.i_closed(end), s.i_switch, 1e-12)</span>
+<a id="__codelineno-8-44" name="__codelineno-8-44" href="#__codelineno-8-44"></a><span class="c">%! assert(s.i_pred', [-2.4208 1.8433 1.7359 0.8187 0.7606 1.4208], 5e-5)</span>
+<a id="__codelineno-8-45" name="__codelineno-8-45" href="#__codelineno-8-45"></a><span class="c">%! assert(s.i_pred, s.i_closed(1:end - 1), 1e-13)</span>
+<a id="__codelineno-8-46" name="__codelineno-8-46" href="#__codelineno-8-46"></a><span class="c">%! assert(s.i_ideal, -2.0672, 5e-5)</span>
+</code></pre></div>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch08-dc-circuits/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 
 
 

@@ -2026,6 +2026,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#exercise-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2049,11 +2060,12 @@
 <h1 id="chapter-1-solutions">Chapter 1 – Solutions<a class="headerlink" href="#chapter-1-solutions" title="Permanent link">&para;</a></h1>
 <p>Solutions of the Lab and the Exercises of <a href="../">Chapter 1</a>. Try each task before reading its solution. The
 code is in the chapter's <code>src</code> folder: <a href="../src/phasor_power.py"><code>phasor_power.py</code></a> and
-<a href="../src/phasor_power.m"><code>phasor_power.m</code></a> (the worked example), <a href="../src/complex_plane.py"><code>complex_plane.py</code></a> (every
-numeric check below, plain <code>cmath</code>), <a href="../src/three_loads.m"><code>three_loads.m</code></a> (Lab step 4 in Octave) and
-<a href="../src/tap_phase_shift.m"><code>tap_phase_shift.m</code></a> (Exercise 4 in Octave). <code>python complex_plane.py</code> prints every
-number quoted here; the Octave files carry their own <code>%!test</code> blocks and were run with Octave 11.3. The GeoGebra
-steps were not run here: they are given as the construction plus the values the screen must show, and the same
+<a href="../src/phasor_power.m"><code>phasor_power.m</code></a> (the worked example), <a href="../src/complex_plane.py"><code>complex_plane.py</code></a> (the
+numeric checks of the Lab and of Exercises 1–5, plain <code>cmath</code>), <a href="../src/three_loads.m"><code>three_loads.m</code></a> (Lab step 4
+in Octave), <a href="../src/tap_phase_shift.m"><code>tap_phase_shift.m</code></a> (Exercise 4 in Octave), and
+<a href="../src/coupler_voltage.py"><code>coupler_voltage.py</code></a> with <a href="../src/coupler_voltage.m"><code>coupler_voltage.m</code></a> (Exercise 6, with
+NumPy). <code>python complex_plane.py</code> and <code>python coupler_voltage.py</code> print every number quoted here; the Octave files
+carry their own <code>%!test</code> blocks and were run with Octave 11.3. The GeoGebra steps were not run here: they are given as the construction plus the values the screen must show, and the same
 values are computed by the code.</p>
 <h2 id="lab">Lab<a class="headerlink" href="#lab" title="Permanent link">&para;</a></h2>
 <ol>
@@ -2341,6 +2353,194 @@ far the arrow turns per unit time, so the trace repeats every <span class="arith
 an angle <span class="arithmatex">\(\theta\)</span> gives <span class="arithmatex">\(|V| \cos(\omega t + \theta)\)</span>, which is how <a href="../../../part-2-circuits/ch09-ac-steady-state/">Chapter 9</a>
 turns every sinusoidal voltage into the fixed phasor <span class="arithmatex">\(|V| e^{j\theta}\)</span> and drops the common rotation
 <span class="arithmatex">\(e^{j\omega t}\)</span>.</p>
+<h2 id="exercise-6">Exercise 6<a class="headerlink" href="#exercise-6" title="Permanent link">&para;</a></h2>
+<p><strong>(a) The phasor across the coupler.</strong> Both halves run at the same frequency, so the difference of the two
+sinusoids is again a sinusoid of that frequency, and its phasor is the difference of the phasors. In rectangular
+form, <span class="arithmatex">\(V_2 = 0.97(\cos 18^\circ - j \sin 18^\circ) = 0.92252 - j0.29975\)</span> pu, and</p>
+<div class="arithmatex">\[
+V_1 - V_2 = 1.02 - (0.92252 - j0.29975) = 0.09748 + j0.29975 = 0.3152\angle 71.99^\circ\ \text{pu},
+\]</div>
+<p>the argument from <span class="arithmatex">\(\operatorname{atan2}(0.29975,\ 0.09748)\)</span>, first quadrant. On the phase-to-neutral base
+<span class="arithmatex">\(400/\sqrt 3 = 230.94\)</span> kV, the open coupler holds <span class="arithmatex">\(0.3152 \times 230.94 = 72.79\)</span> kV. In a GeoGebra phasor diagram,
+<span class="arithmatex">\(V_1 - V_2\)</span> is the arrow from the tip of <span class="arithmatex">\(V_2\)</span> to the tip of <span class="arithmatex">\(V_1\)</span>: short, because the two voltages nearly
+coincide, and almost perpendicular to them, because the angle step contributes more than the magnitude step.</p>
+<p><strong>(b) The sampled waveforms.</strong> With phasor magnitudes taken as RMS values, <span class="arithmatex">\(v_k(t) = \sqrt 2\,|V_k| \cos(\omega t +
+\theta_k) = \operatorname{Re}\{\sqrt 2\, V_k e^{j\omega t}\}\)</span>. Taking the real part is linear, so <span class="arithmatex">\(v_1(t) - v_2(t) =
+\operatorname{Re}\{\sqrt 2\,(V_1 - V_2) e^{j\omega t}\}\)</span>, a sinusoid of RMS value <span class="arithmatex">\(|V_1 - V_2|\)</span>.
+<code>coupler_voltage.sampled_rms_difference</code> samples both waveforms 1000 times over one 20 ms period, subtracts them and
+takes the square root of the mean of the squares: 0.3152 pu, the same as (a) within <span class="arithmatex">\(10^{-12}\)</span> pu. Equally spaced
+samples over a whole period average <span class="arithmatex">\(\cos^2\)</span> to exactly <span class="arithmatex">\(\tfrac12\)</span>, so the sampled RMS has no discretization error
+here; only rounding is left.</p>
+<p><strong>(c) Equal magnitudes.</strong> With <span class="arithmatex">\(|V_1| = |V_2| = 1\)</span> and <span class="arithmatex">\(V_2\)</span> lagging by <span class="arithmatex">\(\Delta\theta\)</span>, factor out half the angle:</p>
+<div class="arithmatex">\[
+|V_1 - V_2| = |1 - e^{-j\Delta\theta}| = |e^{-j\Delta\theta/2}|\,\left|e^{j\Delta\theta/2} - e^{-j\Delta\theta/2}\right|
+= \left|2j \sin\tfrac{\Delta\theta}{2}\right| = 2\sin\frac{\Delta\theta}{2},
+\]</div>
+<p>since <span class="arithmatex">\(|e^{-j\Delta\theta/2}| = 1\)</span> and <span class="arithmatex">\(e^{jx} - e^{-jx} = 2j\sin x\)</span> (Euler's formula). Geometrically,
+<span class="arithmatex">\(|V_1 - V_2|\)</span> is the chord between two points of the unit circle <span class="arithmatex">\(\Delta\theta\)</span> apart, while <span class="arithmatex">\(\Delta\theta\)</span> in
+radians is the arc between them:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\Delta\theta\)</span></th>
+<th><span class="arithmatex">\(2\sin(\Delta\theta/2)\)</span> (pu)</th>
+<th><span class="arithmatex">\(\Delta\theta\)</span> (rad)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(10^\circ\)</span></td>
+<td>0.1743</td>
+<td>0.1745</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(20^\circ\)</span></td>
+<td>0.3473</td>
+<td>0.3491</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(30^\circ\)</span></td>
+<td>0.5176</td>
+<td>0.5236</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(60^\circ\)</span></td>
+<td>1.0000</td>
+<td>1.0472</td>
+</tr>
+</tbody>
+</table>
+<p>The chord is always a little shorter than the arc (<span class="arithmatex">\(\sin x &lt; x\)</span>), and the small-angle value is good to half a
+percent at <span class="arithmatex">\(20^\circ\)</span>. The code also computes <span class="arithmatex">\(|1 - e^{-j\Delta\theta}|\)</span> directly and gets the same four values.
+The voltage across the breaker equals the phase voltage, 1 pu, when <span class="arithmatex">\(2\sin(\Delta\theta/2) = 1\)</span>, that is
+<span class="arithmatex">\(\Delta\theta/2 = 30^\circ\)</span>: at <span class="arithmatex">\(\Delta\theta = 60^\circ\)</span> (60.00° from <code>gap_angle_deg(1.0)</code>), where <span class="arithmatex">\(0\)</span>, <span class="arithmatex">\(V_1\)</span>
+and <span class="arithmatex">\(V_2\)</span> form an equilateral triangle.</p>
+<p><strong>(d) At ToOp's limit.</strong> At <span class="arithmatex">\(\Delta\theta = 20^\circ\)</span> the gap is 0.3473 pu: <span class="arithmatex">\(0.3473 \times 230.94 = 80.2\)</span> kV
+phase to neutral, or <span class="arithmatex">\(0.3473 \times 400 = 138.9\)</span> kV in line-to-line terms. Closing the coupler would apply a step
+of about a third of the phase voltage across the network between the two halves, which is why a synchro-check
+(<a href="../../../part-3-power-systems/ch20-protection-short-circuit/">Chapter 20</a>) blocks the closing above such an
+angle.</p>
+<div class="highlight"><span class="filename">coupler_voltage.py</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="sd">"""The voltage across an open bus coupler after a busbar split, as a difference of phasors (Chapter 1, Exercise 6).</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="sd">The two halves of a 400 kV substation sit at V1 = 1.02∠0° pu and V2 = 0.97∠−18° pu, phase to neutral, on the base</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="sd">400/√3 kV. The open coupler between them sees v1(t) − v2(t), a sinusoid of the same frequency whose phasor is</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="sd">V1 − V2. Phasor magnitudes are RMS values: v(t) = √2 |V| cos(ω t + θ). For equal magnitudes of 1 pu,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="sd">|V1 − V2| = |1 − exp(−j Δθ)| = 2 sin(Δθ/2), close to Δθ in radians for small angles. ToOp flags an angle</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="sd">difference above ``critical_va_diff_degree = 20``. ``python coupler_voltage.py`` prints every number the solution</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="sd">quotes.</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="sd">"""</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="kn">import</span><span class="w"> </span><span class="nn">cmath</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="kn">from</span><span class="w"> </span><span class="nn">complex_plane</span><span class="w"> </span><span class="kn">import</span> <span class="n">polar_deg</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="n">V_LL_KV</span> <span class="o">=</span> <span class="mf">400.0</span>  <span class="c1"># line-to-line nominal voltage of the substation, kV</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="n">BASE_KV</span> <span class="o">=</span> <span class="n">V_LL_KV</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># phase-to-neutral voltage base, kV</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="n">V1</span> <span class="o">=</span> <span class="n">cmath</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mf">1.02</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>  <span class="c1"># pu, first busbar half</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="n">V2</span> <span class="o">=</span> <span class="n">cmath</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mf">0.97</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="o">-</span><span class="mf">18.0</span><span class="p">))</span>  <span class="c1"># pu, second busbar half</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="n">F_HZ</span> <span class="o">=</span> <span class="mf">50.0</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="n">ANGLES_DEG</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>  <span class="c1"># Δθ of part (c)</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="n">LIMIT_DEG</span> <span class="o">=</span> <span class="mf">20.0</span>  <span class="c1"># ToOp's critical_va_diff_degree</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="k">def</span><span class="w"> </span><span class="nf">coupler_phasor</span><span class="p">(</span><span class="n">v1</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">v2</span><span class="p">:</span> <span class="nb">complex</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">complex</span><span class="p">:</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">    </span><span class="sd">"""Phasor of the voltage across the open coupler, V1 − V2 (both sinusoids share one frequency)."""</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>    <span class="k">return</span> <span class="n">v1</span> <span class="o">-</span> <span class="n">v2</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="k">def</span><span class="w"> </span><span class="nf">sampled_rms_difference</span><span class="p">(</span><span class="n">v1</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">v2</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">f_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">F_HZ</span><span class="p">,</span> <span class="n">samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="w">    </span><span class="sd">"""RMS of v1(t) − v2(t) sampled at ``samples`` equally spaced instants over one period.</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="sd">    Each waveform is v(t) = √2 |V| cos(2π f t + arg V); the RMS is the square root of the mean of the squared</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="sd">    difference. Equally spaced samples over a whole period give the exact RMS of a sinusoid.</span>
+<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a><span class="sd">    """</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">samples</span> <span class="o">*</span> <span class="n">f_hz</span><span class="p">)</span>
+<a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>    <span class="n">omega</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f_hz</span>
+<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a>    <span class="n">w1</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">omega</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="n">cmath</span><span class="o">.</span><span class="n">phase</span><span class="p">(</span><span class="n">v1</span><span class="p">))</span>
+<a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a>    <span class="n">w2</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">omega</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="n">cmath</span><span class="o">.</span><span class="n">phase</span><span class="p">(</span><span class="n">v2</span><span class="p">))</span>
+<a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">w1</span> <span class="o">-</span> <span class="n">w2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)))</span>
+<a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a>
+<a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a>
+<a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a><span class="k">def</span><span class="w"> </span><span class="nf">equal_magnitude_gap</span><span class="p">(</span><span class="n">dtheta_deg</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a><span class="w">    </span><span class="sd">"""|V1 − V2| in pu for |V1| = |V2| = 1 pu and an angle difference Δθ: 2 sin(Δθ/2)."""</span>
+<a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a>    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">dtheta_deg</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a>
+<a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a>
+<a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a><span class="k">def</span><span class="w"> </span><span class="nf">gap_angle_deg</span><span class="p">(</span><span class="n">gap_pu</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a><span class="w">    </span><span class="sd">"""The angle difference at which two 1 pu voltages differ by ``gap_pu``: 2 asin(gap/2), in degrees."""</span>
+<a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a>    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">asin</span><span class="p">(</span><span class="n">gap_pu</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a>
+<a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a>
+<a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a><span class="k">def</span><span class="w"> </span><span class="nf">gap_table</span><span class="p">(</span><span class="n">angles_deg</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">ANGLES_DEG</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+<a id="__codelineno-3-55" name="__codelineno-3-55" href="#__codelineno-3-55"></a><span class="w">    </span><span class="sd">"""Rows (Δθ in degrees, 2 sin(Δθ/2), |1 − exp(−j Δθ)|, Δθ in radians) for part (c)."""</span>
+<a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a>    <span class="k">return</span> <span class="p">[</span>
+<a id="__codelineno-3-57" name="__codelineno-3-57" href="#__codelineno-3-57"></a>        <span class="p">(</span>
+<a id="__codelineno-3-58" name="__codelineno-3-58" href="#__codelineno-3-58"></a>            <span class="n">a</span><span class="p">,</span>
+<a id="__codelineno-3-59" name="__codelineno-3-59" href="#__codelineno-3-59"></a>            <span class="n">equal_magnitude_gap</span><span class="p">(</span><span class="n">a</span><span class="p">),</span>
+<a id="__codelineno-3-60" name="__codelineno-3-60" href="#__codelineno-3-60"></a>            <span class="nb">abs</span><span class="p">(</span><span class="n">coupler_phasor</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">cmath</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">a</span><span class="p">)))),</span>
+<a id="__codelineno-3-61" name="__codelineno-3-61" href="#__codelineno-3-61"></a>            <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">a</span><span class="p">),</span>
+<a id="__codelineno-3-62" name="__codelineno-3-62" href="#__codelineno-3-62"></a>        <span class="p">)</span>
+<a id="__codelineno-3-63" name="__codelineno-3-63" href="#__codelineno-3-63"></a>        <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">angles_deg</span>
+<a id="__codelineno-3-64" name="__codelineno-3-64" href="#__codelineno-3-64"></a>    <span class="p">]</span>
+<a id="__codelineno-3-65" name="__codelineno-3-65" href="#__codelineno-3-65"></a>
+<a id="__codelineno-3-66" name="__codelineno-3-66" href="#__codelineno-3-66"></a>
+<a id="__codelineno-3-67" name="__codelineno-3-67" href="#__codelineno-3-67"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-3-68" name="__codelineno-3-68" href="#__codelineno-3-68"></a><span class="w">    </span><span class="sd">"""Print the numbers quoted in the solution of Exercise 6."""</span>
+<a id="__codelineno-3-69" name="__codelineno-3-69" href="#__codelineno-3-69"></a>    <span class="n">d</span> <span class="o">=</span> <span class="n">coupler_phasor</span><span class="p">(</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">)</span>
+<a id="__codelineno-3-70" name="__codelineno-3-70" href="#__codelineno-3-70"></a>    <span class="n">mod</span><span class="p">,</span> <span class="n">arg</span> <span class="o">=</span> <span class="n">polar_deg</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<a id="__codelineno-3-71" name="__codelineno-3-71" href="#__codelineno-3-71"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(a) V2 = </span><span class="si">{</span><span class="n">V2</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1"> pu   V1 - V2 = </span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1"> pu = </span><span class="si">{</span><span class="n">mod</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> at </span><span class="si">{</span><span class="n">arg</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> deg'</span><span class="p">)</span>
+<a id="__codelineno-3-72" name="__codelineno-3-72" href="#__codelineno-3-72"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    base </span><span class="si">{</span><span class="n">BASE_KV</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kV: |V1 - V2| = </span><span class="si">{</span><span class="n">mod</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">BASE_KV</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kV phase to neutral'</span><span class="p">)</span>
+<a id="__codelineno-3-73" name="__codelineno-3-73" href="#__codelineno-3-73"></a>    <span class="n">rms</span> <span class="o">=</span> <span class="n">sampled_rms_difference</span><span class="p">(</span><span class="n">V1</span><span class="p">,</span> <span class="n">V2</span><span class="p">)</span>
+<a id="__codelineno-3-74" name="__codelineno-3-74" href="#__codelineno-3-74"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(b) RMS of the sampled v1(t) - v2(t), 1000 samples over 20 ms: </span><span class="si">{</span><span class="n">rms</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> pu'</span><span class="p">)</span>
+<a id="__codelineno-3-75" name="__codelineno-3-75" href="#__codelineno-3-75"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    equal to |V1 - V2| of (a) within 1e-12 pu: </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">rms</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mod</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1e-12</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-3-76" name="__codelineno-3-76" href="#__codelineno-3-76"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'(c) dtheta  2 sin(dtheta/2)  |1 - exp(-j dtheta)|  dtheta in rad'</span><span class="p">)</span>
+<a id="__codelineno-3-77" name="__codelineno-3-77" href="#__codelineno-3-77"></a>    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">direct</span><span class="p">,</span> <span class="n">rad</span> <span class="ow">in</span> <span class="n">gap_table</span><span class="p">():</span>
+<a id="__codelineno-3-78" name="__codelineno-3-78" href="#__codelineno-3-78"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    </span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s1">4.0f</span><span class="si">}</span><span class="s1">    </span><span class="si">{</span><span class="n">gap</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">           </span><span class="si">{</span><span class="n">direct</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">                </span><span class="si">{</span><span class="n">rad</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-3-79" name="__codelineno-3-79" href="#__codelineno-3-79"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    |V1 - V2| = 1 pu (the phase voltage) at dtheta = </span><span class="si">{</span><span class="n">gap_angle_deg</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> deg'</span><span class="p">)</span>
+<a id="__codelineno-3-80" name="__codelineno-3-80" href="#__codelineno-3-80"></a>    <span class="n">gap</span> <span class="o">=</span> <span class="n">equal_magnitude_gap</span><span class="p">(</span><span class="n">LIMIT_DEG</span><span class="p">)</span>
+<a id="__codelineno-3-81" name="__codelineno-3-81" href="#__codelineno-3-81"></a>    <span class="nb">print</span><span class="p">(</span>
+<a id="__codelineno-3-82" name="__codelineno-3-82" href="#__codelineno-3-82"></a>        <span class="sa">f</span><span class="s1">'(d) at </span><span class="si">{</span><span class="n">LIMIT_DEG</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> deg: </span><span class="si">{</span><span class="n">gap</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1"> pu = </span><span class="si">{</span><span class="n">gap</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">BASE_KV</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> kV phase to neutral, '</span>
+<a id="__codelineno-3-83" name="__codelineno-3-83" href="#__codelineno-3-83"></a>        <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">gap</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">V_LL_KV</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> kV line to line'</span>
+<a id="__codelineno-3-84" name="__codelineno-3-84" href="#__codelineno-3-84"></a>    <span class="p">)</span>
+<a id="__codelineno-3-85" name="__codelineno-3-85" href="#__codelineno-3-85"></a>
+<a id="__codelineno-3-86" name="__codelineno-3-86" href="#__codelineno-3-86"></a>
+<a id="__codelineno-3-87" name="__codelineno-3-87" href="#__codelineno-3-87"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<a id="__codelineno-3-88" name="__codelineno-3-88" href="#__codelineno-3-88"></a>    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">coupler_voltage.m</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>d, rms_pu<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">coupler_voltage</span><span class="p">(</span>V1, V2, f_hz, samples<span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  <span class="c">% Voltage across an open bus coupler between two busbar halves at the phasors V1 and V2 (pu, RMS)</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  <span class="c">% (Chapter 1, Exercise 6): d = V1 - V2, and the RMS of v1(t) - v2(t) sampled over one period, where</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  <span class="c">% v(t) = sqrt(2) |V| cos(2 pi f t + angle(V)).</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  <span class="k">if</span> <span class="nb">nargin</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">,</span> <span class="n">f_hz</span> <span class="p">=</span> <span class="mi">50</span><span class="p">;</span> <span class="k">end</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  <span class="k">if</span> <span class="nb">nargin</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">,</span> <span class="n">samples</span> <span class="p">=</span> <span class="mi">1000</span><span class="p">;</span> <span class="k">end</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  <span class="n">d</span> <span class="p">=</span> <span class="n">V1</span> <span class="o">-</span> <span class="n">V2</span><span class="p">;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>  <span class="n">t</span> <span class="p">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">samples</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">samples</span> <span class="o">*</span> <span class="n">f_hz</span><span class="p">);</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>  <span class="n">w</span> <span class="p">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">pi</span> <span class="o">*</span> <span class="n">f_hz</span><span class="p">;</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>  <span class="n">v1</span> <span class="p">=</span> <span class="nb">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">V1</span><span class="p">)</span> <span class="o">*</span> <span class="nb">cos</span><span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="nb">angle</span><span class="p">(</span><span class="n">V1</span><span class="p">));</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>  <span class="n">v2</span> <span class="p">=</span> <span class="nb">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">V2</span><span class="p">)</span> <span class="o">*</span> <span class="nb">cos</span><span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="nb">angle</span><span class="p">(</span><span class="n">V2</span><span class="p">));</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>  <span class="n">rms_pu</span> <span class="p">=</span> <span class="nb">sqrt</span><span class="p">(</span><span class="nb">mean</span><span class="p">((</span><span class="n">v1</span> <span class="o">-</span> <span class="n">v2</span><span class="p">)</span> <span class="o">.^</span> <span class="mi">2</span><span class="p">));</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">end</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="c">%!test</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="c">%! base_kv = 400 / sqrt(3);</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c">%! [d, rms_pu] = coupler_voltage(1.02, 0.97 * exp(-1i * 18 * pi / 180));</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="c">%! assert(abs(d), 0.3152, 5e-5)</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="c">%! assert(angle(d) * 180 / pi, 72.0, 0.05)</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="c">%! assert(abs(d) * base_kv, 72.8, 0.05)</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="c">%! assert(rms_pu, abs(d), 1e-12)   % the sampled waveform has the phasor's RMS</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="c">%!test</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="c">%! dtheta = [10 20 30 60];</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="c">%! gap = arrayfun(@(a) abs(coupler_voltage(1, exp(-1i * a * pi / 180))), dtheta);</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="c">%! assert(gap, 2 * sin(dtheta * pi / 360), 1e-12)   % |V1 - V2| = 2 sin(dtheta / 2)</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="c">%! assert(gap, [0.1743 0.3473 0.5176 1.0000], 5e-5)</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="c">%! assert(dtheta * pi / 180, [0.1745 0.3491 0.5236 1.0472], 5e-5)   % small-angle value, always larger</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="c">%!test</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="c">%! gap = abs(coupler_voltage(1, exp(-1i * 20 * pi / 180)));   % ToOp's 20 degree limit</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="c">%! assert([gap * 400 / sqrt(3), gap * 400], [80.2, 138.9], 0.05)</span>
+</code></pre></div>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-1-math/ch01-complex-numbers/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 
 
 

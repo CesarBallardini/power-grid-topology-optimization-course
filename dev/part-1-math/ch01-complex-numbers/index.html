@@ -2221,6 +2221,9 @@ in disguise.</p>
 <li>Spiegel, <em>Schaum's Outline of Complex Variables</em>, Ch. 1. 1964 <strong>BORROW</strong>
     <a href="https://archive.org/details/schaumsoutlineof0000spie_b4h6"><code>schaumsoutlineof0000spie_b4h6</code></a>.
     ES: <em>Variable compleja</em> (Schaum, McGraw-Hill).</li>
+<li>Alexander &amp; Sadiku, <em>Fundamentos de circuitos eléctricos</em> (ES, 3rd ed.; editions and access in
+    <a href="../../part-2-circuits/ch08-dc-circuits/">Chapter 8</a>), App. B complex
+    numbers (§B.2 operations, §B.3 Euler's formula) and §9.3 phasors.</li>
 <li>Documentation and tools:</li>
 <li>GeoGebra Classic (free, runs in the browser): <a href="https://www.geogebra.org/classic">https://www.geogebra.org/classic</a>; manual page
     "Complex Numbers" (<code>abs</code>, <code>arg</code>, <code>conjugate</code>): <a href="https://geogebra.github.io/docs/manual/en/Complex_Numbers/">https://geogebra.github.io/docs/manual/en/Complex_Numbers/</a>.</li>
@@ -2362,9 +2365,31 @@ yet; <a href="../../part-5-computing/ch30-scientific-python/">Chapter 30</a> sta
    <em>(GeoGebra)</em></p>
 <p><strong>Solution:</strong> <a href="solutions/#exercise-5">Exercise 5</a>.</p>
 </li>
+<li>
+<p>After a busbar split, the two halves of a 400 kV substation have phase-to-neutral voltages
+   <span class="arithmatex">\(V_1 = 1.02\angle 0^\circ\)</span> pu and <span class="arithmatex">\(V_2 = 0.97\angle -18^\circ\)</span> pu (base <span class="arithmatex">\(400/\sqrt3\)</span> kV), and the open bus
+   coupler between them sees <span class="arithmatex">\(v_1(t) - v_2(t)\)</span>. (a) Compute the phasor <span class="arithmatex">\(V_1 - V_2\)</span> across the coupler, in per unit
+   and in kV. (b) In a notebook, sample <span class="arithmatex">\(v_1(t) = \sqrt2\,|V_1| \cos(\omega t + \theta_1)\)</span> and
+   <span class="arithmatex">\(v_2(t)\)</span> at 50 Hz over one period, subtract them and compare the RMS value of the difference (the square root of
+   the mean of its squared samples) with (a). (c) With <span class="arithmatex">\(|V_1| = |V_2| = 1\)</span> pu, show that <span class="arithmatex">\(|V_1 - V_2| =
+   2\sin(\Delta\theta/2)\)</span> and tabulate it for <span class="arithmatex">\(\Delta\theta = 10^\circ, 20^\circ, 30^\circ, 60^\circ\)</span> next to the
+   small-angle value <span class="arithmatex">\(\Delta\theta\)</span> in radians. At which angle is the voltage across the breaker as large as the
+   phase voltage itself? (d) ToOp flags an angle difference above <span class="arithmatex">\(20^\circ\)</span> (<code>critical_va_diff_degree</code>,
+   <a href="../../part-3-power-systems/ch20-protection-short-circuit/">Chapter 20</a>). How many kV stand across the
+   open breaker at that limit? <em>(Pen and paper, Jupyter: NumPy, or Octave; GeoGebra for the phasor diagram)</em> See
+   Alexander &amp; Sadiku §9.3, Example 9.6 and §B.2.</p>
+<p><strong>Solution:</strong> <a href="solutions/#exercise-6">Exercise 6</a>.</p>
+</li>
 </ol>
 <p>Further practice: Glover &amp; Sarma problems 8.1–8.2 in Ch. 8, powers and sums of the
 operator <span class="arithmatex">\(a\)</span> (§8.1).</p>
+<p>Further practice: Alexander &amp; Sadiku Examples B.1–B.5 with
+Practice problems B.1–B.5 (rectangular, polar and exponential forms, powers and
+roots, App. B), and Examples 9.3–9.6 with
+Practice problems 9.3–9.6 (from sinusoids to phasors and back, and the sum of two
+sinusoids, §9.3); problems 9.1–9.27 in Ch. 9, answers to the odd ones
+in App. G. The printed answer of Practice problem B.3 c) has two digits transposed: the real part
+is 6.045, not 6.054.</p>
 
 
 

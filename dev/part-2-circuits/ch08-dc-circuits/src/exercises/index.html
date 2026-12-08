@@ -2128,6 +2128,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#exercise-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 7
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercise 7">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2865,6 +2893,107 @@ formula to the quantities of lab step 5. <em>(Code reading)</em></p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-6">Exercise 6 in solutions.md</a></p>
 <p>The function computes <code>imbalance_a = sum(flows[branch_to_a]) - sum(flows[branch_from_a]) + bus_a_injection</code> per timestep. <code>flows</code> are the unsplit branch currents, <code>branch_to_a</code> the branches <span class="arithmatex">\((0, 2)\)</span> and <span class="arithmatex">\((1, 2)\)</span> ending at busbar A, <code>branch_from_a</code> none here, <code>bus_a_injection</code> the 0.5 A kept on A, and <code>imbalance_a</code> the coupler current 0.76608 A: the KCL of lab step 5, in MW and over many timesteps.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="exercise-7">Exercise 7<a class="anchor-link" href="#exercise-7">¶</a></h2><p>Thévenin across an open switch. A network has a ground node 0 and nodes 1–4, joined by the conductances
+<span class="arithmatex">\((0, 1)\)</span> 5 S, <span class="arithmatex">\((1, 2)\)</span> 2 S, <span class="arithmatex">\((1, 3)\)</span> 4 S, <span class="arithmatex">\((2, 4)\)</span> 3 S, <span class="arithmatex">\((3, 4)\)</span> 1 S and <span class="arithmatex">\((0, 4)\)</span> 2 S; 6 A enter at node 1,
+2 A and 3 A leave at nodes 2 and 4, and ground takes the balance. A switch of <span class="arithmatex">\(r = 0.5\ \Omega\)</span> between
+nodes 2 and 3 is open. Branch currents run from the first to the second node of each pair. (a) With
+<code>nodal_solve</code>, compute the open-circuit voltage <span class="arithmatex">\(V_\text{oc} = v_2 - v_3\)</span> and the Thévenin resistance
+<span class="arithmatex">\(R_\text{th}\)</span> between nodes 2 and 3 (a second solve with <span class="arithmatex">\(+1\)</span> A at node 2, <span class="arithmatex">\(-1\)</span> A at node 3 and no other
+source). (b) Predict the current through the switch once it closes; then close it and check. (c) Closing
+the switch is the same as withdrawing that current at node 2 and injecting it at node 3: predict every
+other branch current after closing from the open-case currents and those of the 1 A test solve, by
+superposition, and compare with the closed solve. (d) What current would an ideal coupler (<span class="arithmatex">\(r \to 0\)</span>)
+carry? (e) In the DC power flow, what plays the role of <span class="arithmatex">\(V_\text{oc}\)</span> and of <span class="arithmatex">\(R_\text{th}\)</span>, and which
+ToOp metric of the AC stage watches the first? <em>(Jupyter: NumPy, or Octave; pen and paper for (e))</em></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=26">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-13">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># your answer here</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-13"># your answer here</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="solution">Solution<a class="anchor-link" href="#solution">¶</a></h3><p><a href="../../solutions/#exercise-7">Exercise 7 in solutions.md</a></p>
+<p><span class="arithmatex">\(V_\text{oc} = -0.9233\)</span> V and <span class="arithmatex">\(R_\text{th} = 0.4467\ \Omega\)</span>, so the closed switch carries
+<span class="arithmatex">\(I = V_\text{oc}/(R_\text{th} + r) = -0.9754\)</span> A (0.9754 A from node 3 to node 2), and every branch current
+becomes <span class="arithmatex">\(i_\text{open} - I\, i_\text{test}\)</span>, exactly the closed solve. An ideal coupler would carry 2.067 A. In
+the DC power flow <span class="arithmatex">\(V_\text{oc}\)</span> is the angle difference across the open coupler and <span class="arithmatex">\(R_\text{th}\)</span> the
+reactance between the busbars through the rest of the grid; ToOp's AC stage watches the angle difference
+across open switches.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=28">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div><div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="CodeMirror cm-s-jupyter">
+<div class="zeroclipboard-container">
+<clipboard-copy ,="" aria-label="Copy to Clipboard" for="cell-14">
+<div>
+<span class="notice" hidden="">Copied!</span>
+<svg aria-hidden="true" class="clipboard-copy-icon" data-view-component="true" height="20" version="1.1" viewbox="0 0 16 16" width="20">
+<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 010 1.5h-1.5a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-1.5a.75.75 0 011.5 0v1.5A1.75 1.75 0 019.25 16h-7.5A1.75 1.75 0 010 14.25v-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+<path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0114.25 11h-7.5A1.75 1.75 0 015 9.25v-7.5zm1.75-.25a.25.25 0 00-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 00.25-.25v-7.5a.25.25 0 00-.25-.25h-7.5z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+</clipboard-copy>
+</div>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="c1"># Thevenin pair across the open switch, the closing current, and the branch currents predicted and solved</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">switch_closing</span>
+
+<span class="n">switch_closing</span><span class="o">.</span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+<div class="clipboard-copy-txt" id="cell-14"># Thevenin pair across the open switch, the closing current, and the branch currents predicted and solved
+import switch_closing
+
+switch_closing.main()</div>
+</div>
+</div>
 </div>
 </div>
 </div>

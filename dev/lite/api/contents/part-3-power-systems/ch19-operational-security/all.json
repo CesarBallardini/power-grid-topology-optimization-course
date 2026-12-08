@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-07T13:54:27.321788Z",
+      "created": "2026-12-08T15:46:53.536901Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-07T13:54:27.321788Z",
+      "last_modified": "2026-12-08T15:46:53.536901Z",
       "mimetype": null,
       "name": "src",
       "path": "part-3-power-systems/ch19-operational-security/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-07T13:54:27.319687Z",
+  "created": "2026-12-08T15:46:53.534079Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-07T13:54:27.319687Z",
+  "last_modified": "2026-12-08T15:46:53.534079Z",
   "mimetype": null,
   "name": "ch19-operational-security",
   "path": "part-3-power-systems/ch19-operational-security",
