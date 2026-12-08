@@ -6,7 +6,9 @@ and the MW limit of the lab, Exercise 4), [`three_phase.py`](src/three_phase.py)
 instantaneous power, the relay impedance and the symmetrical components of Exercises 1, 2, 3 and 5),
 [`sym_components.m`](src/sym_components.m) (Exercise 5 in Octave, as the statement asks), and
 [`three_zones.py`](src/three_zones.py) with [`three_zones.m`](src/three_zones.m) (the three voltage zones of
-Exercise 6). Each Python module
+Exercise 6), [`bus_stiffness.py`](src/bus_stiffness.py) with [`bus_stiffness.m`](src/bus_stiffness.m) (a bus
+behind its short-circuit power, Exercise 7), and [`unbalanced_wye.py`](src/unbalanced_wye.py) with
+[`unbalanced_wye.m`](src/unbalanced_wye.m) (the unbalanced load of Exercise 8). Each Python module
 prints every number quoted below when run as a script; the worked examples run live in
 [examples.ipynb](src/examples.ipynb). The GeoGebra steps were not run here: for them the solution gives the
 construction and the values it must show, checked numerically.
@@ -213,6 +215,118 @@ for it, since its branch matrix has the same `TAP` and `BR_X` columns as pandapo
 
 ```octave title="three_zones.m"
 --8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/three_zones.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch10-three-phase-per-unit/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 7
+
+**(a) The Thevenin impedance.** A bolted three-phase fault at the bus short-circuits the Thevenin impedance, so
+the fault current is $1/|z_\text{th}|$ pu and the short-circuit power is $S_k'' = S_{\text{base}}/|z_\text{th}|$.
+Read backwards, $|z_\text{th}| = 100/2\,500 = 0.04$ pu, and with $x = 8r$,
+$r = 0.04/\sqrt{1 + 8^2} = 0.00496$ and $x = 0.03969$ pu. On $Z_{\text{base}} = 110^2/100 = 121\ \Omega$ that is
+$z_\text{th} = 0.600 + j4.803\ \Omega$. One number, the short-circuit power, summarises the whole grid behind the
+bus.
+
+**(b) The load.** With $S = 0.8 + j0.4$ pu the bus voltage solves $V = 1 - z_\text{th}(S/V)^*$, an equation in
+$V$ because a constant-power load draws more current as the voltage falls. Started at $V = 1$, the iteration
+converges to $|V| = 0.9793$ pu at $-1.74^\circ$, a drop of 0.0207 pu. The first iterate already
+gives the classical estimate: with $V \approx 1$, $1 - V \approx z_\text{th} S^* = (rP + xQ) + j(xP - rQ)$, and the
+real part $rP + xQ = 0.0040 + 0.0159 = 0.0198$ pu is the magnitude drop. Two lessons: the reactive term is four
+times the active one, because $X/R = 8$ (on transmission grids voltage follows reactive power), and the
+estimate falls short by 4 % because it ignores the extra current at the lower voltage.
+
+**(c) The capacitor bank.** A Y-connected bank has each capacitor on the phase voltage, so
+$Q = 3\,\omega C_Y (V_{LL}/\sqrt3)^2 = \omega C_Y V_{LL}^2$ and
+
+$$
+C_Y = \frac{Q}{\omega V_{LL}^2} = \frac{40 \times 10^6}{2\pi \cdot 50 \cdot (110 \times 10^3)^2} = 10.52\ \mu\text{F},
+\qquad C_\Delta = \frac{C_Y}{3} = 3.51\ \mu\text{F}
+$$
+
+per phase: in Δ each capacitor sees the line voltage, $\sqrt3$ times larger, and the reactive power goes with
+its square. As a constant susceptance the bank is $b = 40/100 = 0.4$ pu, drawing $jbV$ from the bus, so the
+iteration becomes $V = 1 - z_\text{th}\left[(S/V)^* + jbV\right]$. It converges to $|V| = 0.9954$ pu at
+$-1.83^\circ$, and the bank delivers $b|V|^2 = 0.4 \times 0.9954^2 = 39.63$ Mvar, not its rated 40, because its
+output falls with the square of the voltage. The rise is $0.9954 - 0.9793 = 0.0161$ pu, against
+$Q/S_k'' = 40/2\,500 = 0.016$: with $x \approx |z_\text{th}|$, the rise $x\,\Delta Q$ in per unit is
+$\Delta Q / S_k''$, the rule of thumb of every grid planner.
+
+**(d) The weak bus.** At $S_k'' = 500$ MVA, $z_\text{th} = 0.02481 + j0.19846$ pu $= 3.002 + j24.013\ \Omega$, five
+times larger. The same load pulls the bus to $|V| = 0.8714$ pu at $-9.83^\circ$, a drop of 0.1286 pu, and the
+linear estimate $rP + xQ = 0.0992$ is now 23 % short: at this impedance the load is a sizeable fraction of what
+the bus can deliver, and the nonlinearity shows. With the bank the bus recovers to 0.9590 pu at $-9.48^\circ$;
+the bank delivers 36.79 Mvar and raises the voltage by 0.0876 pu, against $40/500 = 0.08$, 5.4 times the rise on
+the strong bus (`bus_stiffness.main`).
+
+Splitting a station into two halves leaves each half with only the lines and transformers connected to it, so
+each half has a larger Thevenin impedance and a smaller $S_k''$ than the joined bus. Switching the same bank or
+the same load on one half then moves its voltage by about $Q/S_k''$ of that half, several times more than
+before. A DC power flow does not see this at all: it has no voltage magnitudes. ToOp's AC validation does
+([Chapter 19](../../part-3-power-systems/ch19-operational-security/index.md)): it can count voltage jumps above
+5 %, and the bank's 0.0876 pu on the weak bus would be one, while its 0.0161 pu on the strong bus would not. The
+same short-circuit power is what
+[Chapter 20](../../part-3-power-systems/ch20-protection-short-circuit/index.md) computes for protection: a weak
+bus is also one with low fault currents.
+
+```python title="bus_stiffness.py"
+--8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/bus_stiffness.py"
+```
+
+```octave title="bus_stiffness.m"
+--8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/bus_stiffness.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch10-three-phase-per-unit/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 8
+
+**(a) The star point.** Without a neutral wire the star point N of the load is a node of its own, and Kirchhoff's
+current law there gives one equation, $\sum_k (V_k - V_N) Y_k = 0$, so $V_N = \sum_k V_k Y_k / \sum_k Y_k$. Here
+$Y_a = Y_b = Y$ and $Y_c = Y/2$, all at the same angle, and $V_a + V_b = -V_c$, so
+
+$$
+V_N = \frac{Y (V_a + V_b) + \tfrac12 Y V_c}{\tfrac52 Y} = \frac{-\tfrac12 V_c}{\tfrac52} = -\frac{V_c}{5}
+= -\frac{230.94\angle 120^\circ}{5} = 46.19\angle -60^\circ\ \text{V}.
+$$
+
+The impedances' common angle cancels: only their ratios move the star point, and it moves away from the phase
+with the larger impedance.
+
+**(b) Currents, voltages and power.** Each phase of the load sees $V_k - V_N$: 211.7 V on phases $a$ and $b$
+and $|V_c + V_c/5| = 1.2 \times 230.94 = 277.1$ V on phase $c$, 20 % above its rated phase voltage. The line
+currents $I_k = (V_k - V_N)/Z_k$ are $I_a = 10.58\angle -25.98^\circ$, $I_b = 10.58\angle -167.76^\circ$ and
+$I_c = 6.93\angle 83.13^\circ$ A, and they add to zero. The total complex power is
+$S = \sum_k (V_k - V_N) I_k^* = 5.12 + j3.84$ kVA, $|S| = 6.40$ kVA, at power factor 0.8 since every phase has
+the same angle.
+
+**(c) Sequence components.** With $I_{012} = A^{-1} I_{abc}$ as in Exercise 5: $I_0 = 0$, $|I_1| = 9.24$ A and
+$|I_2| = 2.31$ A, a ratio $|I_2|/|I_1| = 0.25$. The zero sequence is $\tfrac13(I_a + I_b + I_c)$, and on three
+wires the currents must add to zero, so an unbalanced load without neutral can only produce a negative
+sequence. It is the negative-sequence current that heats rotating machines and that protection relays watch
+for.
+
+**(d) With the neutral.** Now $V_N = 0$ and each phase sees its own 230.94 V: $|I_a| = |I_b| = 11.55$ A and
+$|I_c| = 5.77$ A, and the neutral carries $I_a + I_b + I_c$, of magnitude 5.77 A (at $-96.87^\circ$). The power
+rises to $5.33 + j4.00$ kVA, $|S| = 6.67$ kVA: phases $a$ and $b$ get their full voltage back, phase $c$ loses
+the overvoltage. The neutral wire holds the phase voltages at the source's; without it the load decides them.
+
+**(e) The balanced model.** A balanced load drawing $|S| = 6.40$ kVA at 400 V draws
+$6\,400/(\sqrt3 \times 400) = 9.24$ A in every line, 12.7 % below the 10.58 A that phases $a$ and $b$ actually
+carry. The 9.24 A is no coincidence: it is $|I_1|$. With a balanced source only the positive sequence of the
+current exchanges power with it ($S = 3 V_1 I_1^*$, since $V_0 = V_2 = 0$), so a balanced per-phase model of the
+same power reproduces the positive sequence and nothing else; with the neutral it gives 9.62 A, again
+$|I_1|$ (`unbalanced_wye.main`). ToOp's power flows, DC or AC, are positive-sequence models of this kind, and so
+are the grid models they read: they assume the transmission grid is balanced, which it nearly is, because
+loads are aggregated over many customers and phases. The negative sequence and the worst phase current are
+left to the distribution grid and to protection.
+
+```python title="unbalanced_wye.py"
+--8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/unbalanced_wye.py"
+```
+
+```octave title="unbalanced_wye.m"
+--8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/unbalanced_wye.m"
 ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch10-three-phase-per-unit/src){ target="_blank" } to see or download all the files of this chapter.

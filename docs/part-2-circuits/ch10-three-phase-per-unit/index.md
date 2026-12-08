@@ -45,6 +45,10 @@
 - Textbooks:
   - The three-phase chapter of any [Chapter 8](../ch08-dc-circuits/index.md) circuit book; Chapman
     ([Chapter 11](../ch11-transformers-psts-hvdc/index.md)) Ch. 2 for per-unit transformer models.
+  - Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and access in
+    [Chapter 8](../ch08-dc-circuits/index.md)): [Ch. 12](book:as/12), [§12.2–12.6](book:as/12.2)
+    balanced Y and Δ connections, [§12.7](book:as/12.7) power in a balanced system and, at awareness
+    level, [§12.8](book:as/12.8) unbalanced systems.
   - Glover & Sarma, *Sistemas de potencia: análisis y diseño* (ES, 3rd ed.; editions and access in
     [Chapter 14](../../part-3-power-systems/ch14-component-models/index.md)): [§2.5–2.7](book:ps/2.5) balanced
     three-phase circuits and their power, [§3.3](book:ps/3.3) the per-unit system, [§3.5](book:ps/3.5)
@@ -153,8 +157,53 @@ All statements, each followed by its runnable solution, are also in [exercises.i
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).
 
+7. Voltage stiffness from the short-circuit power, and a capacitor bank. A 110 kV bus is fed by a grid whose
+   Thevenin equivalent is a 1.0 pu source behind the impedance given by the short-circuit power
+   $S_k'' = 2\,500$ MVA and $X/R = 8$. Use a 100 MVA base.
+   (a) Compute the Thevenin impedance in per unit and in ohms.
+   (b) A balanced constant-power load of 80 MW + 40 Mvar connects. Find the bus voltage magnitude and angle by
+   iterating $V = 1 - z_\text{th}(S/V)^*$, and compare the drop with $rP + xQ$ in per unit.
+   (c) Add a three-phase capacitor bank rated 40 Mvar at 110 kV, 50 Hz. Compute its capacitance per phase
+   connected in Y and in Δ, the new bus voltage (model the bank as a constant susceptance) and the Mvar it
+   actually delivers.
+   (d) Repeat (b)–(c) for a weak bus with $S_k'' = 500$ MVA and compare the voltage rise with $Q/S_k''$. When
+   a station is split into two halves, what happens to $S_k''$ at each half, and to the voltage change that
+   switching the same bank causes there?
+   *(Pen and paper, then Jupyter: NumPy or Octave)* See Alexander & Sadiku [§12.7](book:as/12.7),
+   [§11.8](book:as/11.8) and [§10.6](book:as/10.6).
+
+    **Solution:** [Exercise 7](solutions.md#exercise-7).
+
+8. An unbalanced load on three wires. A Y-connected load without a neutral wire,
+   $Z_a = Z_b = 20\angle 36.87^\circ\ \Omega$ and $Z_c = 40\angle 36.87^\circ\ \Omega$, is supplied by a balanced
+   400 V (line-to-line), positive-sequence source; take the phase voltage of phase $a$ at $0^\circ$.
+   (a) Compute the voltage of the load's star point with respect to the source neutral (nodal analysis with one
+   unknown).
+   (b) Compute the three line currents, the voltage across each phase of the load and the total complex power.
+   (c) Decompose the line currents into symmetrical components (as in Exercise 5) and give $|I_2|/|I_1|$.
+   (d) Connect the neutral and repeat (b); compute the neutral current.
+   (e) A balanced per-phase model draws the total complex power of (b). What line current does it give, and by
+   how much does it underestimate the largest line current? What does this say about a positive-sequence power
+   flow such as ToOp's?
+   *(Pen and paper, then Jupyter: NumPy or Octave)* See Alexander & Sadiku [§12.8](book:as/12.8) and
+   [Example 12.9](book:as/ex12.9).
+
+    **Solution:** [Exercise 8](solutions.md#exercise-8).
+
 Further practice: Glover & Sarma [Examples 3.3–3.5](book:ps/ex3.3) and
 [Example 3.8](book:ps/ex3.8) (per unit across transformer zones), problems 5.1 and 5.8 in
 [Ch. 5](book:ps/5) (a short line, per phase), and, at awareness level,
 [Examples 8.1–8.3](book:ps/ex8.1) with problems 8.1–8.4 and 8.6 in [Ch. 8](book:ps/8)
 (sequence components).
+
+Further practice: Alexander & Sadiku [Examples 12.1–12.8](book:as/ex12.1) with their practice
+problems (balanced sources; Y–Y, Y–Δ, Δ–Δ and Δ–Y connections; three-phase power and a capacitor
+bank for power-factor correction, [§12.2–12.7](book:as/12.2)) and problems 12.1–12.50 in
+[Ch. 12](book:as/12), answers to the odd ones in [App. G](book:as/G); at awareness level,
+[Examples 12.9–12.10](book:as/ex12.9) and problems 12.51–12.57 (unbalanced systems,
+[§12.8](book:as/12.8)). Several printed answers of this chapter are wrong: Example 12.5 and
+Practice problems 12.2, 12.3 and 12.5 give one current angle with the wrong sign (they are 178°,
+111.34°, 150° and 173.66°), Practice problem 12.4 gives 281.5 V for 281.0 V, and Example 12.8 has
+an addition slip in $I_a$ (204.472 for 204.476 mA) and prints the formula for $C$ without the
+square of the voltage; Practice problem 12.8 rounds 15.76 kvar to 15.7, and Example 12.10 computes
+its powers from rounded currents (off by a few units in the last digits).

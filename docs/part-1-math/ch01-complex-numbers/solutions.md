@@ -2,11 +2,12 @@
 
 Solutions of the Lab and the Exercises of [Chapter 1](index.md). Try each task before reading its solution. The
 code is in the chapter's `src` folder: [`phasor_power.py`](src/phasor_power.py) and
-[`phasor_power.m`](src/phasor_power.m) (the worked example), [`complex_plane.py`](src/complex_plane.py) (every
-numeric check below, plain `cmath`), [`three_loads.m`](src/three_loads.m) (Lab step 4 in Octave) and
-[`tap_phase_shift.m`](src/tap_phase_shift.m) (Exercise 4 in Octave). `python complex_plane.py` prints every
-number quoted here; the Octave files carry their own `%!test` blocks and were run with Octave 11.3. The GeoGebra
-steps were not run here: they are given as the construction plus the values the screen must show, and the same
+[`phasor_power.m`](src/phasor_power.m) (the worked example), [`complex_plane.py`](src/complex_plane.py) (the
+numeric checks of the Lab and of Exercises 1–5, plain `cmath`), [`three_loads.m`](src/three_loads.m) (Lab step 4
+in Octave), [`tap_phase_shift.m`](src/tap_phase_shift.m) (Exercise 4 in Octave), and
+[`coupler_voltage.py`](src/coupler_voltage.py) with [`coupler_voltage.m`](src/coupler_voltage.m) (Exercise 6, with
+NumPy). `python complex_plane.py` and `python coupler_voltage.py` print every number quoted here; the Octave files
+carry their own `%!test` blocks and were run with Octave 11.3. The GeoGebra steps were not run here: they are given as the construction plus the values the screen must show, and the same
 values are computed by the code.
 
 ## Lab
@@ -129,3 +130,66 @@ $f = \omega / 2\pi$ (in a 50 Hz grid, $\omega = 100\pi$ rad/s). Scaling $u$ by a
 an angle $\theta$ gives $|V| \cos(\omega t + \theta)$, which is how [Chapter 9](../../part-2-circuits/ch09-ac-steady-state/index.md)
 turns every sinusoidal voltage into the fixed phasor $|V| e^{j\theta}$ and drops the common rotation
 $e^{j\omega t}$.
+
+## Exercise 6
+
+**(a) The phasor across the coupler.** Both halves run at the same frequency, so the difference of the two
+sinusoids is again a sinusoid of that frequency, and its phasor is the difference of the phasors. In rectangular
+form, $V_2 = 0.97(\cos 18^\circ - j \sin 18^\circ) = 0.92252 - j0.29975$ pu, and
+
+$$
+V_1 - V_2 = 1.02 - (0.92252 - j0.29975) = 0.09748 + j0.29975 = 0.3152\angle 71.99^\circ\ \text{pu},
+$$
+
+the argument from $\operatorname{atan2}(0.29975,\ 0.09748)$, first quadrant. On the phase-to-neutral base
+$400/\sqrt 3 = 230.94$ kV, the open coupler holds $0.3152 \times 230.94 = 72.79$ kV. In a GeoGebra phasor diagram,
+$V_1 - V_2$ is the arrow from the tip of $V_2$ to the tip of $V_1$: short, because the two voltages nearly
+coincide, and almost perpendicular to them, because the angle step contributes more than the magnitude step.
+
+**(b) The sampled waveforms.** With phasor magnitudes taken as RMS values, $v_k(t) = \sqrt 2\,|V_k| \cos(\omega t +
+\theta_k) = \operatorname{Re}\{\sqrt 2\, V_k e^{j\omega t}\}$. Taking the real part is linear, so $v_1(t) - v_2(t) =
+\operatorname{Re}\{\sqrt 2\,(V_1 - V_2) e^{j\omega t}\}$, a sinusoid of RMS value $|V_1 - V_2|$.
+`coupler_voltage.sampled_rms_difference` samples both waveforms 1000 times over one 20 ms period, subtracts them and
+takes the square root of the mean of the squares: 0.3152 pu, the same as (a) within $10^{-12}$ pu. Equally spaced
+samples over a whole period average $\cos^2$ to exactly $\tfrac12$, so the sampled RMS has no discretization error
+here; only rounding is left.
+
+**(c) Equal magnitudes.** With $|V_1| = |V_2| = 1$ and $V_2$ lagging by $\Delta\theta$, factor out half the angle:
+
+$$
+|V_1 - V_2| = |1 - e^{-j\Delta\theta}| = |e^{-j\Delta\theta/2}|\,\left|e^{j\Delta\theta/2} - e^{-j\Delta\theta/2}\right|
+= \left|2j \sin\tfrac{\Delta\theta}{2}\right| = 2\sin\frac{\Delta\theta}{2},
+$$
+
+since $|e^{-j\Delta\theta/2}| = 1$ and $e^{jx} - e^{-jx} = 2j\sin x$ (Euler's formula). Geometrically,
+$|V_1 - V_2|$ is the chord between two points of the unit circle $\Delta\theta$ apart, while $\Delta\theta$ in
+radians is the arc between them:
+
+| $\Delta\theta$ | $2\sin(\Delta\theta/2)$ (pu) | $\Delta\theta$ (rad) |
+|---|---|---|
+| $10^\circ$ | 0.1743 | 0.1745 |
+| $20^\circ$ | 0.3473 | 0.3491 |
+| $30^\circ$ | 0.5176 | 0.5236 |
+| $60^\circ$ | 1.0000 | 1.0472 |
+
+The chord is always a little shorter than the arc ($\sin x < x$), and the small-angle value is good to half a
+percent at $20^\circ$. The code also computes $|1 - e^{-j\Delta\theta}|$ directly and gets the same four values.
+The voltage across the breaker equals the phase voltage, 1 pu, when $2\sin(\Delta\theta/2) = 1$, that is
+$\Delta\theta/2 = 30^\circ$: at $\Delta\theta = 60^\circ$ (60.00° from `gap_angle_deg(1.0)`), where $0$, $V_1$
+and $V_2$ form an equilateral triangle.
+
+**(d) At ToOp's limit.** At $\Delta\theta = 20^\circ$ the gap is 0.3473 pu: $0.3473 \times 230.94 = 80.2$ kV
+phase to neutral, or $0.3473 \times 400 = 138.9$ kV in line-to-line terms. Closing the coupler would apply a step
+of about a third of the phase voltage across the network between the two halves, which is why a synchro-check
+([Chapter 20](../../part-3-power-systems/ch20-protection-short-circuit/index.md)) blocks the closing above such an
+angle.
+
+```python title="coupler_voltage.py"
+--8<-- "docs/part-1-math/ch01-complex-numbers/src/coupler_voltage.py"
+```
+
+```octave title="coupler_voltage.m"
+--8<-- "docs/part-1-math/ch01-complex-numbers/src/coupler_voltage.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-1-math/ch01-complex-numbers/src){ target="_blank" } to see or download all the files of this chapter.

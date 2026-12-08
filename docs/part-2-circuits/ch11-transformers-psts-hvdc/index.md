@@ -85,6 +85,11 @@
     three-phase connections and phase shifts, [§3.6](book:ps/3.6) three-winding transformers,
     [§3.7](book:ps/3.7) autotransformers and [§3.8](book:ps/3.8) off-nominal turns ratios, with
     voltage-regulating and phase-angle-regulating transformers ([Example 3.13](book:ps/ex3.13)).
+  - Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and access in
+    [Chapter 8](../ch08-dc-circuits/index.md)), [Ch. 13](book:as/13), transformers from the circuit
+    side: [§13.2](book:as/13.2) mutual inductance, [§13.4](book:as/13.4) linear transformers and
+    their T and Π equivalents, [§13.5](book:as/13.5) ideal transformers, [§13.6](book:as/13.6)
+    ideal autotransformers and [§13.7](book:as/13.7) three-phase transformers.
 - Documentation and tools: GeoGebra Classic <https://www.geogebra.org/classic>; NumPy `numpy.linalg`
   <https://numpy.org/doc/stable/reference/routines.linalg.html>.
 
@@ -207,7 +212,44 @@ All statements, each followed by its runnable solution, are also in [exercises.i
 
     **Solution:** [Exercise 8](solutions.md#exercise-8).
 
+9. A single-phase 100 kVA, 10 kV/400 V, 50 Hz transformer with negligible winding resistance is two coupled
+   coils with $L_1 = 320$ H, $L_2 = 0.512$ H and $M = 12.797$ H. (a) Compute the coupling coefficient $k$ and
+   $\sqrt{L_1/L_2}$. (b) With the turns ratio $a = 25$, build the T equivalent referred to the 10 kV side: the
+   leakage inductances $L_1 - aM$ and $a^2 L_2 - aM$ and the magnetizing inductance $aM$, with their reactances.
+   (c) Compute the reactance seen from the 10 kV side with the 400 V side short-circuited,
+   $\omega(L_1 - M^2/L_2)$, in ohms and in per unit on the transformer's rating, and the no-load current at
+   10 kV in percent of rated current. (d) Load the 400 V side with 1.6 Ω (rated power at rated voltage) and
+   apply 10 kV. Solve the two mesh equations of the coupled coils for $I_1$, $I_2$ and $V_2$, and compare them
+   with an ideal transformer (Exercise 1) and with a model that keeps only the series reactance of (c), all
+   that the DC model keeps (Exercise 2). See Alexander & Sadiku [§13.4](book:as/13.4),
+   [Example 13.5](book:as/ex13.5) and [§13.5](book:as/13.5). *(Pen and paper, then Jupyter: NumPy, or Octave)*
+
+    **Solution:** [Exercise 9](solutions.md#exercise-9).
+
+10. The windings of a three-phase two-winding transformer, 180/220 kV with $x = 0.12$ pu on its own 225 MVA
+    rating, are reconnected in series as a 400/220 kV autotransformer. (a) Compute the autotransformer's rating
+    with every winding at its rated current, and the currents at the 400 kV and 220 kV terminals and in the
+    common winding. (b) How much of the rated power passes by conduction and how much by induction?
+    (c) Compute the short-circuit reactance seen from the 400 kV terminal with the 220 kV terminal
+    short-circuited, in ohms, in per unit on the autotransformer's rating and on 100 MVA, and compare it with
+    a 500 MVA two-winding 400/220 kV transformer with $x = 0.12$ pu. (d) That transformer and the
+    autotransformer run in parallel between a 400 kV and a 220 kV bus and carry 600 MW together. How does the
+    DC model share the flow, and at what total does the first of them reach its 500 MVA rating (unity power
+    factor)? See Alexander & Sadiku [§13.6](book:as/13.6), [Example 13.10](book:as/ex13.10) (its figure labels
+    the secondary current 4.2 A where the text uses 4 A) and [§13.7](book:as/13.7). *(Pen and paper)*
+
+    **Solution:** [Exercise 10](solutions.md#exercise-10).
+
 Further practice: Glover & Sarma [Examples 3.1–3.2](book:ps/ex3.1),
 [Example 3.6](book:ps/ex3.6) and [Examples 3.9–3.13](book:ps/ex3.9): ideal and practical
 transformers, the Δ–Y phase shift, three-winding transformers, autotransformers, and
 voltage-regulating and phase-shifting transformers.
+
+Further practice: Alexander & Sadiku [Examples 13.4–13.12](book:as/ex13.4) with their practice
+problems (linear transformers and reflected impedance, T and Π equivalents of coupled coils, ideal
+transformers, ideal autotransformers and three-phase transformer connections,
+[§13.4–13.7](book:as/13.4)) and problems 13.29–13.77 in [Ch. 13](book:as/13), answers to the odd
+ones in [App. G](book:as/G); [Example 13.17](book:as/ex13.17), a distribution transformer feeding a household.
+Example 13.9 prints three of its equations with sign errors although its results are right;
+Example 13.12 prints the phase current of the secondary delta as 58.39 A (it is 58.33 A);
+Practice problem 13.4 rounds 1.1656 A to 1.165 A.

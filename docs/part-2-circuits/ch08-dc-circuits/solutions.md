@@ -3,8 +3,9 @@
 Solutions of the Lab and the Exercises of [Chapter 8](index.md). Try each task before reading its solution.
 The code is in the chapter's `src` folder: [`nodal.py`](src/nodal.py) (the nodal solver and the lab network;
 `python nodal.py` prints every number of the Lab answers and of Exercises 4 and 5), [`wheatstone.py`](src/wheatstone.py)
-(`python wheatstone.py` prints those of Exercises 1 and 3) and [`mesh_nodal.m`](src/mesh_nodal.m) (Exercise 2,
-Octave). The notebooks [`examples.ipynb`](src/examples.ipynb), [`lab.ipynb`](src/lab.ipynb) and
+(`python wheatstone.py` prints those of Exercises 1 and 3), [`mesh_nodal.m`](src/mesh_nodal.m) (Exercise 2,
+Octave) and [`switch_closing.py`](src/switch_closing.py) with [`switch_closing.m`](src/switch_closing.m)
+(Exercise 7). The notebooks [`examples.ipynb`](src/examples.ipynb), [`lab.ipynb`](src/lab.ipynb) and
 [`exercises.ipynb`](src/exercises.ipynb) import these modules. The ToOp function of Exercise 6 was read at
 commit `ba1874e`.
 
@@ -210,3 +211,64 @@ power (MW) where the lab works in amperes, and over many timesteps at once (the 
 formula is the KCL of lab step 5 and nothing more: with the flows of the unsplit grid it is exact for a closed
 ideal coupler ([Exercise 5](#exercise-5)), and [Chapter 18](../../part-3-power-systems/ch18-sensitivity-factors-2/index.md)
 shows how this one number then updates every other flow.
+
+## Exercise 7
+
+Branches in order $(0, 1)$, $(1, 2)$, $(1, 3)$, $(2, 4)$, $(3, 4)$, $(0, 4)$; the injection vector is
+$(-1, 6, -2, 0, -3)$ A, ground taking the 1 A balance. `switch_closing.py` prints every number below.
+
+(a) **Two solves.** With the switch open, `nodal_solve` gives $v_1, \dots, v_4 = 0.5167, -0.6683, 0.2550,
+-0.7917$ V and the branch currents $-2.5833, 2.3700, 1.0467, 0.3700, 1.0467, 1.5833$ A. The open-circuit
+voltage is $V_\text{oc} = v_2 - v_3 = -0.9233$ V: node 3 sits higher than node 2. The test solve, $+1$ A at
+node 2 and $-1$ A at node 3 with no other source, gives $R_\text{th} = v_2 - v_3 = 0.4467\ \Omega$ and the
+branch currents per ampere sent from node 2 to node 3 through the network, $0.1667, -0.5400, 0.7067, 0.4600,
+-0.2933, -0.1667$ A. Neither node is ground, so both numbers are voltage differences, not node voltages;
+the lab's `thevenin_resistance`, which grounds node 3 instead, returns the
+same $0.4467\ \Omega$ to $10^{-12}$ (the currents and the voltage differences do not depend on the choice of
+ground, [Exercise 4](#exercise-4)).
+
+(b) **The closing current.** Seen from the switch, the network is a source $V_\text{oc}$ behind
+$R_\text{th}$; closing the switch puts $r$ in series, so
+
+$$
+I = \frac{V_\text{oc}}{R_\text{th} + r} = \frac{-0.9233}{0.4467 + 0.5} = -0.9754\ \text{A},
+$$
+
+that is $0.9754$ A from node 3 to node 2. Adding the branch $(2, 3)$ with $1/r = 2$ S and solving again gives
+the same $-0.9754$ A to $10^{-12}$.
+
+(c) **Compensation.** The closed switch carries $I$ from node 2 to node 3, so for the rest of the network it
+withdraws $I$ at node 2 and injects it at node 3: an extra injection of $-I$ times the test pattern. By
+superposition every branch current becomes $i_\text{open} - I\, i_\text{test}$: $-2.4208$, $1.8433$,
+$1.7359$, $0.8187$, $0.7606$, $1.4208$ A for $(0, 1)$ … $(0, 4)$, equal to the closed solve to
+$4.4\cdot10^{-16}$ A. For example, branch $(1, 3)$ goes from $1.0467$ A to $1.0467 + 0.9754 \cdot 0.7067 =
+1.7359$ A. One open solve, one test solve and a scalar division predict the whole closed network; this is the
+same superposition that [Chapter 17](../../part-3-power-systems/ch17-sensitivity-factors-1/index.md) runs in
+reverse to predict what happens when a branch opens (LODFs), and that
+[Chapter 18](../../part-3-power-systems/ch18-sensitivity-factors-2/index.md) uses for busbar couplers.
+
+(d) **Ideal coupler.** With $r \to 0$, $I = V_\text{oc}/R_\text{th} = -2.0672$ A, that is $2.067$ A from
+node 3 to node 2; `closed_solve(1e-9)` reproduces it to $10^{-6}$. This is the short-circuit (Norton)
+current between the two nodes: the more strongly the rest of the network ties them (small $R_\text{th}$), the
+larger the current a given standing voltage drives once they are joined.
+
+(e) **In the DC power flow** ([Chapter 16](../../part-3-power-systems/ch16-dc-power-flow/index.md)) voltages
+become voltage angles, conductances become susceptances and currents become active power. $V_\text{oc}$ is
+the voltage-angle difference across the open coupler (or open line) between the two busbars, and
+$R_\text{th}$ is the reactance between them through the rest of the grid, the effective reactance of
+[Chapter 3](../../part-1-math/ch03-graph-theory/index.md); $I$ is the power that flows through the coupler
+once it is closed again. In ToOp's AC stage the first quantity is watched directly: the voltage-angle
+difference across open retained switches and across the ends of outaged branches (`max_va_diff_n_1`,
+`critical_va_diff_count_n_1`, with the threshold `critical_va_diff_degree`), a proxy for the synchro-check
+before reclosing ([Chapter 20](../../part-3-power-systems/ch20-protection-short-circuit/index.md)). A large
+standing angle across a small Thévenin reactance means a large flow surge when the switch closes.
+
+```python title="switch_closing.py: thevenin_across"
+--8<-- "docs/part-2-circuits/ch08-dc-circuits/src/switch_closing.py:thevenin_across"
+```
+
+```octave title="switch_closing.m"
+--8<-- "docs/part-2-circuits/ch08-dc-circuits/src/switch_closing.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch08-dc-circuits/src){ target="_blank" } to see or download all the files of this chapter.

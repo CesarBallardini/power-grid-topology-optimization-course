@@ -45,6 +45,11 @@
   access).
 - Textbooks:
   - The sinusoidal steady-state and AC power chapters of the circuit books in [Chapter 8](../ch08-dc-circuits/index.md).
+  - Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and access in
+    [Chapter 8](../ch08-dc-circuits/index.md)): [Ch. 9](book:as/9) sinusoids and phasors,
+    [Ch. 10](book:as/10) sinusoidal steady-state analysis, [Ch. 11](book:as/11) AC power
+    ([§11.6](book:as/11.6) complex power, [§11.7](book:as/11.7) its conservation,
+    [§11.8](book:as/11.8) power-factor correction).
   - Glover & Sarma, *Sistemas de potencia: análisis y diseño* (ES, 3rd ed.; editions and access in
     [Chapter 14](../../part-3-power-systems/ch14-component-models/index.md)), [Ch. 2](book:ps/2):
     [§2.1](book:ps/2.1) phasors, [§2.2](book:ps/2.2) instantaneous power, [§2.3](book:ps/2.3) complex power,
@@ -129,6 +134,44 @@ All statements, each followed by its runnable solution, are also in [exercises.i
    limit overestimate the admissible active power? *(Pen and paper)* *Answer:* about 5.3%.
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).
+
+7. A single-phase 11 kV, 50 Hz feeder with $Z = 1.5 + j3\ \Omega$ supplies a 1.2 MW load whose voltage is held at
+   11 kV. (a) For power factors 0.70, 0.85, 0.95 and 1.0 lagging, compute the load's $Q$, the current, the active
+   and reactive losses in the feeder, the sending-end voltage magnitude and the sending-end complex power $S_s$,
+   and check each time that $S_s = S_\text{load} + |I|^2 Z$. (b) Show that at fixed $P$ the losses scale as
+   $1/\text{pf}^2$, and check it on your results. (c) Compare the drop $|V_s| - |V_r|$ with the approximation
+   $(RP + XQ)/V_r$. (d) Size the capacitor at the load end that raises the power factor from 0.70 to 0.95, and
+   give the losses it saves. *(Pen and paper, then Jupyter: NumPy + pandas, or Octave)* See Alexander & Sadiku
+   [§11.6](book:as/11.6), [§11.7](book:as/11.7), [Example 11.13](book:as/ex11.13) and [§11.8](book:as/11.8).
+
+    **Solution:** [Exercise 7](solutions.md#exercise-7).
+
+8. Two sources, $E_1 = 230\angle 0^\circ$ V behind $Z_1 = 0.5 + j2\ \Omega$ and $E_2 = 225\angle -10^\circ$ V
+   behind $Z_2 = 0.8 + j2.5\ \Omega$, feed a common node loaded by $Z_L = 10 + j4\ \Omega$. (a) Compute the load
+   current with each source alone and with both, and check superposition. (b) Compute the load's average power
+   with each source alone, add the two, and compare with the power when both sources act; find the missing term.
+   (c) Compute the current through $Z_1$ with each source alone and with both, and compare its magnitude with the
+   sum of the partial magnitudes. Why can a current limit not be checked on partial flows? (d) Now let $E_2$ run
+   at 150 Hz (same magnitude, every reactance three times larger for it): compute the load power from each
+   source, and check by sampling $i_L(t)$ over 20 ms that the powers now add. *(Pen and paper for (a)–(b), then
+   Jupyter: NumPy, or Octave)* See Alexander & Sadiku [§10.4](book:as/10.4), [Example 10.5](book:as/ex10.5) and
+   [§11.2](book:as/11.2).
+
+    **Solution:** [Exercise 8](solutions.md#exercise-8).
+
+Further practice: Alexander & Sadiku [Examples 9.8–9.12](book:as/ex9.8) (phasor relations of R, L
+and C, impedance and admittance and their combinations, [§9.4–9.7](book:as/9.4));
+[Examples 10.1–10.10](book:as/ex10.1) (nodal and mesh analysis, superposition, source
+transformation, Thevenin and Norton with phasors, [§10.2–10.6](book:as/10.2));
+[Examples 11.1–11.15](book:as/ex11.1) (instantaneous and average power, maximum average power
+transfer, RMS values, power factor, complex power, its conservation and power-factor correction,
+[§11.2–11.8](book:as/11.2)); each with its practice problem; problems 9.35–9.73 in
+[Ch. 9](book:as/9), 10.1–10.68 in [Ch. 10](book:as/10) and 11.1–11.75 in [Ch. 11](book:as/11),
+answers to the odd ones in [App. G](book:as/G); optionally [Examples 11.17–11.18](book:as/ex11.17), electricity
+bills with a demand charge and a power-factor penalty. Example 10.6 prints the phase of $v_3$ as
+$-80^\circ$ (it is $-77.9^\circ$, so $v_o$ leads by $12^\circ$, not $10^\circ$); Examples 9.12,
+10.1, 10.4, 11.1 and 11.14 and Practice problems 10.1, 10.2, 10.6, 10.9, 11.6 and 11.14 differ
+from the exact values in the last printed digit.
 
 Further reading: Glover & Sarma [§6.7](book:ps/6.7) applies this chapter's $P$–$\delta$ and
 $Q$–$|V|$ relations to a generator behind its reactance: the prime mover sets $P$, the

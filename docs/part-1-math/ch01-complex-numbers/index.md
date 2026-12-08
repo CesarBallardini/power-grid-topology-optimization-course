@@ -56,6 +56,9 @@
   - Spiegel, *Schaum's Outline of Complex Variables*, Ch. 1. 1964 **BORROW**
     [`schaumsoutlineof0000spie_b4h6`](https://archive.org/details/schaumsoutlineof0000spie_b4h6).
     ES: *Variable compleja* (Schaum, McGraw-Hill).
+  - Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and access in
+    [Chapter 8](../../part-2-circuits/ch08-dc-circuits/index.md)), [App. B](book:as/B) complex
+    numbers ([§B.2](book:as/B.2) operations, [§B.3](book:as/B.3) Euler's formula) and [§9.3](book:as/9.3) phasors.
 - Documentation and tools:
   - GeoGebra Classic (free, runs in the browser): <https://www.geogebra.org/classic>; manual page
     "Complex Numbers" (`abs`, `arg`, `conjugate`): <https://geogebra.github.io/docs/manual/en/Complex_Numbers/>.
@@ -169,5 +172,28 @@ All statements, each followed by its runnable solution, are also in [exercises.i
 
     **Solution:** [Exercise 5](solutions.md#exercise-5).
 
+6. After a busbar split, the two halves of a 400 kV substation have phase-to-neutral voltages
+   $V_1 = 1.02\angle 0^\circ$ pu and $V_2 = 0.97\angle -18^\circ$ pu (base $400/\sqrt3$ kV), and the open bus
+   coupler between them sees $v_1(t) - v_2(t)$. (a) Compute the phasor $V_1 - V_2$ across the coupler, in per unit
+   and in kV. (b) In a notebook, sample $v_1(t) = \sqrt2\,|V_1| \cos(\omega t + \theta_1)$ and
+   $v_2(t)$ at 50 Hz over one period, subtract them and compare the RMS value of the difference (the square root of
+   the mean of its squared samples) with (a). (c) With $|V_1| = |V_2| = 1$ pu, show that $|V_1 - V_2| =
+   2\sin(\Delta\theta/2)$ and tabulate it for $\Delta\theta = 10^\circ, 20^\circ, 30^\circ, 60^\circ$ next to the
+   small-angle value $\Delta\theta$ in radians. At which angle is the voltage across the breaker as large as the
+   phase voltage itself? (d) ToOp flags an angle difference above $20^\circ$ (`critical_va_diff_degree`,
+   [Chapter 20](../../part-3-power-systems/ch20-protection-short-circuit/index.md)). How many kV stand across the
+   open breaker at that limit? *(Pen and paper, Jupyter: NumPy, or Octave; GeoGebra for the phasor diagram)* See
+   Alexander & Sadiku [§9.3](book:as/9.3), [Example 9.6](book:as/ex9.6) and [§B.2](book:as/B.2).
+
+    **Solution:** [Exercise 6](solutions.md#exercise-6).
+
 Further practice: Glover & Sarma problems 8.1–8.2 in [Ch. 8](book:ps/8), powers and sums of the
 operator $a$ ([§8.1](book:ps/8.1)).
+
+Further practice: Alexander & Sadiku [Examples B.1–B.5](book:as/exB.1) with
+[Practice problems B.1–B.5](book:as/ppB.1) (rectangular, polar and exponential forms, powers and
+roots, [App. B](book:as/B)), and [Examples 9.3–9.6](book:as/ex9.3) with
+[Practice problems 9.3–9.6](book:as/pp9.3) (from sinusoids to phasors and back, and the sum of two
+sinusoids, [§9.3](book:as/9.3)); problems 9.1–9.27 in [Ch. 9](book:as/9), answers to the odd ones
+in [App. G](book:as/G). The printed answer of Practice problem B.3 c) has two digits transposed: the real part
+is 6.045, not 6.054.

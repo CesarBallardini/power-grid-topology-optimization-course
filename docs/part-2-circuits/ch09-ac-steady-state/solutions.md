@@ -4,7 +4,10 @@ Solutions of the Lab and the Exercises of [Chapter 9](index.md). Try each task b
 code is in the chapter's `src` folder: [`ac_transfer.py`](src/ac_transfer.py) (power through a reactance, the
 error table, Exercises 4 and 6), [`rl_load.py`](src/rl_load.py) and [`rl_load.m`](src/rl_load.m) (Exercise 1),
 [`instantaneous_power.py`](src/instantaneous_power.py) (Exercise 3), [`ac_nodal.py`](src/ac_nodal.py) and
-[`ac_nodal.m`](src/ac_nodal.m) (Exercise 5). Each Python module prints every number quoted below when run as a
+[`ac_nodal.m`](src/ac_nodal.m) (Exercise 5), [`feeder_power_factor.py`](src/feeder_power_factor.py) and
+[`feeder_power_factor.m`](src/feeder_power_factor.m) (Exercise 7),
+[`power_superposition.py`](src/power_superposition.py) and [`power_superposition.m`](src/power_superposition.m)
+(Exercise 8). Each Python module prints every number quoted below when run as a
 script; the worked examples run live in [examples.ipynb](src/examples.ipynb). The GeoGebra steps were not run
 here: for them the solution gives the construction and the values it must show, checked numerically.
 
@@ -170,3 +173,113 @@ $$
 limit therefore corresponds to a current 5.3 % above the rating once the reactive part is added, which is one of
 the reasons ToOp's DC results are checked with an AC power flow before they are trusted
 ([Chapter 19](../../part-3-power-systems/ch19-operational-security/index.md)).
+
+## Exercise 7
+
+Take the load voltage as reference, $V_r = 11\,000\angle 0$ V. The load draws $S_\text{load} = P + jQ$ with
+$Q = P \tan(\arccos \text{pf})$, so its current is $I = (S_\text{load}/V_r)^* = (P - jQ)/V_r$, the sending end sits
+at $V_s = V_r + Z I$ and delivers $S_s = V_s I^*$.
+
+**(a)** `feeder_power_factor.py` tabulates, for $P = 1.2$ MW and $Z = 1.5 + j3\ \Omega$:
+
+| pf | $Q$ (kvar) | $\lvert I\rvert$ (A) | $P_\text{loss}$ (kW) | $Q_\text{loss}$ (kvar) | $\lvert V_s\rvert$ (V) | drop (V) | $(RP + XQ)/V_r$ (V) |
+|---|---|---|---|---|---|---|---|
+| 0.70 | 1 224.2 | 155.84 | 36.43 | 72.86 | 11 498.6 | 498.6 | 497.5 |
+| 0.85 | 743.7 | 128.34 | 24.71 | 49.42 | 11 368.7 | 368.7 | 366.5 |
+| 0.95 | 394.4 | 114.83 | 19.78 | 39.56 | 11 274.5 | 274.5 | 271.2 |
+| 1.00 | 0 | 109.09 | 17.85 | 35.70 | 11 168.4 | 168.4 | 163.6 |
+
+Complex power is conserved along the feeder (Tellegen again, as in Exercise 5): what the source sends is what the
+load takes plus what the feeder absorbs, $S_s = S_\text{load} + |I|^2 Z$. At pf 0.70, $S_s = 1\,236.4 + j1\,297.1$
+kVA $= (1\,200 + j1\,224.2) + (36.43 + j72.86)$ kVA; the program checks the identity for all four rows. The
+feeder absorbs reactive power too, $|I|^2 X$, here twice its active losses because $X = 2R$: a line is a
+consumer of vars, and at low power factor the source must supply both the load's $Q$ and the line's.
+
+**(b)** $|I| = |S_\text{load}|/V_r = P/(V_r\,\text{pf})$, so
+
+$$
+P_\text{loss} = |I|^2 R = \frac{P^2 R}{V_r^2\,\text{pf}^2} \propto \frac{1}{\text{pf}^2}
+$$
+
+at fixed $P$ and $V_r$. From the table, $36.43 / 17.85 = 2.041 = 1/0.70^2$: the same megawatt delivered at
+pf 0.70 costs twice the losses of unity power factor.
+
+**(c)** Writing $Z I = (R + jX)(P - jQ)/V_r$ splits the drop into a part in phase with $V_r$,
+$(RP + XQ)/V_r$, and a part in quadrature, $(XP - RQ)/V_r$. The magnitude $|V_s|$ is decided mostly by the first;
+the second only tilts $V_s$ and adds about its square over $2V_r$. The quadrature part is 160.3 V at pf 0.70 and
+327.3 V at pf 1.0, which is why the approximation is off by about 1 V in the first row and by about 5 V in the
+last. Either way it shows where the drop comes from: on this feeder $X Q$ dominates at low power factor, and
+the drop falls from 498.6 V to 168.4 V as $Q$ goes to zero, with the same active power delivered.
+
+**(d)** The capacitor must supply the difference between the reactive power at 0.70 and at 0.95,
+$Q_C = P(\tan\varphi_1 - \tan\varphi_2) = 1\,224.2 - 394.4 = 829.8$ kvar, and $C = Q_C/(\omega V_r^2) = 21.8\
+\mu\text{F}$ (`correction_capacitor` from Exercise 1's `rl_load.py`, reused). The feeder then carries the current
+of the 0.95 row: the losses fall from 36.43 kW to 19.78 kW, a saving of 16.65 kW, and the drop from 498.6 V to
+274.5 V. A capacitor at the load relieves the whole feeder, not only the power factor the meter sees.
+
+For ToOp: a DC model sees only the 1.2 MW and gives the same flow in all four rows. The AC validation sees the
+losses, the reactive power the line consumes and the voltage drop, all of them driven by $Q$.
+
+```python title="feeder_power_factor.py"
+--8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/feeder_power_factor.py"
+```
+
+```octave title="feeder_power_factor.m"
+--8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/feeder_power_factor.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 8
+
+The common node's voltage follows from KCL at that node (Millman's theorem),
+
+$$
+V = \frac{E_1/Z_1 + E_2/Z_2}{1/Z_1 + 1/Z_2 + 1/Z_L},
+$$
+
+and a source that is switched off becomes a short circuit that leaves its impedance in place. The load current
+is $I_L = V/Z_L$ and the current out of source 1 towards the node is $I_1 = (E_1 - V)/Z_1$.
+
+**(a)** `power_superposition.py` gives $I_L = 11.198\angle -28.00^\circ$ A with $E_1$ alone,
+$8.604\angle -34.29^\circ$ A with $E_2$ alone, and $19.773\angle -30.74^\circ$ A with both, exactly the phasor sum
+of the two: the circuit is linear, so currents and voltages superpose.
+
+**(b)** Power is quadratic in the current. With $E_1$ alone the load takes $1\,254.0$ W, with $E_2$ alone
+$740.3$ W; the sum, $1\,994.3$ W, is about half the $3\,909.7$ W the load takes with both sources. The missing term
+comes from expanding the square,
+
+$$
+|I_a + I_b|^2 R = |I_a|^2 R + |I_b|^2 R + 2\,\text{Re}(I_a I_b^*)\,R ,
+$$
+
+and the cross term $2\,\text{Re}(I_a I_b^*)\,R = 1\,915.4$ W closes the gap. It is nearly as large as the two
+partial powers together because the two partial currents are almost in phase.
+
+**(c)** The current through $Z_1$ is $53.777\angle -69.22^\circ$ A with $E_1$ alone (source 1 feeds both the load
+and the short-circuited branch of source 2) and $44.950\angle 91.54^\circ$ A with $E_2$ alone, nearly opposite in
+phase: source 2 now drives current from the node back into the short circuit that replaced source 1. With both
+sources acting the two nearly cancel, leaving $18.653\angle -16.65^\circ$ A. The partial magnitudes add up to
+98.73 A, 5.29 times the real current. A current limit is a bound on a magnitude, and magnitudes do not superpose:
+partial flows of opposite phase cancel, so neither their magnitudes nor their sum say how loaded the branch is.
+This is why ToOp can add DC flow contributions (PTDF and LODF terms are linear in the injections, signed real
+numbers that cancel the way the phasors do here) but checks AC loadings, $|I|$ against its limit, only on the
+solved AC state ([Chapter 19](../../part-3-power-systems/ch19-operational-security/index.md)).
+
+**(d)** At 150 Hz every reactance is three times larger for $E_2$: $Z_1 = 0.5 + j6$, $Z_2 = 0.8 + j7.5$ and
+$Z_L = 10 + j12\ \Omega$. Its load current is $5.405\angle -65.34^\circ$ A and its power 292.2 W. The current is
+now $i_L(t) = \sqrt{2}\,|I_a|\cos(\omega t + \theta_a) + \sqrt{2}\,|I_b|\cos(3\omega t + \theta_b)$; over one
+period of 50 Hz (20 ms) the mean of the product $\cos(\omega t + \theta_a)\cos(3\omega t + \theta_b)$ is zero,
+whatever the phases, so the cross term vanishes and the powers add: $1\,254.0 + 292.2 = 1\,546.2$ W, the same value
+as the sampled mean of $R_L\, i_L^2$ over 20 000 points. Superposition of powers holds for sources at different
+frequencies, never for sources at the same frequency, which is the case of every generator in a power system.
+
+```python title="power_superposition.py"
+--8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/power_superposition.py"
+```
+
+```octave title="power_superposition.m"
+--8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/power_superposition.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src){ target="_blank" } to see or download all the files of this chapter.

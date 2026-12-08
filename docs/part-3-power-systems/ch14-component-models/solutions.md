@@ -5,8 +5,9 @@ code is in the chapter's `src` folder: [`ybus_check.m`](src/ybus_check.m) (the w
 and [`ybus_numpy.py`](src/ybus_numpy.py) (the same in NumPy against pandapower, Lab steps 1–4),
 [`small_ybus.py`](src/small_ybus.py) (Exercises 1–2), [`bdc_check.m`](src/bdc_check.m) (Exercise 3, Octave),
 [`kron_reduction.py`](src/kron_reduction.py) (Exercise 4), [`long_line.py`](src/long_line.py) (Exercise 5),
-[`line_parameters.py`](src/line_parameters.py) (Exercise 6) and [`open_ended_line.py`](src/open_ended_line.py)
-(Exercise 7), the last two with Octave versions.
+[`line_parameters.py`](src/line_parameters.py) (Exercise 6), [`open_ended_line.py`](src/open_ended_line.py)
+(Exercise 7) and [`series_compensation.py`](src/series_compensation.py) (Exercise 8), the last three with Octave
+versions.
 Each Python module's `main()` prints every number quoted below; the Octave numbers come from GNU Octave 11.3 with
 MATPOWER 8.1 (pandapower 3.5 for the Python path). Where the two paths overlap they agree to round-off.
 
@@ -347,6 +348,87 @@ pandapower (MATPOWER, which also uses a single $\pi$ per branch, is the Octave r
 
 ```octave title="open_ended_line.m"
 --8<-- "docs/part-3-power-systems/ch14-component-models/src/open_ended_line.m"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src){ target="_blank" } to see or download all the files of this chapter.
+
+## Exercise 8
+
+**(a) The line alone.** `series_compensation.line_abcd` calls `long_line.abcd` of [Exercise 5](#exercise-5) with
+$r = 0.03\ \Omega/\text{km}$, $x = 0.32\ \Omega/\text{km}$ and $b = 3.6\ \mu\text{S/km}$. Over 300 km,
+
+$$
+A = D = 0.9486 + j0.0048, \qquad B = 8.69 + j94.36\ \Omega, \qquad C = -0.0017 + j1.0614\ \text{mS},
+$$
+
+against the nominal $zl = 9 + j96\ \Omega$: the exact series reactance is 1.7 % smaller, the distributed-line
+correction of Exercise 5. Its equivalent $\pi$ has $j0.545$ mS at each end.
+
+**(b) Cascading.** A series element $Z$ is the two-port $\begin{bmatrix} 1 & Z \\ 0 & 1 \end{bmatrix}$ (the current
+goes through unchanged, the voltage drops by $Z I$), so the capacitor is $\begin{bmatrix} 1 & -jX_C \\ 0 & 1
+\end{bmatrix}$ with $X_C = 48\ \Omega$. Two-ports in cascade multiply their $ABCD$ matrices in the order the power
+crosses them, because the output pair $(V, I)$ of one is the input pair of the next:
+
+$$
+M_\text{mid} = M_{150}\, M_C\, M_{150}, \qquad M_\text{send} = M_C\, M_{300} .
+$$
+
+| placement | $A$ | $B$ ($\Omega$) | $C$ (mS) | $D$ |
+|---|---|---|---|---|
+| none | $0.9486 + j0.0048$ | $8.69 + j94.36$ | $-0.0017 + j1.0614$ | $0.9486 + j0.0048$ |
+| mid-line | $0.9741 + j0.0048$ | $8.81 + j47.60$ | $-0.0017 + j1.0753$ | $0.9741 + j0.0048$ |
+| sending end | $0.9996 + j0.0049$ | $8.92 + j48.83$ | $-0.0017 + j1.0614$ | $0.9486 + j0.0048$ |
+
+$|AD - BC - 1|$ is $2.2 \times 10^{-16}$ or less in the three cases, round-off: each factor has determinant 1, and
+the determinant of a product is the product of the determinants, so every cascade of reciprocal two-ports is
+reciprocal. The product does not commute: with the capacitor at the receiving end ($M_{300} M_C$) the program
+gives $A = 0.9486 + j0.0048$ and $D = 0.9996 + j0.0049$, the sending-end values swapped.
+
+**(c) Equivalent $\pi$.** Matching $\begin{bmatrix} 1 + Z Y_2 & Z \\ \cdot & 1 + Z Y_1 \end{bmatrix}$ with a
+$\pi$ of series impedance $Z$, shunt $Y_1$ at the sending end and $Y_2$ at the receiving end gives $Z = B$,
+$Y_1 = (D - 1)/B$ and $Y_2 = (A - 1)/B$:
+
+- mid-line: $X' = 47.60\ \Omega$, 0.8 % below the DC model's $96 - 48 = 48\ \Omega$; both shunts $j0.545$ mS, as on the
+  bare line. $A = D$, so the $\pi$ is symmetric.
+- sending end: $X' = 48.83\ \Omega$, 1.7 % above 48 Ω; shunts $-0.091 + j1.036$ mS (sending) and
+  $0.095 + j0.026$ mS (receiving). $A \neq D$, so the $\pi$ is asymmetric, like the off-nominal transformer of
+  [Exercise 2](#exercise-2): nearly all the charging is lumped at the sending end, and the negative conductance
+  belongs to the equivalent, not to any physical element (the cascade is passive).
+
+The DC model keeps only $x_\text{line} - X_C = 48\ \Omega$ and cannot tell the two placements apart; the exact
+reactances bracket it within 2 %. A power-flow case stores the capacitor as a branch of its own with a negative
+series reactance, between two line sections or between the line and its bus: exactly the cascade built here, so
+the branch tables of the worked example reproduce it without any special model.
+
+**(d) Transfer limit and no-load voltage.** Neglecting resistance and shunts, a line carries at most about
+$V^2/X'$ (the sending and receiving voltages $90°$ apart):
+
+| placement | $V^2/X'$ at 400 kV (MW) | ratio to the bare line | no-load receiving voltage $1/\lvert A\rvert$ (pu) |
+|---|---|---|---|
+| none | 1696 | 1 | 1.054 |
+| mid-line | 3362 | 1.98 | 1.027 |
+| sending end | 3277 | 1.93 | 1.000 |
+
+Cancelling half the nominal reactance roughly doubles the transfer capability: by a factor of 1.98 with the
+capacitor at mid-line and 1.93 at the sending end, whose $X'$ is the larger of the two. The no-load voltage tells the other half of the
+story. With the receiving end open the line draws its charging current, which leads the voltage; flowing through the
+series inductance it raises the voltage toward the open end (the Ferranti effect of [Exercise 7](#exercise-7),
+5.4 % here). Through a series capacitor the same leading current produces a drop instead, so the capacitor cancels
+part of the rise: half of it at mid-line, where about half the charging current flows through the capacitor, and all
+of it at the sending end, where the whole charging current does. That is why the placement matters in
+practice even though the DC model ignores it: it changes the voltage profile along the line, the voltages the
+capacitor bank and its protection see, and the line's behaviour when one end trips. `series_compensation.main()`
+prints every number above.
+
+```python title="series_compensation.py"
+--8<-- "docs/part-3-power-systems/ch14-component-models/src/series_compensation.py"
+```
+
+`series_compensation.m` computes the same matrices, equivalent $\pi$, transfer limits and no-load voltages in
+Octave.
+
+```octave title="series_compensation.m"
+--8<-- "docs/part-3-power-systems/ch14-component-models/src/series_compensation.m"
 ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src){ target="_blank" } to see or download all the files of this chapter.
