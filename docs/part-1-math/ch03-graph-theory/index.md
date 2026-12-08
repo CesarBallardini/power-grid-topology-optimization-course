@@ -77,6 +77,10 @@
   - Deo, *Graph Theory with Applications to Engineering and Computer Science* (1974), the most
     engineering-oriented classic (incidence, circuit and cut-set matrices; network analysis). **BORROW**
     [`graphtheorywitha0000deon`](https://archive.org/details/graphtheorywitha0000deon).
+  - Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and access in
+    [Chapter 8](../../part-2-circuits/ch08-dc-circuits/index.md)), [§2.3](book:as/2.3) nodes, branches and
+    loops: the circuit count $b = l + n - 1$, where a spanning tree takes $n - 1$ branches and each other
+    branch closes one independent loop ([Example 2.4](book:as/ex2.4) with its practice problem).
   - Cormen, Leiserson, Rivest & Stein, *Introduction to Algorithms*, 3rd ed., Ch. 22 (elementary graph
     algorithms; articulation points and bridges appear as a chapter problem) and Ch. 24 (shortest paths).
     **BORROW** [`introductiontoal0000unse_t3a6`](https://archive.org/details/introductiontoal0000unse_t3a6).

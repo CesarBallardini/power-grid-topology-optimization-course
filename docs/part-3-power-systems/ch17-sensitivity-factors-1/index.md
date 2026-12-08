@@ -47,6 +47,10 @@
   §7.4.1 linear sensitivity factors, **Appendix 7B "Calculation of Network Sensitivity Factors"** (7B.1 PTDF,
   7B.2 LODF, 7B.3 compensated PTDF). Verified against the publisher's table of contents. Required or
   recommended in 11 syllabi. **NOT ON IA** (3rd ed.), so use a library copy.
+- Circuit background: Alexander & Sadiku, *Fundamentos de circuitos eléctricos* (ES, 3rd ed.; editions and
+  access in [Chapter 8](../../part-2-circuits/ch08-dc-circuits/index.md)), [§4.3](book:as/4.3) superposition,
+  the reason PTDFs add, and [§4.5](book:as/4.5) Thevenin's theorem between two nodes, the compensation behind
+  LODFs (Chapter 8's Exercise 7 closes a branch the way an LODF opens one).
 - Courses and videos:
   - NPTEL *Economic Operations and Control of Power Systems* (IIT Kanpur, G. Mirle Vishwanath & N. P. Padhy)
     <https://nptel.ac.in/courses/108104191>: Lecture 40 derives generation shift factors, PTDF and LODF from
