@@ -189,7 +189,8 @@ coupler's `1e-6` to `1e12` to open it, and the fault current on S1 falls to 6.17
 !!! example "Lab: fault levels before and after a busbar split, and relay zones in the R-X plane"
 
     Tools: Jupyter with pandapower, NumPy and matplotlib ([Chapter 30](../../part-5-computing/ch30-scientific-python/index.md));
-    GeoGebra (<https://www.geogebra.org/calculator>) or matplotlib for the R-X plane.
+    GeoGebra (<https://www.geogebra.org/calculator>) or matplotlib for the R-X plane; ngspice in the browser for the
+    DC offset of step 2.
 
     **Part A: short circuit with pandapower.**
 

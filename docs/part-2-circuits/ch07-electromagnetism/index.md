@@ -63,7 +63,7 @@
 
 !!! example "Lab: from a rotating coil to RMS values"
 
-    Tools: GeoGebra Classic, then Jupyter + NumPy + matplotlib.
+    Tools: GeoGebra Classic, then Jupyter + NumPy + matplotlib; ngspice in the browser to check steps 2–4.
 
     1. In GeoGebra, create sliders `ω` and `t`, draw a unit vector at angle `ω t` (the coil normal) and the point
        `(t, cos(ω t))` with trace on. The flux through a flat coil of area $A$ in a uniform field $B$ is
