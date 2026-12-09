@@ -107,7 +107,7 @@ incidence matrix of the three branches over the nodes $\{0, 1, 2\}$.
 
 !!! example "Lab: a nodal solver you will reuse"
 
-    Tools: Jupyter + NumPy (+ pandas for the branch table), or Octave.
+    Tools: Jupyter + NumPy (+ pandas for the branch table), or Octave; ngspice in the browser to check step 5.
 
     1. Write `nodal_solve(fr, to, g, inj, n, ground=0)` that builds $A$ and $G = A^\top \operatorname{diag}(g) A$,
        deletes the ground row and column, solves for the node voltages and returns them with the branch

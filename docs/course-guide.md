@@ -91,6 +91,15 @@ megabytes, and your edits stay in that browser only, so download the notebook to
 need JAX, pypowsybl, PuLP, ToOp or the labs container have no Run button: run them in the local setup of
 Chapter 0.
 
+### Circuits in the browser
+
+Where a chapter solves a circuit, from the phasor load of Chapter 1 to the fault currents of Chapter 20, the page
+also gives it as a SPICE netlist with a **Simulate** button. ngspice, compiled to WebAssembly, runs it inside the
+page and shows the node voltages and source currents, a plot for sweeps and transients, and its console. The
+comments in each netlist say what to change to see the point: open a switch, move the closing angle of a fault,
+add line sections. The engine downloads on the first Simulate, about 1.6 MB, and nothing is saved: copy a
+netlist you edit into a `.cir` file to keep it, and the desktop ngspice runs the same file.
+
 ## Printable version
 
 The whole book is also available as a single page, with a table of contents, for printing or saving as PDF
