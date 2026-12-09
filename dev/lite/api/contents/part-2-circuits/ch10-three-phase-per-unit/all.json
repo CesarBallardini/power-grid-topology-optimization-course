@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-09T12:26:59.432698Z",
+      "created": "2026-12-09T15:17:30.596503Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-09T12:26:59.432698Z",
+      "last_modified": "2026-12-09T15:17:30.596503Z",
       "mimetype": null,
       "name": "src",
       "path": "part-2-circuits/ch10-three-phase-per-unit/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-09T12:26:59.430571Z",
+  "created": "2026-12-09T15:17:30.592889Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-09T12:26:59.430571Z",
+  "last_modified": "2026-12-09T15:17:30.592889Z",
   "mimetype": null,
   "name": "ch10-three-phase-per-unit",
   "path": "part-2-circuits/ch10-three-phase-per-unit",
