@@ -1,0 +1,20 @@
+Chapter 9, Exercise 5: complex nodal analysis of a three-node AC circuit
+* Node 0 is ground; V1 holds node 1 at 230 V at angle 0; I2 injects 5 A at -30 degrees into node 2.
+* The circuit is given as impedances, so it runs at w = 1 rad/s (f = 1/(2 pi) Hz), where jX is an
+* inductance of X henry and -jX a capacitance of 1/X farad.
+.param f={1/(2*3.141592653589793)}
+* VI1 is a 0 V ammeter: i(vi1) is I1, the current the voltage source supplies to node 1.
+V1 s 0 AC 230
+VI1 s 1 DC 0
+* RL branch from node 1 to node 2: Z = 2 + j5 ohm, so 2 ohm and 5 H.
+RRL 1 m 2
+LRL m 2 5
+* RC branch from node 2 to ground: Z = 10 - j4 ohm, so 10 ohm and 1/4 F. VRC is its ammeter, i(vrc).
+VRC 2 n DC 0
+RRC n k 10
+CRC k 0 {1/4}
+* "I name n+ n- value" pushes its current out of n-: I2 injects into node 2.
+* Change AC 5 -30 to AC 0 to keep V1 alone: by superposition, the change in v(2) is the current source's share.
+I2 0 2 AC 5 -30
+.ac lin 1 {f} {f}
+.end

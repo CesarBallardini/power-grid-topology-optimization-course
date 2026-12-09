@@ -1,0 +1,428 @@
+/* SPICE widget (spice-embed.js) for Material for MkDocs.
+   It uses Material's colour variables, so it adapts to the light (default)
+   and dark (slate) schemes without separate rules, except for the trace
+   palette, which is lightened in the dark scheme to keep the contrast. */
+
+.md-typeset .spice-embed {
+  --spice-border: var(--md-default-fg-color--lightest);
+  --spice-muted: var(--md-default-fg-color--light);
+  --spice-c0: #1f77b4;
+  --spice-c1: #d62728;
+  --spice-c2: #2ca02c;
+  --spice-c3: #9467bd;
+  --spice-c4: #ff7f0e;
+  --spice-c5: #17becf;
+  --spice-c6: #8c564b;
+  --spice-c7: #e377c2;
+  margin: 1em 0;
+  border: 1px solid var(--spice-border);
+  border-radius: 0.2rem;
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.75rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .spice-embed {
+  --spice-c0: #6cb4ff;
+  --spice-c1: #ff7b72;
+  --spice-c2: #7ee787;
+  --spice-c3: #d2a8ff;
+  --spice-c4: #ffa657;
+  --spice-c5: #56d4dd;
+  --spice-c6: #e3b341;
+  --spice-c7: #f778ba;
+}
+
+.md-typeset .spice-embed__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.4em 0.8em;
+  border-bottom: 1px solid var(--spice-border);
+  color: var(--spice-muted);
+}
+
+.md-typeset .spice-embed__badge {
+  padding: 0.05em 0.5em;
+  border-radius: 0.2rem;
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+.md-typeset .spice-editor {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.8em 1em;
+  border: 0;
+  border-bottom: 1px solid var(--spice-border);
+  background-color: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  font-family: var(--md-code-font-family);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+}
+
+.md-typeset .spice-editor:focus {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px;
+}
+
+.md-typeset .spice-embed__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.6em 0.8em;
+}
+
+.md-typeset .spice-embed__toolbar .md-button {
+  margin: 0;
+  padding: 0.35em 1.2em;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* The secondary button uses the link colour: in slate, the primary colour on
+   a dark background has little contrast. */
+.md-typeset .spice-embed__toolbar .spice-reset {
+  border-color: var(--md-typeset-a-color);
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset .spice-embed__toolbar .spice-reset:hover,
+.md-typeset .spice-embed__toolbar .spice-reset:focus {
+  border-color: var(--md-accent-fg-color);
+  background-color: var(--md-accent-fg-color);
+  color: var(--md-accent-bg-color);
+}
+
+.md-typeset .spice-embed__toolbar .md-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.md-typeset .spice-status {
+  margin-left: auto;
+  padding: 0.15em 0.6em;
+  border-radius: 1em;
+  border: 1px solid var(--spice-border);
+  color: var(--spice-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .spice-status[data-state="running"] {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .spice-status[data-state="running"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.4em;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.05em;
+  animation: spice-spin 0.8s linear infinite;
+}
+
+.md-typeset .spice-status[data-state="ok"] {
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+.md-typeset .spice-status[data-state="error"] {
+  border-color: #c62828;
+  color: #c62828;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .spice-status[data-state="ok"] {
+  border-color: #7ee787;
+  color: #7ee787;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .spice-status[data-state="error"] {
+  border-color: #ff7b72;
+  color: #ff7b72;
+}
+
+@keyframes spice-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .spice-status[data-state="running"]::before {
+    animation: none;
+  }
+}
+
+/* Tabs */
+.md-typeset .spice-tabs {
+  display: flex;
+  gap: 0.2em;
+  padding: 0 0.8em;
+  border-bottom: 1px solid var(--spice-border);
+}
+
+.md-typeset .spice-tab {
+  margin-bottom: -1px;
+  padding: 0.4em 0.9em;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--spice-muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.md-typeset .spice-tab:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .spice-tab[aria-selected="true"] {
+  border-bottom-color: var(--md-typeset-a-color);
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset .spice-tab:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px;
+}
+
+.md-typeset .spice-panel {
+  padding: 0.6em 0.8em 0.8em;
+}
+
+.md-typeset .spice-hint,
+.md-typeset .spice-meta {
+  margin: 0.3em 0;
+  color: var(--spice-muted);
+}
+
+/* Results */
+.md-typeset .spice-table-wrap {
+  overflow-x: auto;
+}
+
+.md-typeset .spice-table {
+  display: table;
+  width: auto;
+  margin: 0.4em 0;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.md-typeset .spice-table th,
+.md-typeset .spice-table td {
+  padding: 0.3em 0.9em;
+  border-bottom: 1px solid var(--spice-border);
+  text-align: left;
+}
+
+.md-typeset .spice-table th {
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset .spice-table .spice-num {
+  font-family: var(--md-code-font-family);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .spice-errors {
+  margin: 0.4em 0;
+  padding: 0.4em 0.8em;
+  border-left: 0.2rem solid #c62828;
+  background-color: rgba(198, 40, 40, 0.08);
+}
+
+.md-typeset .spice-errors ul {
+  margin: 0.2em 0 0;
+}
+
+.md-typeset .spice-errors li {
+  margin: 0;
+  font-family: var(--md-code-font-family);
+}
+
+/* Console */
+.md-typeset .spice-console {
+  max-height: 20em;
+  margin: 0;
+  padding: 0.6em 0.8em;
+  overflow: auto;
+  background-color: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  font-family: var(--md-code-font-family);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Plot */
+.md-typeset .spice-chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 1.2em;
+  margin-bottom: 0.4em;
+}
+
+.md-typeset .spice-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.9em;
+}
+
+.md-typeset .spice-pick {
+  cursor: pointer;
+  font-family: var(--md-code-font-family);
+  white-space: nowrap;
+}
+
+.md-typeset .spice-segmented {
+  display: inline-flex;
+  border: 1px solid var(--spice-border);
+  border-radius: 0.2rem;
+  overflow: hidden;
+}
+
+.md-typeset .spice-segmented__btn {
+  padding: 0.25em 0.8em;
+  border: 0;
+  background: none;
+  color: var(--spice-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.md-typeset .spice-segmented__btn[aria-checked="true"] {
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+
+.md-typeset .spice-chart-wrap {
+  width: 100%;
+}
+
+.md-typeset .spice-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.md-typeset .spice-chart text {
+  fill: var(--spice-muted);
+  font-family: var(--md-code-font-family);
+  font-size: 11px;
+}
+
+.md-typeset .spice-chart .spice-chart__title {
+  fill: var(--md-default-fg-color);
+  font-family: var(--md-text-font-family);
+  font-size: 12px;
+}
+
+.md-typeset .spice-chart__grid line {
+  stroke: var(--md-default-fg-color--lightest);
+  stroke-width: 1;
+}
+
+.md-typeset .spice-chart__grid line.spice-chart__minor {
+  stroke-dasharray: 2 3;
+  opacity: 0.6;
+}
+
+.md-typeset .spice-chart__frame {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1;
+}
+
+.md-typeset .spice-chart__trace {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.md-typeset .spice-chart__cursor line {
+  stroke: var(--md-default-fg-color--light);
+  stroke-dasharray: 4 3;
+}
+
+.md-typeset .spice-chart__cursor circle {
+  stroke: var(--md-default-bg-color);
+  stroke-width: 1.5;
+}
+
+.md-typeset .spice-chart__hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.md-typeset .spice-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1.2em;
+  margin-top: 0.3em;
+  font-family: var(--md-code-font-family);
+}
+
+.md-typeset .spice-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.md-typeset .spice-legend__swatch {
+  display: inline-block;
+  width: 1.4em;
+  height: 0.25em;
+  border-radius: 0.1em;
+}
+
+.md-typeset .spice-readout {
+  min-height: 1.5em;
+  margin-top: 0.3em;
+  color: var(--spice-muted);
+  font-family: var(--md-code-font-family);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Trace palette: stroke for the SVG, background for the legend swatches. */
+.md-typeset .spice-chart__trace.spice-color-0, .md-typeset .spice-chart__cursor circle.spice-color-0 { stroke: var(--spice-c0); fill: var(--spice-c0); }
+.md-typeset .spice-chart__trace.spice-color-1, .md-typeset .spice-chart__cursor circle.spice-color-1 { stroke: var(--spice-c1); fill: var(--spice-c1); }
+.md-typeset .spice-chart__trace.spice-color-2, .md-typeset .spice-chart__cursor circle.spice-color-2 { stroke: var(--spice-c2); fill: var(--spice-c2); }
+.md-typeset .spice-chart__trace.spice-color-3, .md-typeset .spice-chart__cursor circle.spice-color-3 { stroke: var(--spice-c3); fill: var(--spice-c3); }
+.md-typeset .spice-chart__trace.spice-color-4, .md-typeset .spice-chart__cursor circle.spice-color-4 { stroke: var(--spice-c4); fill: var(--spice-c4); }
+.md-typeset .spice-chart__trace.spice-color-5, .md-typeset .spice-chart__cursor circle.spice-color-5 { stroke: var(--spice-c5); fill: var(--spice-c5); }
+.md-typeset .spice-chart__trace.spice-color-6, .md-typeset .spice-chart__cursor circle.spice-color-6 { stroke: var(--spice-c6); fill: var(--spice-c6); }
+.md-typeset .spice-chart__trace.spice-color-7, .md-typeset .spice-chart__cursor circle.spice-color-7 { stroke: var(--spice-c7); fill: var(--spice-c7); }
+.md-typeset .spice-chart__trace[class*="spice-color-"] { fill: none; }
+
+.md-typeset .spice-legend__swatch.spice-color-0 { background-color: var(--spice-c0); }
+.md-typeset .spice-legend__swatch.spice-color-1 { background-color: var(--spice-c1); }
+.md-typeset .spice-legend__swatch.spice-color-2 { background-color: var(--spice-c2); }
+.md-typeset .spice-legend__swatch.spice-color-3 { background-color: var(--spice-c3); }
+.md-typeset .spice-legend__swatch.spice-color-4 { background-color: var(--spice-c4); }
+.md-typeset .spice-legend__swatch.spice-color-5 { background-color: var(--spice-c5); }
+.md-typeset .spice-legend__swatch.spice-color-6 { background-color: var(--spice-c6); }
+.md-typeset .spice-legend__swatch.spice-color-7 { background-color: var(--spice-c7); }

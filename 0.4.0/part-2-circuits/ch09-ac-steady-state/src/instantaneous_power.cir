@@ -1,0 +1,23 @@
+Chapter 9, Exercise 3: instantaneous power p(t) = v(t) i(t) of a 230 V, 10 A load at 36.87 degrees
+* Node 1 is the load's terminal, ground is node 0.
+* v(t) = sqrt(2) 230 cos(wt) at 50 Hz: SIN takes its phase in degrees, as a sine, so a cosine needs 90.
+V1 1 0 SIN(0 {230*sqrt(2)} 50 0 0 90)
+* The load draws I = 10 A lagging by 36.87 degrees, so Z = 230/10 at 36.87 degrees = 18.4 + j13.8 ohm:
+* R = 18.4 ohm and L = 13.8 / (2 pi 50) H. VL is a 0 V ammeter: i(vl) is the load current.
+VL 1 a DC 0
+R1 a b 18.4
+L1 b 0 {13.8/(2*3.141592653589793*50)}
+* Bp is a behavioural source whose voltage is the product v(t) i(t): v(p) is p(t) in watts.
+Bp p 0 V=v(1)*i(vl)
+* The run starts from the DC operating point at t = 0, so the load current carries an offset that decays
+* with L/R = 2.4 ms. The plot starts at 40 ms, once it has died out (change 40m to 0 to see it), and the
+* .meas lines cover the last two whole periods, 60 ms to 100 ms. The mean is P = V I cos(phi) = 1840 W, the swing about it S = V I = 2300 VA,
+* and the minimum is 1840 - 2300 = -460 W. Make the load a pure resistor (change R1's line to R1 a 0 18.4
+* and put a * before L1) and the minimum rises to 0 W: p(t) is never negative at power factor 1.
+* interp saves the results every 10 us exactly, so the .meas windows hold whole periods.
+.options interp
+.tran 10u 100m 40m 10u
+.meas tran pavg avg v(p) from=60m to=100m
+.meas tran pmin min v(p) from=60m to=100m
+.meas tran pmax max v(p) from=60m to=100m
+.end

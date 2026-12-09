@@ -1,0 +1,22 @@
+Chapter 8, Exercise 5: coupler current against the coupler's resistance
+* The split network of lab step 5: ground is node 0, busbar A is node 2, busbar B is node 6.
+* Each branch is its conductance g, written as R = 1/g.
+R01 0 1 {1/10}
+R02 0 2 {1/5}
+R12 1 2 {1/8}
+R13 1 3 {1/4}
+R64 6 4 {1/6}
+R34 3 4 {1/3}
+R45 4 5 {1/2}
+I2 0 2 DC 0.5
+I5 5 0 DC 1
+* The coupler, from busbar A to busbar B, with the 0 V ammeter Vc: i(vc) is the coupler current.
+Vc 2 c DC 0
+Rc c 6 1e-6
+* Sweep the coupler's resistance 1/g_c from 1 milliohm (10^3 S) to 0.1 ohm (10 S) and plot i(vc).
+* Its value tends to 0.76608 A, the unsplit imbalance at A, as the resistance tends to 0.
+* For a wider view, change the stop value 0.1 to 1 and the step 0.001 to 0.01.
+.dc Rc 0.001 0.1 0.001
+.meas dc i_1000s find i(vc) at=0.001
+.meas dc i_10s find i(vc) at=0.1
+.end

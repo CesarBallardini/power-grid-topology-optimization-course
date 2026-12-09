@@ -1,0 +1,24 @@
+Chapter 9, Exercise 8 (a)-(c): two 50 Hz sources feeding a common load, by superposition
+* Node n is the common node, ground is node 0. The .ac phasors are RMS values.
+* Each reactance X at 50 Hz is an inductance X / (2 pi 50) H.
+.param w={2*3.141592653589793*50}
+* The sources are VE1 and VE2: in SPICE a name that starts with E is a controlled source, not a voltage source.
+* Source 1: E1 = 230 V at 0 degrees behind Z1 = 0.5 + j2 ohm. VI1 is a 0 V ammeter: i(vi1) is the current
+* through Z1, from source 1 towards node n.
+VE1 s1 0 AC 230 0
+VI1 s1 a1 DC 0
+R1 a1 b1 0.5
+L1 b1 n {2/w}
+* Source 2: E2 = 225 V at -10 degrees behind Z2 = 0.8 + j2.5 ohm.
+VE2 s2 0 AC 225 -10
+R2 s2 b2 0.8
+L2 b2 n {2.5/w}
+* The load ZL = 10 + j4 ohm. VIL is its ammeter: i(vil) is the load current IL, and the load power is
+* 10 |i(vil)|^2 W.
+VIL n c DC 0
+RL c d 10
+LL d 0 {4/w}
+* Switch a source off by changing its AC 230 0 (or AC 225 -10) to AC 0: it becomes a short circuit that
+* keeps its impedance. The two partial load currents add up to IL, but their powers do not add up.
+.ac lin 1 50 50
+.end

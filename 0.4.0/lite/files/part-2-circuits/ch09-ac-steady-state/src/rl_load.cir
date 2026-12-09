@@ -1,0 +1,20 @@
+Chapter 9, Exercise 1: series RL load on 230 V, 50 Hz, with its power-factor correction capacitor
+* Node 1 is the load's terminal, ground is node 0. The .ac phasors are RMS values: V1 is 230 V at angle 0.
+.param V=230 f=50 R=10 L=50m pf=0.95
+* The capacitor in parallel that raises the power factor to pf: with |Z|^2 = R^2 + (wL)^2 it supplies
+* Qc = Q - P tan(acos pf), so C = Qc / (w V^2) = (wL - R tan(acos pf)) / (w |Z|^2), about 114 uF.
+.param w={2*3.141592653589793*f}
+.param C={(w*L - R*tan(acos(pf))) / (w*(R^2 + (w*L)^2))}
+V1 src 0 AC {V}
+* VIs is a 0 V ammeter for the source current, i(vis), and VIl one for the load current, i(vil).
+VIs src 1 DC 0
+VIl 1 a DC 0
+RL a b {R}
+LL b 0 {L}
+* The correction capacitor. Remove it (put a * at the start of the line) and the source current is the
+* load's, 12.35 A at -57.5 degrees: the power factor cos(57.5) = 0.537. With it, the source current
+* is 6.98 A at -18.2 degrees, cos(18.2) = 0.95, while the load current does not change.
+* Set pf=1 above for full correction: the source current drops to 6.63 A, in phase with V1.
+C1 1 0 {C}
+.ac lin 1 {f} {f}
+.end

@@ -1,0 +1,29 @@
+{
+  "content": [
+    {
+      "content": null,
+      "created": "2026-12-09T15:31:42.225371Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-12-09T15:31:42.225371Z",
+      "mimetype": null,
+      "name": "src",
+      "path": "part-3-power-systems/ch16-dc-power-flow/src",
+      "size": null,
+      "type": "directory",
+      "writable": true
+    }
+  ],
+  "created": "2026-12-09T15:31:42.222716Z",
+  "format": "json",
+  "hash": null,
+  "hash_algorithm": null,
+  "last_modified": "2026-12-09T15:31:42.222716Z",
+  "mimetype": null,
+  "name": "ch16-dc-power-flow",
+  "path": "part-3-power-systems/ch16-dc-power-flow",
+  "size": null,
+  "type": "directory",
+  "writable": true
+}

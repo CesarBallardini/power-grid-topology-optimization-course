@@ -1,0 +1,26 @@
+Chapter 20, Exercise 8: a single line-to-ground fault at bus 2, the sequence networks in series
+* Reactances in ohm at 220 kV. The circuit runs at omega = 1 rad/s (f = 1/(2 pi) Hz), where an inductance of
+* X henry has a reactance of X ohm (and every current lags E by 90 degrees).
+* The circuit is linear: skip the DC operating point, where the inductors would be short circuits.
+.options noopac
+* E = c Un / sqrt(3) = 1.1 * 220 kV / sqrt(3) = 139.7 kV (rms phasor) drives the positive-, negative- and
+* zero-sequence networks seen from bus 2, in series (Exercise 1).
+Ve e 0 DC 0 AC {1.1 * 220e3 / sqrt(3)}
+* Positive sequence: feeder Z_Q = c Un^2 / S''kQ = 5.324 ohm plus 60 km * 0.4 = 24 ohm, Z1 = 29.32 ohm.
+* v(p) is the positive-sequence voltage V1 at bus 2.
+L1 e p {1.1 * 220 * 220 / 10000 + 60 * 0.4}
+* Negative sequence: Z2 = Z1. v(n) = V1 + V2.
+L2 p n {1.1 * 220 * 220 / 10000 + 60 * 0.4}
+* Zero sequence: 8 ohm of external grid plus 60 km * 1.2 = 72 ohm of line, Z0 = 80 ohm to the reference.
+L0 n z {8 + 60 * 1.2}
+* The YNd transformer's path to ground, its leakage reactance 0.12 * 220^2 / 250 = 23.232 ohm, in parallel
+* with L0. It is out of service as written (1e12 ohm in series): change 1e12 to 1e-6 to switch it in.
+Lt n t {0.12 * 220 * 220 / 250}
+Rt t z 1e12
+* The fault: a 0 V ammeter closing the loop, so i(vf) is the sequence current I1 = I2 = I0.
+Vf z 0 DC 0 AC 0
+* Fa feeds 3 i(vf) into a 1 ohm resistor: v(ia) in volts is the fault current Ia = 3 I1 in amperes.
+Fa 0 ia Vf 3
+Ria ia 0 1
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

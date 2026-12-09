@@ -1,0 +1,3075 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A five-semester study plan from college algebra to comprehending, using, debugging and improving ToOp, the open-source GPU topology optimization engine for power grids.">
+      
+      
+        <meta name="author" content="Cesar Ballardini">
+      
+      
+        <link rel="canonical" href="https://katra.ballardini.com.ar/power-grid-topology-optimization-course/0.4.0/part-2-circuits/ch09-ac-steady-state/solutions/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Chapter 9 – Solutions - Power Grid Topology Optimization</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/print-site.css">
+    
+      <link rel="stylesheet" href="../../../css/print-site-material.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/spice-embed.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/sidebar-toggle.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-9-solutions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Power Grid Topology Optimization" class="md-header__button md-logo" aria-label="Power Grid Topology Optimization" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Power Grid Topology Optimization
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 9 – Solutions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CesarBallardini/power-grid-topology-optimization-course
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Power Grid Topology Optimization" class="md-nav__button md-logo" aria-label="Power Grid Topology Optimization" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Power Grid Topology Optimization
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CesarBallardini/power-grid-topology-optimization-course
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0 — Orientation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 0 — Orientation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-0-orientation/ch00-orientation-and-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. Orientation and setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part I — Mathematical foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part I — Mathematical foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-1-math/ch01-complex-numbers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Complex numbers and phasor arithmetic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-1-math/ch02-linear-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Linear algebra for networks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-1-math/ch03-graph-theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Graph theory for power grids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-1-math/ch04-numerical-linear-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Numerical linear algebra and floating point
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-1-math/ch05-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Probability for stochastic search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-1-math/ch06-newton-raphson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Nonlinear equations and Newton–Raphson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part II — Electricity and circuits
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part II — Electricity and circuits
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ch07-electromagnetism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Electromagnetism refresher
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ch08-dc-circuits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. DC circuits and nodal analysis in matrix form
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. AC steady state and complex power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ch10-three-phase-per-unit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Three-phase systems and the per-unit system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ch11-transformers-psts-hvdc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Transformers, phase-shifting transformers, machines and HVDC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part III — Power systems and grid computations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part III — Power systems and grid computations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch12-power-grid-operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. The power grid and its operation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch13-substations-grid-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Substations, grid models and data formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch14-component-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Network component models and network matrices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch15-ac-power-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AC power flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch16-dc-power-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. DC power flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch17-sensitivity-factors-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Sensitivity factors I: PTDF, PSDF, LODF and N-1 screening
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch18-sensitivity-factors-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Sensitivity factors II: low-rank updates for topology changes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch19-operational-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Operational security and performance metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch20-protection-short-circuit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Protection, short circuit and switching feasibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch21-coordinated-security-rao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Coordinated security analysis, capacity calculation and remedial action optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-3-power-systems/ch22-import-preprocessing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Import and preprocessing: from grid model to search space
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part IV — Optimization
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part IV — Optimization
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-optimization/ch23-optimization-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Optimization modeling: LP, duality, MILP and complexity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-optimization/ch24-evolutionary-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Heuristics and evolutionary algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-optimization/ch25-quality-diversity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Quality-diversity and MAP-Elites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-optimization/ch26-experimental-methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Experimental methodology for stochastic optimizers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-optimization/ch27-pareto-multi-objective/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. True Pareto multi-objective optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-optimization/ch28-topology-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Topology optimization in power systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-4-optimization/ch29-learning-based-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Learning-based topology control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part V — Computing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part V — Computing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-computing/ch30-scientific-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Scientific Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-computing/ch31-jax-gpu-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. JAX and GPU computing fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-computing/ch32-jax-in-toop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. JAX in ToOp: internals and GPU tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-computing/ch33-testing-debugging-profiling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Testing, debugging and profiling scientific and JAX code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-5-computing/ch34-pipeline-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Engineering the pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part VI — Capstone
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part VI — Capstone
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../part-6-capstone/ch35-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Capstone: reading ToOp end to end
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendices/a-syllabi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. University syllabi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendices/b-books/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Bibliography
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendices/c-toop-concept-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C. ToOp concept map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../appendices/d-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    D. Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../print_page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Power Grid Topology Optimization — full book
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercise-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise 8
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="chapter-9-solutions">Chapter 9 – Solutions<a class="headerlink" href="#chapter-9-solutions" title="Permanent link">&para;</a></h1>
+<p>Solutions of the Lab and the Exercises of <a href="../">Chapter 9</a>. Try each task before reading its solution. The
+code is in the chapter's <code>src</code> folder: <a href="../src/ac_transfer.py"><code>ac_transfer.py</code></a> (power through a reactance, the
+error table, Exercises 4 and 6), <a href="../src/rl_load.py"><code>rl_load.py</code></a> and <a href="../src/rl_load.m"><code>rl_load.m</code></a> (Exercise 1),
+<a href="../src/instantaneous_power.py"><code>instantaneous_power.py</code></a> (Exercise 3), <a href="../src/ac_nodal.py"><code>ac_nodal.py</code></a> and
+<a href="../src/ac_nodal.m"><code>ac_nodal.m</code></a> (Exercise 5), <a href="../src/feeder_power_factor.py"><code>feeder_power_factor.py</code></a> and
+<a href="../src/feeder_power_factor.m"><code>feeder_power_factor.m</code></a> (Exercise 7),
+<a href="../src/power_superposition.py"><code>power_superposition.py</code></a> and <a href="../src/power_superposition.m"><code>power_superposition.m</code></a>
+(Exercise 8). Each Python module prints every number quoted below when run as a
+script; the worked examples run live in <a href="../src/examples/">examples.ipynb</a>. The GeoGebra steps were not run
+here: for them the solution gives the construction and the values it must show, checked numerically.</p>
+<h2 id="lab">Lab<a class="headerlink" href="#lab" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>GeoGebra: the P–δ curve.</strong> <code>p(x) = V_1 V_2 sin(x) / X_L</code> is a sine of amplitude <span class="arithmatex">\(V_1 V_2 / X_L\)</span>: the
+   maximum transferable power is <span class="arithmatex">\(V_1 V_2 / X_L\)</span> and it occurs at <span class="arithmatex">\(x = 90^\circ\)</span>, whatever the sliders say. With
+   <span class="arithmatex">\(V_1 = V_2 = 1\)</span> and <span class="arithmatex">\(X_L = 0.1\)</span> the peak is <span class="arithmatex">\(10\)</span> pu (<code>transfer_power(1, 1, 0.1, 90.0)</code>); raising either voltage
+   raises the peak in proportion, raising <span class="arithmatex">\(X_L\)</span> lowers it, and none of them moves the peak away from <span class="arithmatex">\(90^\circ\)</span>.
+   The line <code>q(x) = x / X_L</code> is the tangent of <code>p</code> at the origin: it has no maximum, which is the first thing
+   the DC model loses. Beyond <span class="arithmatex">\(90^\circ\)</span> the exact curve falls while the tangent keeps growing, so the DC model
+   can predict transfers that no AC steady state can carry. <em>(Construction not run here.)</em></li>
+<li><strong>GeoGebra: the phasor diagram.</strong> Dividing a complex number by <span class="arithmatex">\(jX_L\)</span> multiplies its magnitude by <span class="arithmatex">\(1/X_L\)</span> and
+   rotates it by <span class="arithmatex">\(-90^\circ\)</span>, so <code>I_L</code> is always perpendicular to <code>U_1 - U_2</code>, lagging it by a quarter turn:
+   <code>phasor_current(1, 1, 0.1, 30.0)</code> is at <span class="arithmatex">\(-90.0^\circ\)</span> from <span class="arithmatex">\(U_1 - U_2\)</span>. As <code>d</code> grows from 0, <span class="arithmatex">\(U_1 - U_2\)</span>
+   turns from pointing "upwards" (at <span class="arithmatex">\(90^\circ + d/2\)</span>, since the chord of two equal phasors is perpendicular to
+   their bisector) and <span class="arithmatex">\(I_L\)</span> therefore sits at <span class="arithmatex">\(d/2\)</span>: the current is in phase with the bisector of the two
+   voltages, halfway between them. Its angle relative to <span class="arithmatex">\(U_1\)</span> is <span class="arithmatex">\(-d/2\)</span>: the current lags the sending voltage by
+   half the angle difference, so the sending end delivers both active power (<span class="arithmatex">\(I_L\)</span> has a component along <span class="arithmatex">\(U_1\)</span>)
+   and reactive power (<span class="arithmatex">\(I_L\)</span> has a component <span class="arithmatex">\(90^\circ\)</span> behind <span class="arithmatex">\(U_1\)</span>), as the worked example computes.
+   <em>(Construction not run here.)</em></li>
+<li>
+<p><strong>The error table.</strong> <code>error_table()</code> tabulates <span class="arithmatex">\(\delta\)</span>, the exact <span class="arithmatex">\(P = \sin\delta / 0.1\)</span>, the DC estimate
+   <span class="arithmatex">\(\delta_{\text{rad}} / 0.1\)</span> and the relative error <span class="arithmatex">\(\delta / \sin\delta - 1\)</span>, which does not depend on <span class="arithmatex">\(X\)</span>:</p>
+<div class="highlight"><span class="filename">ac_transfer.py (error_table)</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">error_table</span><span class="p">(</span><span class="n">v1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">v2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">step_deg</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="sd">"""Exact P, DC estimate and relative error for delta = 0, step, ..., 90 degrees.</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="sd">    The relative error splits exactly into two factors: ``angle_error`` = delta / sin(delta) − 1, which is all</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">    there is when V1 = V2 = 1, and ``magnitude_error`` = 1 / (V1 V2) − 1, from assuming flat voltages, with</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="sd">    (1 + total) = (1 + angle)(1 + magnitude).</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="sd">    """</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">delta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="n">step_deg</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">p_exact</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">transfer_power</span><span class="p">(</span><span class="n">v1</span><span class="p">,</span> <span class="n">v2</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">p_dc</span> <span class="o">=</span> <span class="n">dc_estimate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">magnitude</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">v1</span> <span class="o">*</span> <span class="n">v2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">):</span>  <span class="c1"># at delta = 0 both powers are 0: take the limit values</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="n">rel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">delta</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">p_dc</span> <span class="o">/</span> <span class="n">p_exact</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">magnitude</span><span class="p">)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">delta</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        <span class="p">{</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>            <span class="s1">'delta_deg'</span><span class="p">:</span> <span class="n">delta</span><span class="p">,</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>            <span class="s1">'p_exact_pu'</span><span class="p">:</span> <span class="n">p_exact</span><span class="p">,</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>            <span class="s1">'p_dc_pu'</span><span class="p">:</span> <span class="n">p_dc</span><span class="p">,</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>            <span class="s1">'rel_error_pct'</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">rel</span><span class="p">,</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>            <span class="s1">'angle_error_pct'</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">angle</span><span class="p">,</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>            <span class="s1">'magnitude_error_pct'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">magnitude</span><span class="p">),</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        <span class="p">}</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="p">)</span>
+</code></pre></div>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\delta\)</span></th>
+<th>exact <span class="arithmatex">\(P\)</span> (pu)</th>
+<th>DC <span class="arithmatex">\(\delta/X\)</span> (pu)</th>
+<th>error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(5^\circ\)</span></td>
+<td>0.872</td>
+<td>0.873</td>
+<td>0.13 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(10^\circ\)</span></td>
+<td>1.736</td>
+<td>1.745</td>
+<td>0.51 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(20^\circ\)</span></td>
+<td>3.420</td>
+<td>3.491</td>
+<td>2.06 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(30^\circ\)</span></td>
+<td>5.000</td>
+<td>5.236</td>
+<td>4.72 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(45^\circ\)</span></td>
+<td>7.071</td>
+<td>7.854</td>
+<td>11.07 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(60^\circ\)</span></td>
+<td>8.660</td>
+<td>10.472</td>
+<td>20.92 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(90^\circ\)</span></td>
+<td>10.000</td>
+<td>15.708</td>
+<td>57.08 %</td>
+</tr>
+</tbody>
+</table>
+<p>The check values hold: 0.51 % at <span class="arithmatex">\(10^\circ\)</span>, 4.72 % at <span class="arithmatex">\(30^\circ\)</span>, 20.92 % at <span class="arithmatex">\(60^\circ\)</span>. The error is
+always positive (the DC model overestimates the flow, since <span class="arithmatex">\(\sin\delta &lt; \delta\)</span>) and grows like
+<span class="arithmatex">\(\delta^2 / 6\)</span> for small angles, which is why the plot of the error against <span class="arithmatex">\(\delta\)</span> is a parabola near the
+origin: doubling the angle quadruples the error. Transmission lines in normal operation run at angle
+differences of a few degrees, where the error is below one percent.
+4. <strong>Unequal voltages.</strong> With <span class="arithmatex">\(V_1 = 1.05\)</span> and <span class="arithmatex">\(V_2 = 0.95\)</span> pu the exact power is <span class="arithmatex">\(0.9975 \sin\delta / X\)</span> while
+   the DC estimate stays <span class="arithmatex">\(\delta / X\)</span>, so the total error factor splits exactly as a product:</p>
+<div class="arithmatex">\[
+1 + \varepsilon_{\text{total}} = \frac{\delta / X}{V_1 V_2 \sin\delta / X}
+= \underbrace{\frac{\delta}{\sin\delta}}_{1 + \varepsilon_{\text{angle}}}
+\cdot \underbrace{\frac{1}{V_1 V_2}}_{1 + \varepsilon_{\text{magnitude}}} .
+\]</div>
+<p><code>error_table(1.05, 0.95)</code> gives, at <span class="arithmatex">\(10^\circ\)</span>, <span class="arithmatex">\(30^\circ\)</span> and <span class="arithmatex">\(60^\circ\)</span>, total errors of 0.76 %, 4.98 % and
+21.22 %, of which the angle part is 0.51 %, 4.72 % and 20.92 % (the same as in step 3) and the magnitude
+part is a constant <span class="arithmatex">\(1/0.9975 - 1 = 0.25\)</span> %. The magnitude error does not depend on <span class="arithmatex">\(\delta\)</span> and is small as
+long as the voltages are within the usual <span class="arithmatex">\(\pm 5\)</span> % band: it is the product <span class="arithmatex">\(V_1 V_2\)</span> that matters, and a
+high and a low voltage largely compensate (<span class="arithmatex">\(1.05 \times 0.95 = 0.9975\)</span>). Two low voltages would not:
+<span class="arithmatex">\(0.95^2 = 0.9025\)</span> gives a 10.8 % magnitude error, the situation where the DC model is least trustworthy.</p>
+</li>
+</ol>
+<h2 id="exercise-1">Exercise 1<a class="headerlink" href="#exercise-1" title="Permanent link">&para;</a></h2>
+<p><span class="arithmatex">\(\omega = 2\pi \cdot 50 = 314.16\)</span> rad/s, so <span class="arithmatex">\(X_L = \omega L = 15.71\ \Omega\)</span> and <span class="arithmatex">\(Z = 10 + j15.71\ \Omega\)</span>,
+<span class="arithmatex">\(|Z| = 18.62\ \Omega\)</span> at <span class="arithmatex">\(57.5^\circ\)</span>. With <span class="arithmatex">\(V = 230\angle 0\)</span> V, <span class="arithmatex">\(I = V / Z = 12.35\angle{-57.5^\circ}\)</span> A. The complex
+power is <span class="arithmatex">\(S = V I^* = |I|^2 Z = 152.6 \times (10 + j15.71) = 1526 + j2396\)</span> VA, <span class="arithmatex">\(|S| = 2841\)</span> VA, and the power factor
+is <span class="arithmatex">\(P / |S| = 10 / 18.62 = 0.537\)</span> lagging. To reach <span class="arithmatex">\(\text{pf} = 0.95\)</span> the load must draw only
+<span class="arithmatex">\(Q' = P \tan(\arccos 0.95) = 1526 \times 0.3287 = 502\)</span> var, so a capacitor in parallel must supply
+<span class="arithmatex">\(Q_C = 2396 - 502 = 1895\)</span> var:</p>
+<div class="arithmatex">\[
+C = \frac{Q_C}{\omega V^2} = \frac{1895}{314.16 \times 230^2} = 114.0\ \mu\text{F}.
+\]</div>
+<p><code>rl_load.py</code> prints these numbers and checks them by recomputing <span class="arithmatex">\(S\)</span> with the capacitor in parallel: <span class="arithmatex">\(1526 + j501\)</span>
+VA, pf <span class="arithmatex">\(0.950\)</span> (the capacitor leaves <span class="arithmatex">\(P\)</span> untouched). The Octave version is <code>rl_load.m</code>.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist runs one <code>.ac</code> point at 50 Hz with the capacitor in place, its value computed from the
+formula above. The load current <code>i(vil)</code> is <span class="arithmatex">\(12.35\)</span> A at <span class="arithmatex">\(-57.5^\circ\)</span>, while the source current <code>i(vis)</code> drops
+to <span class="arithmatex">\(6.98\)</span> A at <span class="arithmatex">\(-18.2^\circ\)</span>, and <span class="arithmatex">\(\cos 18.2^\circ = 0.95\)</span>. Comment out the capacitor line and the source
+current is the load's again, with <span class="arithmatex">\(\cos 57.5^\circ = 0.537\)</span>; set <code>pf=1</code> and it shrinks to <span class="arithmatex">\(6.63\)</span> A, in phase
+with the voltage.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 9, Exercise 1: series RL load on 230 V, 50 Hz, with its power-factor correction capacitor
+* Node 1 is the load's terminal, ground is node 0. The .ac phasors are RMS values: V1 is 230 V at angle 0.
+.param V=230 f=50 R=10 L=50m pf=0.95
+* The capacitor in parallel that raises the power factor to pf: with |Z|^2 = R^2 + (wL)^2 it supplies
+* Qc = Q - P tan(acos pf), so C = Qc / (w V^2) = (wL - R tan(acos pf)) / (w |Z|^2), about 114 uF.
+.param w={2*3.141592653589793*f}
+.param C={(w*L - R*tan(acos(pf))) / (w*(R^2 + (w*L)^2))}
+V1 src 0 AC {V}
+* VIs is a 0 V ammeter for the source current, i(vis), and VIl one for the load current, i(vil).
+VIs src 1 DC 0
+VIl 1 a DC 0
+RL a b {R}
+LL b 0 {L}
+* The correction capacitor. Remove it (put a * at the start of the line) and the source current is the
+* load's, 12.35 A at -57.5 degrees: the power factor cos(57.5) = 0.537. With it, the source current
+* is 6.98 A at -18.2 degrees, cos(18.2) = 0.95, while the load current does not change.
+* Set pf=1 above for full correction: the source current drops to 6.63 A, in phase with V1.
+C1 1 0 {C}
+.ac lin 1 {f} {f}
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">rl_load.m</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>Z, I, S, pf, C<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">rl_load</span><span class="p">(</span>R, L, V, f, pf_target<span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  <span class="c">% Series RL load on a sinusoidal supply: impedance, current, complex power, power factor and the</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  <span class="c">% parallel capacitance that raises the power factor to pf_target (Chapter 9, Exercise 1).</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  <span class="n">w</span> <span class="p">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">pi</span> <span class="o">*</span> <span class="n">f</span><span class="p">;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  <span class="n">Z</span> <span class="p">=</span> <span class="n">R</span> <span class="o">+</span> <span class="mi">1</span><span class="n">i</span> <span class="o">*</span> <span class="n">w</span> <span class="o">*</span> <span class="n">L</span><span class="p">;</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  <span class="no">I</span> <span class="p">=</span> <span class="n">V</span> <span class="o">/</span> <span class="n">Z</span><span class="p">;</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  <span class="n">S</span> <span class="p">=</span> <span class="n">V</span> <span class="o">*</span> <span class="nb">conj</span><span class="p">(</span><span class="no">I</span><span class="p">);</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>  <span class="n">pf</span> <span class="p">=</span> <span class="nb">real</span><span class="p">(</span><span class="n">S</span><span class="p">)</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">S</span><span class="p">);</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>  <span class="n">Qc</span> <span class="p">=</span> <span class="nb">imag</span><span class="p">(</span><span class="n">S</span><span class="p">)</span> <span class="o">-</span> <span class="nb">real</span><span class="p">(</span><span class="n">S</span><span class="p">)</span> <span class="o">*</span> <span class="nb">tan</span><span class="p">(</span><span class="nb">acos</span><span class="p">(</span><span class="n">pf_target</span><span class="p">));</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>  <span class="n">C</span> <span class="p">=</span> <span class="n">Qc</span> <span class="o">/</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">V</span><span class="o">^</span><span class="mi">2</span><span class="p">);</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">end</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c">%!test</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="c">%! [Z, I, S, pf, C] = rl_load(10, 50e-3, 230, 50, 0.95);</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="c">%! assert(Z, 10 + 15.708i, 1e-3)</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="c">%! assert(abs(I), 12.35, 5e-3)</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="c">%! assert([real(S), imag(S)], [1526, 2396], 1)</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="c">%! assert(pf, 0.537, 5e-4)</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="c">%! assert(C * 1e6, 114, 0.1)</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="c">%! Zc = 1 / (1 / Z + 1i * 2 * pi * 50 * C);           % load with the capacitor in parallel</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="c">%! Sc = 230 * conj(230 / Zc);</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="c">%! assert(real(Sc) / abs(Sc), 0.95, 1e-9)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
+<h2 id="exercise-2">Exercise 2<a class="headerlink" href="#exercise-2" title="Permanent link">&para;</a></h2>
+<p><em>(GeoGebra construction not run here.)</em> With sliders <code>V_m</code>, <code>ω</code>, <code>φ</code> and an animated <code>t</code>, the point
+<code>u = V_m (cos(ω t + φ) + i sin(ω t + φ))</code> is <span class="arithmatex">\(u(t) = V_m e^{j(\omega t + \varphi)} = V_m e^{j\varphi}\, e^{j\omega t}\)</span>:
+a fixed complex number <span class="arithmatex">\(V_m e^{j\varphi}\)</span> multiplied by a unit rotation. At <span class="arithmatex">\(t = 0\)</span> the rotation is <span class="arithmatex">\(e^{0} = 1\)</span> and
+the point is exactly <span class="arithmatex">\(V_m e^{j\varphi}\)</span>, the phasor: a photograph of the rotating vector when the clock starts.
+The traced point <code>(t, x(u))</code> draws <span class="arithmatex">\(V_m \cos(\omega t + \varphi)\)</span>, the signal: its value at <span class="arithmatex">\(t = 0\)</span> is
+<span class="arithmatex">\(V_m \cos\varphi\)</span>, the real part of the phasor, and its first positive peak is at <span class="arithmatex">\(t = -\varphi / \omega\)</span>, earlier
+for a positive <span class="arithmatex">\(\varphi\)</span> (a leading signal). Moving <code>φ</code> rotates the phasor and slides the trace along <span class="arithmatex">\(t\)</span> without
+changing its shape; moving <code>ω</code> changes how fast the vector turns and how compressed the trace is, but not the
+phasor. That is why phasor analysis can drop <span class="arithmatex">\(e^{j\omega t}\)</span> altogether: in a linear circuit at one frequency,
+every voltage and current rotates at the same rate, and only the photographs at <span class="arithmatex">\(t = 0\)</span> differ.</p>
+<h2 id="exercise-3">Exercise 3<a class="headerlink" href="#exercise-3" title="Permanent link">&para;</a></h2>
+<div class="arithmatex">\[
+p(t) = 2VI \cos\omega t \cos(\omega t - \varphi) = VI\cos\varphi + VI\cos(2\omega t - \varphi),
+\]</div>
+<p>by the product-to-sum identity: a constant term <span class="arithmatex">\(P = VI\cos\varphi\)</span> and a cosine at twice the supply frequency
+whose amplitude is <span class="arithmatex">\(VI = S\)</span>, regardless of <span class="arithmatex">\(\varphi\)</span>. <code>instantaneous_power.sample_power(230, 10, 36.87)</code> samples one
+period at 50 Hz with 2 000 points; <code>mean_and_swing</code> returns a mean of 1840.0 W (against <span class="arithmatex">\(VI\cos\varphi = 1840.0\)</span> W)
+and a swing <span class="arithmatex">\((\max - \min)/2\)</span> of 2300.0 VA (against <span class="arithmatex">\(VI = 2300\)</span> VA). The minimum of <span class="arithmatex">\(p(t)\)</span> is <span class="arithmatex">\(-460\)</span> W: twice per
+period the load returns energy to the source, which is what a non-unity power factor means in the time domain.
+The test also checks that the spectrum of <span class="arithmatex">\(p(t) - P\)</span> peaks at the second harmonic. A plot of <span class="arithmatex">\(p(t)\)</span> with the mean
+drawn as a horizontal line shows the 100 Hz ripple around <span class="arithmatex">\(P\)</span> (figure in <code>examples.ipynb</code>, not saved).</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist builds the same signals from a circuit: the load that draws 10 A at <span class="arithmatex">\(36.87^\circ\)</span> from 230 V is
+<span class="arithmatex">\(Z = 23\angle 36.87^\circ = 18.4 + j13.8\ \Omega\)</span>, and a behavioural source multiplies <span class="arithmatex">\(v(t)\)</span> by the load current
+to give <span class="arithmatex">\(p(t)\)</span> as the voltage of node <code>p</code>. The <code>.tran</code> run plots <span class="arithmatex">\(p(t)\)</span> over three periods, and its <code>.meas</code> lines
+give the mean <span class="arithmatex">\(1840.0\)</span> W, the minimum <span class="arithmatex">\(-460.0\)</span> W and the maximum <span class="arithmatex">\(4140.0\)</span> W over the last two, so the swing is
+<span class="arithmatex">\((4140 + 460)/2 = 2300\)</span> VA. Make the load a pure resistor, as the comments describe, and the minimum rises to
+0 W: at power factor 1 no energy returns to the source.</p>
+<pre class="language-spice"><code>Chapter 9, Exercise 3: instantaneous power p(t) = v(t) i(t) of a 230 V, 10 A load at 36.87 degrees
+* Node 1 is the load's terminal, ground is node 0.
+* v(t) = sqrt(2) 230 cos(wt) at 50 Hz: SIN takes its phase in degrees, as a sine, so a cosine needs 90.
+V1 1 0 SIN(0 {230*sqrt(2)} 50 0 0 90)
+* The load draws I = 10 A lagging by 36.87 degrees, so Z = 230/10 at 36.87 degrees = 18.4 + j13.8 ohm:
+* R = 18.4 ohm and L = 13.8 / (2 pi 50) H. VL is a 0 V ammeter: i(vl) is the load current.
+VL 1 a DC 0
+R1 a b 18.4
+L1 b 0 {13.8/(2*3.141592653589793*50)}
+* Bp is a behavioural source whose voltage is the product v(t) i(t): v(p) is p(t) in watts.
+Bp p 0 V=v(1)*i(vl)
+* The run starts from the DC operating point at t = 0, so the load current carries an offset that decays
+* with L/R = 2.4 ms. The plot starts at 40 ms, once it has died out (change 40m to 0 to see it), and the
+* .meas lines cover the last two whole periods, 60 ms to 100 ms. The mean is P = V I cos(phi) = 1840 W, the swing about it S = V I = 2300 VA,
+* and the minimum is 1840 - 2300 = -460 W. Make the load a pure resistor (change R1's line to R1 a 0 18.4
+* and put a * before L1) and the minimum rises to 0 W: p(t) is never negative at power factor 1.
+* interp saves the results every 10 us exactly, so the .meas windows hold whole periods.
+.options interp
+.tran 10u 100m 40m 10u
+.meas tran pavg avg v(p) from=60m to=100m
+.meas tran pmin min v(p) from=60m to=100m
+.meas tran pmax max v(p) from=60m to=100m
+.end
+</code></pre>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
+<h2 id="exercise-4">Exercise 4<a class="headerlink" href="#exercise-4" title="Permanent link">&para;</a></h2>
+<p>From the worked example, <span class="arithmatex">\(Q_{12} = (V_1^2 - V_1 V_2 \cos\delta) / X\)</span>. At <span class="arithmatex">\(\delta = 0\)</span>, <span class="arithmatex">\(Q_{12} = V_1 (V_1 - V_2) / X\)</span>,
+which is positive when <span class="arithmatex">\(V_1 &gt; V_2\)</span> and negative otherwise: reactive power leaves the bus whose voltage magnitude
+is higher. <code>transfer_power(1.05, 1.0, 0.1, 0.0)</code> gives <span class="arithmatex">\(Q_{12} = +0.525\)</span> pu and <code>transfer_power(1.0, 1.05, 0.1, 0.0)</code>
+gives <span class="arithmatex">\(-0.500\)</span> pu (the two are not opposite numbers because <span class="arithmatex">\(Q\)</span> at the sending end also includes the reactive
+power absorbed by the reactance itself, <span class="arithmatex">\(|I|^2 X\)</span>).</p>
+<p>The DC approximation makes two assumptions, and each one kills <span class="arithmatex">\(Q\)</span> in its own way. First, flat voltages
+<span class="arithmatex">\(V_1 = V_2 = 1\)</span>: then <span class="arithmatex">\(Q_{12} = (1 - \cos\delta) / X \approx \delta^2 / (2X)\)</span>, second order in the angle, while
+<span class="arithmatex">\(P_{12} \approx \delta / X\)</span> is first order. At <span class="arithmatex">\(\delta = 10^\circ\)</span> with <span class="arithmatex">\(X = 0.1\)</span> pu, <span class="arithmatex">\(Q_{12} = 0.152\)</span> pu against
+<span class="arithmatex">\(P_{12} = 1.74\)</span> pu, and a linearization around <span class="arithmatex">\(\delta = 0\)</span> keeps only first-order terms, so <span class="arithmatex">\(Q\)</span> drops to zero.
+Second, the DC model does not solve for voltage magnitudes at all: it has no unknown that reactive power could
+determine. In the AC equations <span class="arithmatex">\(Q\)</span> is tied to the magnitudes (as the first part of the exercise shows) and <span class="arithmatex">\(P\)</span>
+to the angles; the DC model keeps the <span class="arithmatex">\(P\)</span>–<span class="arithmatex">\(\theta\)</span> half and discards the <span class="arithmatex">\(Q\)</span>–<span class="arithmatex">\(V\)</span> half. The price is that the DC
+limits ToOp uses must be given in MW, which is Exercise 6.</p>
+<h2 id="exercise-5">Exercise 5<a class="headerlink" href="#exercise-5" title="Permanent link">&para;</a></h2>
+<p>Nodes 0 (ground), 1 and 2. The circuit in <code>ac_nodal.py</code> has a voltage source holding node 1 at
+<span class="arithmatex">\(V_1 = 230\angle 0\)</span> V, a current source injecting <span class="arithmatex">\(I_2 = 5\angle{-30^\circ}\)</span> A into node 2, an <abbr title="Reinforcement learning">RL</abbr> branch
+<span class="arithmatex">\(Z_{RL} = 2 + j5\ \Omega\)</span> between nodes 1 and 2 and an RC branch <span class="arithmatex">\(Z_{RC} = 10 - j4\ \Omega\)</span> from node 2 to ground.
+The admittance matrix is <span class="arithmatex">\(Y = A^\top \operatorname{diag}(1/Z)\, A\)</span>, exactly as in Chapter 8 with <span class="arithmatex">\(1/Z\)</span> instead
+of <span class="arithmatex">\(g\)</span>. Node 1 has a known voltage, so its row leaves the system and its column goes to the right-hand side:
+<abbr title="Kirchhoff's current law">KCL</abbr> at node 2 alone reads <span class="arithmatex">\(Y_{22} V_2 = I_2 - Y_{21} V_1\)</span>, giving <span class="arithmatex">\(V_2 = 225.14\angle{-22.8^\circ}\)</span> V. The product
+<span class="arithmatex">\(Y V\)</span> then returns the net injection at every node; at node 1 it is the current the voltage source must
+supply, <span class="arithmatex">\(I_1 = 16.71\angle 7.4^\circ\)</span> A, which is also the <abbr title="Reinforcement learning">RL</abbr> branch current, and the RC branch carries
+<span class="arithmatex">\(20.90\angle{-1.0^\circ}\)</span> A.</p>
+<p>The power balance is Tellegen's theorem in complex form: <span class="arithmatex">\(\sum_k V_k I_k^* = \sum_b |I_b|^2 Z_b\)</span>. Both sides are
+<span class="arithmatex">\(4927.9 - j351.9\)</span> VA: the sources deliver 4 928 W, all dissipated in the two resistors, and the circuit as a whole
+is slightly capacitive (the RC branch's <span class="arithmatex">\(-j4\ \Omega\)</span> with its larger current outweighs the <span class="arithmatex">\(+j5\ \Omega\)</span> of the
+<abbr title="Reinforcement learning">RL</abbr> branch). The test checks the balance to <span class="arithmatex">\(10^{-9}\)</span>. The same circuit in Octave, with <code>Y \ I</code> replaced by the
+one-unknown division, is <code>ac_nodal.m</code>.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist is the same circuit. Since it is given as impedances, it runs at <span class="arithmatex">\(\omega = 1\)</span> rad/s, where
+<span class="arithmatex">\(+j5\ \Omega\)</span> is a 5 H inductor and <span class="arithmatex">\(-j4\ \Omega\)</span> a <span class="arithmatex">\(1/4\)</span> F capacitor. Its <code>.ac</code> point gives
+<span class="arithmatex">\(V_2 = 225.14\angle{-22.8^\circ}\)</span> V at node 2, the source current <code>i(vi1)</code> <span class="arithmatex">\(= I_1 = 16.71\angle 7.4^\circ\)</span> A
+and the RC branch current <code>i(vrc)</code> <span class="arithmatex">\(= 20.90\angle{-1.0^\circ}\)</span> A. Set the current source to <code>AC 0</code> and node 2
+falls to <span class="arithmatex">\(205.72\angle{-26.6^\circ}\)</span> V, the share of <span class="arithmatex">\(V_1\)</span> alone; the difference, <span class="arithmatex">\(24.08\angle 11.6^\circ\)</span> V, is
+the share of <span class="arithmatex">\(I_2\)</span>, as superposition says.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_2_2">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 9, Exercise 5: complex nodal analysis of a three-node AC circuit
+* Node 0 is ground; V1 holds node 1 at 230 V at angle 0; I2 injects 5 A at -30 degrees into node 2.
+* The circuit is given as impedances, so it runs at w = 1 rad/s (f = 1/(2 pi) Hz), where jX is an
+* inductance of X henry and -jX a capacitance of 1/X farad.
+.param f={1/(2*3.141592653589793)}
+* VI1 is a 0 V ammeter: i(vi1) is I1, the current the voltage source supplies to node 1.
+V1 s 0 AC 230
+VI1 s 1 DC 0
+* RL branch from node 1 to node 2: Z = 2 + j5 ohm, so 2 ohm and 5 H.
+RRL 1 m 2
+LRL m 2 5
+* RC branch from node 2 to ground: Z = 10 - j4 ohm, so 10 ohm and 1/4 F. VRC is its ammeter, i(vrc).
+VRC 2 n DC 0
+RRC n k 10
+CRC k 0 {1/4}
+* "I name n+ n- value" pushes its current out of n-: I2 injects into node 2.
+* Change AC 5 -30 to AC 0 to keep V1 alone: by superposition, the change in v(2) is the current source's share.
+I2 0 2 AC 5 -30
+.ac lin 1 {f} {f}
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">ac_nodal.m</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>V, Iinj, Ib, Sin, Sabs<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">ac_nodal</span><span class="p">(</span>fr, to, z, V1, I2<span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  <span class="c">% Complex nodal analysis of the three-node circuit of Chapter 9, Exercise 5: node 1 is ground, node 2</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  <span class="c">% is held at V1 by a voltage source, node 3 receives the current I2; branches have impedances z between</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  <span class="c">% nodes fr and to (indices from 1). Returns the node voltages, the net injections Y * V (the second one</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  <span class="c">% is the current of the voltage source), the branch currents and the injected and absorbed complex power.</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  <span class="n">m</span> <span class="p">=</span> <span class="nb">numel</span><span class="p">(</span><span class="n">fr</span><span class="p">);</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  <span class="n">A</span> <span class="p">=</span> <span class="nb">zeros</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mi">3</span><span class="p">);</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  <span class="n">A</span><span class="p">(</span><span class="n">sub2ind</span><span class="p">([</span><span class="n">m</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="p">,</span> <span class="n">fr</span><span class="p">))</span> <span class="p">=</span> <span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>  <span class="n">A</span><span class="p">(</span><span class="n">sub2ind</span><span class="p">([</span><span class="n">m</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="p">,</span> <span class="n">to</span><span class="p">))</span> <span class="p">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>  <span class="n">Y</span> <span class="p">=</span> <span class="n">A</span><span class="o">'</span> <span class="o">*</span> <span class="nb">diag</span><span class="p">(</span><span class="mi">1</span> <span class="o">./</span> <span class="n">z</span><span class="p">)</span> <span class="o">*</span> <span class="n">A</span><span class="p">;</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>  <span class="n">V</span> <span class="p">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">;</span> <span class="n">V1</span><span class="p">;</span> <span class="p">(</span><span class="n">I2</span> <span class="o">-</span> <span class="n">Y</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">V1</span><span class="p">)</span> <span class="o">/</span> <span class="n">Y</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)];</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>  <span class="n">Iinj</span> <span class="p">=</span> <span class="n">Y</span> <span class="o">*</span> <span class="n">V</span><span class="p">;</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>  <span class="n">Ib</span> <span class="p">=</span> <span class="p">(</span><span class="n">V</span><span class="p">(</span><span class="n">fr</span><span class="p">)</span> <span class="o">-</span> <span class="n">V</span><span class="p">(</span><span class="n">to</span><span class="p">))</span> <span class="o">./</span> <span class="n">z</span><span class="p">(:);</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>  <span class="n">Sin</span> <span class="p">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">V</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="mi">3</span><span class="p">)</span> <span class="o">.*</span> <span class="nb">conj</span><span class="p">(</span><span class="n">Iinj</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="mi">3</span><span class="p">)));</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>  <span class="n">Sabs</span> <span class="p">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">Ib</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span> <span class="o">.*</span> <span class="n">z</span><span class="p">(:));</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="k">end</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="c">%!test</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="c">%! [V, Iinj, Ib, Sin, Sabs] = ac_nodal([2 3], [3 1], [2 + 5i, 10 - 4i], 230, 5 * exp(-1i * pi / 6));</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="c">%! assert(V(1), 0)</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="c">%! assert(V(2), 230)</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="c">%! assert(Sin, Sabs, 1e-9)                              % Tellegen: injected equals absorbed</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="c">%! assert(abs(Ib(1)), abs(Iinj(2)), 1e-9)               % the voltage source current flows through RL</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="c">%! assert(Iinj(1) + Iinj(2) + Iinj(3), 0, 1e-9)         % KCL over the whole circuit</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
+<h2 id="exercise-6">Exercise 6<a class="headerlink" href="#exercise-6" title="Permanent link">&para;</a></h2>
+<p>The branch can carry at most <span class="arithmatex">\(|S| = V I_{\max}\)</span>. At power factor 0.95 the admissible active power is
+<span class="arithmatex">\(P_{\text{adm}} = 0.95\, V I_{\max}\)</span>, while the DC model allows <span class="arithmatex">\(P_{\max} = V I_{\max}\)</span>. The overestimate, relative to
+what the branch can really carry, is</p>
+<div class="arithmatex">\[
+\frac{P_{\max}}{P_{\text{adm}}} - 1 = \frac{1}{0.95} - 1 = 5.26\ \%
+\]</div>
+<p>(<code>dc_limit_overestimate(0.95)</code>), or 5 % if measured against <span class="arithmatex">\(P_{\max}\)</span> itself. A DC flow at exactly 100 % of the
+limit therefore corresponds to a current 5.3 % above the rating once the reactive part is added, which is one of
+the reasons ToOp's DC results are checked with an AC power flow before they are trusted
+(<a href="../../../part-3-power-systems/ch19-operational-security/">Chapter 19</a>).</p>
+<h2 id="exercise-7">Exercise 7<a class="headerlink" href="#exercise-7" title="Permanent link">&para;</a></h2>
+<p>Take the load voltage as reference, <span class="arithmatex">\(V_r = 11\,000\angle 0\)</span> V. The load draws <span class="arithmatex">\(S_\text{load} = P + jQ\)</span> with
+<span class="arithmatex">\(Q = P \tan(\arccos \text{pf})\)</span>, so its current is <span class="arithmatex">\(I = (S_\text{load}/V_r)^* = (P - jQ)/V_r\)</span>, the sending end sits
+at <span class="arithmatex">\(V_s = V_r + Z I\)</span> and delivers <span class="arithmatex">\(S_s = V_s I^*\)</span>.</p>
+<p><strong>(a)</strong> <code>feeder_power_factor.py</code> tabulates, for <span class="arithmatex">\(P = 1.2\)</span> MW and <span class="arithmatex">\(Z = 1.5 + j3\ \Omega\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th>pf</th>
+<th><span class="arithmatex">\(Q\)</span> (kvar)</th>
+<th><span class="arithmatex">\(\lvert I\rvert\)</span> (A)</th>
+<th><span class="arithmatex">\(P_\text{loss}\)</span> (kW)</th>
+<th><span class="arithmatex">\(Q_\text{loss}\)</span> (kvar)</th>
+<th><span class="arithmatex">\(\lvert V_s\rvert\)</span> (V)</th>
+<th>drop (V)</th>
+<th><span class="arithmatex">\((RP + XQ)/V_r\)</span> (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.70</td>
+<td>1 224.2</td>
+<td>155.84</td>
+<td>36.43</td>
+<td>72.86</td>
+<td>11 498.6</td>
+<td>498.6</td>
+<td>497.5</td>
+</tr>
+<tr>
+<td>0.85</td>
+<td>743.7</td>
+<td>128.34</td>
+<td>24.71</td>
+<td>49.42</td>
+<td>11 368.7</td>
+<td>368.7</td>
+<td>366.5</td>
+</tr>
+<tr>
+<td>0.95</td>
+<td>394.4</td>
+<td>114.83</td>
+<td>19.78</td>
+<td>39.56</td>
+<td>11 274.5</td>
+<td>274.5</td>
+<td>271.2</td>
+</tr>
+<tr>
+<td>1.00</td>
+<td>0</td>
+<td>109.09</td>
+<td>17.85</td>
+<td>35.70</td>
+<td>11 168.4</td>
+<td>168.4</td>
+<td>163.6</td>
+</tr>
+</tbody>
+</table>
+<p>Complex power is conserved along the feeder (Tellegen again, as in Exercise 5): what the source sends is what the
+load takes plus what the feeder absorbs, <span class="arithmatex">\(S_s = S_\text{load} + |I|^2 Z\)</span>. At pf 0.70, <span class="arithmatex">\(S_s = 1\,236.4 + j1\,297.1\)</span>
+kVA <span class="arithmatex">\(= (1\,200 + j1\,224.2) + (36.43 + j72.86)\)</span> kVA; the program checks the identity for all four rows. The
+feeder absorbs reactive power too, <span class="arithmatex">\(|I|^2 X\)</span>, here twice its active losses because <span class="arithmatex">\(X = 2R\)</span>: a line is a
+consumer of vars, and at low power factor the source must supply both the load's <span class="arithmatex">\(Q\)</span> and the line's.</p>
+<p><strong>(b)</strong> <span class="arithmatex">\(|I| = |S_\text{load}|/V_r = P/(V_r\,\text{pf})\)</span>, so</p>
+<div class="arithmatex">\[
+P_\text{loss} = |I|^2 R = \frac{P^2 R}{V_r^2\,\text{pf}^2} \propto \frac{1}{\text{pf}^2}
+\]</div>
+<p>at fixed <span class="arithmatex">\(P\)</span> and <span class="arithmatex">\(V_r\)</span>. From the table, <span class="arithmatex">\(36.43 / 17.85 = 2.041 = 1/0.70^2\)</span>: the same megawatt delivered at
+pf 0.70 costs twice the losses of unity power factor.</p>
+<p><strong>(c)</strong> Writing <span class="arithmatex">\(Z I = (R + jX)(P - jQ)/V_r\)</span> splits the drop into a part in phase with <span class="arithmatex">\(V_r\)</span>,
+<span class="arithmatex">\((RP + XQ)/V_r\)</span>, and a part in quadrature, <span class="arithmatex">\((XP - RQ)/V_r\)</span>. The magnitude <span class="arithmatex">\(|V_s|\)</span> is decided mostly by the first;
+the second only tilts <span class="arithmatex">\(V_s\)</span> and adds about its square over <span class="arithmatex">\(2V_r\)</span>. The quadrature part is 160.3 V at pf 0.70 and
+327.3 V at pf 1.0, which is why the approximation is off by about 1 V in the first row and by about 5 V in the
+last. Either way it shows where the drop comes from: on this feeder <span class="arithmatex">\(X Q\)</span> dominates at low power factor, and
+the drop falls from 498.6 V to 168.4 V as <span class="arithmatex">\(Q\)</span> goes to zero, with the same active power delivered.</p>
+<p><strong>(d)</strong> The capacitor must supply the difference between the reactive power at 0.70 and at 0.95,
+<span class="arithmatex">\(Q_C = P(\tan\varphi_1 - \tan\varphi_2) = 1\,224.2 - 394.4 = 829.8\)</span> kvar, and <span class="arithmatex">\(C = Q_C/(\omega V_r^2) = 21.8\
+\mu\text{F}\)</span> (<code>correction_capacitor</code> from Exercise 1's <code>rl_load.py</code>, reused). The feeder then carries the current
+of the 0.95 row: the losses fall from 36.43 kW to 19.78 kW, a saving of 16.65 kW, and the drop from 498.6 V to
+274.5 V. A capacitor at the load relieves the whole feeder, not only the power factor the meter sees.</p>
+<p>For ToOp: a DC model sees only the 1.2 MW and gives the same flow in all four rows. The AC validation sees the
+losses, the reactive power the line consumes and the voltage drop, all of them driven by <span class="arithmatex">\(Q\)</span>.</p>
+<div class="highlight"><span class="filename">feeder_power_factor.py</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="sd">"""Losses and voltage drop of a single-phase feeder against the power factor of its load (Chapter 9).</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="sd">The load draws P at power factor pf (lagging) with its voltage Vr held at angle zero, so</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="sd">Q = P tan(acos pf), I = (P − jQ) / Vr, and the sending end sees Vs = Vr + Z I and Ss = Vs I*.</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="sd">Complex power is conserved along the feeder: Ss = Sload + |I|² Z, so the losses are |I|² R and |I|² X.</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="sd">At fixed P and Vr, |I| = P / (Vr pf), hence the losses scale as 1 / pf². The magnitude drop</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="sd">|Vs| − |Vr| is close to (R P + X Q) / Vr, the part of Z I in phase with Vr; the part in quadrature,</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="sd">(X P − R Q) / Vr, adds roughly its square over 2 Vr. A capacitor at the load end that raises pf to a target</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="sd">supplies Qc = P (tan φ1 − tan φ2), C = Qc / (ω Vr²) (rl_load.correction_capacitor).</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="sd">"""</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rl_load</span><span class="w"> </span><span class="kn">import</span> <span class="n">correction_capacitor</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="n">V_LOAD</span> <span class="o">=</span> <span class="mf">11e3</span>  <span class="c1"># V, held at the load end</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="n">P_LOAD</span> <span class="o">=</span> <span class="mf">1.2e6</span>  <span class="c1"># W</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="n">Z_FEEDER</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">+</span> <span class="mf">3.0</span><span class="n">j</span>  <span class="c1"># ohm</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="n">F_HZ</span> <span class="o">=</span> <span class="mf">50.0</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="n">POWER_FACTORS</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.70</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="k">def</span><span class="w"> </span><span class="nf">feeder_state</span><span class="p">(</span><span class="n">p_w</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">pf</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">v_r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">complex</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">complex</span> <span class="o">|</span> <span class="nb">float</span><span class="p">]:</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">    </span><span class="sd">"""Load Q, current, sending-end voltage and power, losses, and the drop and its approximation."""</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>    <span class="n">q_var</span> <span class="o">=</span> <span class="n">p_w</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">acos</span><span class="p">(</span><span class="n">pf</span><span class="p">))</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>    <span class="n">s_load</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">p_w</span><span class="p">,</span> <span class="n">q_var</span><span class="p">)</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>    <span class="n">i</span> <span class="o">=</span> <span class="p">(</span><span class="n">s_load</span> <span class="o">/</span> <span class="n">v_r</span><span class="p">)</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>    <span class="n">v_s</span> <span class="o">=</span> <span class="n">v_r</span> <span class="o">+</span> <span class="n">z</span> <span class="o">*</span> <span class="n">i</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>    <span class="n">s_s</span> <span class="o">=</span> <span class="n">v_s</span> <span class="o">*</span> <span class="n">i</span><span class="o">.</span><span class="n">conjugate</span><span class="p">()</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>    <span class="n">s_loss</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">z</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>        <span class="s1">'q_var'</span><span class="p">:</span> <span class="n">q_var</span><span class="p">,</span>
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>        <span class="s1">'i_a'</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">i</span><span class="p">),</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>        <span class="s1">'s_load'</span><span class="p">:</span> <span class="n">s_load</span><span class="p">,</span>
+<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>        <span class="s1">'s_s'</span><span class="p">:</span> <span class="n">s_s</span><span class="p">,</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>        <span class="s1">'s_loss'</span><span class="p">:</span> <span class="n">s_loss</span><span class="p">,</span>
+<a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>        <span class="s1">'balance_error'</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">s_s</span> <span class="o">-</span> <span class="p">(</span><span class="n">s_load</span> <span class="o">+</span> <span class="n">s_loss</span><span class="p">)),</span>
+<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a>        <span class="s1">'v_s'</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v_s</span><span class="p">),</span>
+<a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a>        <span class="s1">'drop_v'</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v_s</span><span class="p">)</span> <span class="o">-</span> <span class="n">v_r</span><span class="p">,</span>
+<a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a>        <span class="s1">'drop_approx_v'</span><span class="p">:</span> <span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">real</span> <span class="o">*</span> <span class="n">p_w</span> <span class="o">+</span> <span class="n">z</span><span class="o">.</span><span class="n">imag</span> <span class="o">*</span> <span class="n">q_var</span><span class="p">)</span> <span class="o">/</span> <span class="n">v_r</span><span class="p">,</span>
+<a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a>        <span class="s1">'quadrature_v'</span><span class="p">:</span> <span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">imag</span> <span class="o">*</span> <span class="n">p_w</span> <span class="o">-</span> <span class="n">z</span><span class="o">.</span><span class="n">real</span> <span class="o">*</span> <span class="n">q_var</span><span class="p">)</span> <span class="o">/</span> <span class="n">v_r</span><span class="p">,</span>
+<a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a>    <span class="p">}</span>
+<a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a>
+<a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a>
+<a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a><span class="k">def</span><span class="w"> </span><span class="nf">pf_table</span><span class="p">(</span><span class="n">p_w</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">v_r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">pfs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a><span class="w">    </span><span class="sd">"""One row per power factor with the quantities of part (a) and the drop of part (c), in kvar, A, kW, V."""</span>
+<a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a>    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a>    <span class="k">for</span> <span class="n">pf</span> <span class="ow">in</span> <span class="n">pfs</span><span class="p">:</span>
+<a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a>        <span class="n">st</span> <span class="o">=</span> <span class="n">feeder_state</span><span class="p">(</span><span class="n">p_w</span><span class="p">,</span> <span class="n">pf</span><span class="p">,</span> <span class="n">v_r</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
+<a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+<a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a>            <span class="p">{</span>
+<a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a>                <span class="s1">'pf'</span><span class="p">:</span> <span class="n">pf</span><span class="p">,</span>
+<a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a>                <span class="s1">'Q (kvar)'</span><span class="p">:</span> <span class="n">st</span><span class="p">[</span><span class="s1">'q_var'</span><span class="p">]</span> <span class="o">/</span> <span class="mf">1e3</span><span class="p">,</span>
+<a id="__codelineno-3-55" name="__codelineno-3-55" href="#__codelineno-3-55"></a>                <span class="s1">'|I| (A)'</span><span class="p">:</span> <span class="n">st</span><span class="p">[</span><span class="s1">'i_a'</span><span class="p">],</span>
+<a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a>                <span class="s1">'P_loss (kW)'</span><span class="p">:</span> <span class="n">st</span><span class="p">[</span><span class="s1">'s_loss'</span><span class="p">]</span><span class="o">.</span><span class="n">real</span> <span class="o">/</span> <span class="mf">1e3</span><span class="p">,</span>
+<a id="__codelineno-3-57" name="__codelineno-3-57" href="#__codelineno-3-57"></a>                <span class="s1">'Q_loss (kvar)'</span><span class="p">:</span> <span class="n">st</span><span class="p">[</span><span class="s1">'s_loss'</span><span class="p">]</span><span class="o">.</span><span class="n">imag</span> <span class="o">/</span> <span class="mf">1e3</span><span class="p">,</span>
+<a id="__codelineno-3-58" name="__codelineno-3-58" href="#__codelineno-3-58"></a>                <span class="s1">'|Vs| (V)'</span><span class="p">:</span> <span class="n">st</span><span class="p">[</span><span class="s1">'v_s'</span><span class="p">],</span>
+<a id="__codelineno-3-59" name="__codelineno-3-59" href="#__codelineno-3-59"></a>                <span class="s1">'drop (V)'</span><span class="p">:</span> <span class="n">st</span><span class="p">[</span><span class="s1">'drop_v'</span><span class="p">],</span>
+<a id="__codelineno-3-60" name="__codelineno-3-60" href="#__codelineno-3-60"></a>                <span class="s1">'(RP+XQ)/V (V)'</span><span class="p">:</span> <span class="n">st</span><span class="p">[</span><span class="s1">'drop_approx_v'</span><span class="p">],</span>
+<a id="__codelineno-3-61" name="__codelineno-3-61" href="#__codelineno-3-61"></a>            <span class="p">}</span>
+<a id="__codelineno-3-62" name="__codelineno-3-62" href="#__codelineno-3-62"></a>        <span class="p">)</span>
+<a id="__codelineno-3-63" name="__codelineno-3-63" href="#__codelineno-3-63"></a>    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<a id="__codelineno-3-64" name="__codelineno-3-64" href="#__codelineno-3-64"></a>
+<a id="__codelineno-3-65" name="__codelineno-3-65" href="#__codelineno-3-65"></a>
+<a id="__codelineno-3-66" name="__codelineno-3-66" href="#__codelineno-3-66"></a><span class="k">def</span><span class="w"> </span><span class="nf">capacitor_relief</span><span class="p">(</span>
+<a id="__codelineno-3-67" name="__codelineno-3-67" href="#__codelineno-3-67"></a>    <span class="n">p_w</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">pf_from</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">pf_to</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">v_r</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">f_hz</span><span class="p">:</span> <span class="nb">float</span>
+<a id="__codelineno-3-68" name="__codelineno-3-68" href="#__codelineno-3-68"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<a id="__codelineno-3-69" name="__codelineno-3-69" href="#__codelineno-3-69"></a><span class="w">    </span><span class="sd">"""Capacitor (var, farad) at the load end that raises pf_from to pf_to, and the losses (W) before and after."""</span>
+<a id="__codelineno-3-70" name="__codelineno-3-70" href="#__codelineno-3-70"></a>    <span class="n">q_c</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">correction_capacitor</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">p_w</span><span class="p">,</span> <span class="n">p_w</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">acos</span><span class="p">(</span><span class="n">pf_from</span><span class="p">))),</span> <span class="n">pf_to</span><span class="p">,</span> <span class="n">v_r</span><span class="p">,</span> <span class="n">f_hz</span><span class="p">)</span>
+<a id="__codelineno-3-71" name="__codelineno-3-71" href="#__codelineno-3-71"></a>    <span class="n">before</span> <span class="o">=</span> <span class="n">feeder_state</span><span class="p">(</span><span class="n">p_w</span><span class="p">,</span> <span class="n">pf_from</span><span class="p">,</span> <span class="n">v_r</span><span class="p">,</span> <span class="n">z</span><span class="p">)[</span><span class="s1">'s_loss'</span><span class="p">]</span><span class="o">.</span><span class="n">real</span>
+<a id="__codelineno-3-72" name="__codelineno-3-72" href="#__codelineno-3-72"></a>    <span class="n">after</span> <span class="o">=</span> <span class="n">feeder_state</span><span class="p">(</span><span class="n">p_w</span><span class="p">,</span> <span class="n">pf_to</span><span class="p">,</span> <span class="n">v_r</span><span class="p">,</span> <span class="n">z</span><span class="p">)[</span><span class="s1">'s_loss'</span><span class="p">]</span><span class="o">.</span><span class="n">real</span>
+<a id="__codelineno-3-73" name="__codelineno-3-73" href="#__codelineno-3-73"></a>    <span class="k">return</span> <span class="n">q_c</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">before</span><span class="p">,</span> <span class="n">after</span>
+<a id="__codelineno-3-74" name="__codelineno-3-74" href="#__codelineno-3-74"></a>
+<a id="__codelineno-3-75" name="__codelineno-3-75" href="#__codelineno-3-75"></a>
+<a id="__codelineno-3-76" name="__codelineno-3-76" href="#__codelineno-3-76"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-3-77" name="__codelineno-3-77" href="#__codelineno-3-77"></a><span class="w">    </span><span class="sd">"""Print every number of Exercise 7."""</span>
+<a id="__codelineno-3-78" name="__codelineno-3-78" href="#__codelineno-3-78"></a>    <span class="n">table</span> <span class="o">=</span> <span class="n">pf_table</span><span class="p">(</span><span class="n">P_LOAD</span><span class="p">,</span> <span class="n">V_LOAD</span><span class="p">,</span> <span class="n">Z_FEEDER</span><span class="p">,</span> <span class="n">POWER_FACTORS</span><span class="p">)</span>
+<a id="__codelineno-3-79" name="__codelineno-3-79" href="#__codelineno-3-79"></a>    <span class="nb">print</span><span class="p">(</span><span class="s1">'(a), (c) 1.2 MW at 11 kV through Z = 1.5 + j3 ohm'</span><span class="p">)</span>
+<a id="__codelineno-3-80" name="__codelineno-3-80" href="#__codelineno-3-80"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">))</span>
+<a id="__codelineno-3-81" name="__codelineno-3-81" href="#__codelineno-3-81"></a>    <span class="k">for</span> <span class="n">pf</span> <span class="ow">in</span> <span class="n">POWER_FACTORS</span><span class="p">:</span>
+<a id="__codelineno-3-82" name="__codelineno-3-82" href="#__codelineno-3-82"></a>        <span class="n">st</span> <span class="o">=</span> <span class="n">feeder_state</span><span class="p">(</span><span class="n">P_LOAD</span><span class="p">,</span> <span class="n">pf</span><span class="p">,</span> <span class="n">V_LOAD</span><span class="p">,</span> <span class="n">Z_FEEDER</span><span class="p">)</span>
+<a id="__codelineno-3-83" name="__codelineno-3-83" href="#__codelineno-3-83"></a>        <span class="n">s_s</span> <span class="o">=</span> <span class="n">st</span><span class="p">[</span><span class="s1">'s_s'</span><span class="p">]</span> <span class="o">/</span> <span class="mf">1e3</span>
+<a id="__codelineno-3-84" name="__codelineno-3-84" href="#__codelineno-3-84"></a>        <span class="n">balanced</span> <span class="o">=</span> <span class="n">st</span><span class="p">[</span><span class="s1">'balance_error'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-6</span>
+<a id="__codelineno-3-85" name="__codelineno-3-85" href="#__codelineno-3-85"></a>        <span class="nb">print</span><span class="p">(</span>
+<a id="__codelineno-3-86" name="__codelineno-3-86" href="#__codelineno-3-86"></a>            <span class="sa">f</span><span class="s1">'pf </span><span class="si">{</span><span class="n">pf</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">: Ss = </span><span class="si">{</span><span class="n">s_s</span><span class="o">.</span><span class="n">real</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> + j</span><span class="si">{</span><span class="n">s_s</span><span class="o">.</span><span class="n">imag</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> kVA, Ss = Sload + |I|^2 Z: </span><span class="si">{</span><span class="n">balanced</span><span class="si">}</span><span class="s1">, '</span>
+<a id="__codelineno-3-87" name="__codelineno-3-87" href="#__codelineno-3-87"></a>            <span class="sa">f</span><span class="s1">'quadrature part of the drop (XP - RQ)/V = </span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s2">"quadrature_v"</span><span class="p">]</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> V'</span>
+<a id="__codelineno-3-88" name="__codelineno-3-88" href="#__codelineno-3-88"></a>        <span class="p">)</span>
+<a id="__codelineno-3-89" name="__codelineno-3-89" href="#__codelineno-3-89"></a>    <span class="n">loss</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s1">'P_loss (kW)'</span><span class="p">]</span>
+<a id="__codelineno-3-90" name="__codelineno-3-90" href="#__codelineno-3-90"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(b) losses at 0.70 / at 1.0 = </span><span class="si">{</span><span class="n">loss</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">loss</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, 1 / 0.70^2 = </span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.7</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-3-91" name="__codelineno-3-91" href="#__codelineno-3-91"></a>    <span class="n">q_c</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">before</span><span class="p">,</span> <span class="n">after</span> <span class="o">=</span> <span class="n">capacitor_relief</span><span class="p">(</span><span class="n">P_LOAD</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="n">V_LOAD</span><span class="p">,</span> <span class="n">Z_FEEDER</span><span class="p">,</span> <span class="n">F_HZ</span><span class="p">)</span>
+<a id="__codelineno-3-92" name="__codelineno-3-92" href="#__codelineno-3-92"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(d) Qc = </span><span class="si">{</span><span class="n">q_c</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> kvar, C = </span><span class="si">{</span><span class="n">c</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> uF'</span><span class="p">)</span>
+<a id="__codelineno-3-93" name="__codelineno-3-93" href="#__codelineno-3-93"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    losses </span><span class="si">{</span><span class="n">before</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kW -&gt; </span><span class="si">{</span><span class="n">after</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kW, saved </span><span class="si">{</span><span class="p">(</span><span class="n">before</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">after</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kW'</span><span class="p">)</span>
+<a id="__codelineno-3-94" name="__codelineno-3-94" href="#__codelineno-3-94"></a>
+<a id="__codelineno-3-95" name="__codelineno-3-95" href="#__codelineno-3-95"></a>
+<a id="__codelineno-3-96" name="__codelineno-3-96" href="#__codelineno-3-96"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<a id="__codelineno-3-97" name="__codelineno-3-97" href="#__codelineno-3-97"></a>    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">feeder_power_factor.m</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>Q, I, Sloss, Vs, Ss, drop, drop_approx<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">feeder_power_factor</span><span class="p">(</span>P, pf, Vr, Z<span class="p">)</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  <span class="c">% Single-phase feeder of impedance Z feeding a load P at power factor pf (lagging, a vector is</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  <span class="c">% allowed) whose voltage Vr is held at angle zero (Chapter 9, Exercise 7). Returns the load's Q,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  <span class="c">% the current magnitude, the feeder losses |I|^2 Z, the sending-end voltage magnitude and complex</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  <span class="c">% power, the magnitude drop |Vs| - Vr and its approximation (R P + X Q) / Vr.</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  <span class="n">Q</span> <span class="p">=</span> <span class="n">P</span> <span class="o">*</span> <span class="nb">tan</span><span class="p">(</span><span class="nb">acos</span><span class="p">(</span><span class="n">pf</span><span class="p">));</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  <span class="n">Ic</span> <span class="p">=</span> <span class="nb">conj</span><span class="p">((</span><span class="n">P</span> <span class="o">+</span> <span class="mi">1</span><span class="n">i</span> <span class="o">*</span> <span class="n">Q</span><span class="p">)</span> <span class="o">/</span> <span class="n">Vr</span><span class="p">);</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>  <span class="no">I</span> <span class="p">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">Ic</span><span class="p">);</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>  <span class="n">Sloss</span> <span class="p">=</span> <span class="no">I</span><span class="o">.^</span><span class="mi">2</span> <span class="o">*</span> <span class="n">Z</span><span class="p">;</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>  <span class="n">Vs_ph</span> <span class="p">=</span> <span class="n">Vr</span> <span class="o">+</span> <span class="n">Z</span> <span class="o">*</span> <span class="n">Ic</span><span class="p">;</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>  <span class="n">Vs</span> <span class="p">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">Vs_ph</span><span class="p">);</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>  <span class="n">Ss</span> <span class="p">=</span> <span class="n">Vs_ph</span> <span class="o">.*</span> <span class="nb">conj</span><span class="p">(</span><span class="n">Ic</span><span class="p">);</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>  <span class="n">drop</span> <span class="p">=</span> <span class="n">Vs</span> <span class="o">-</span> <span class="n">Vr</span><span class="p">;</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>  <span class="n">drop_approx</span> <span class="p">=</span> <span class="p">(</span><span class="nb">real</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span> <span class="o">*</span> <span class="n">P</span> <span class="o">+</span> <span class="nb">imag</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span> <span class="o">*</span> <span class="n">Q</span><span class="p">)</span> <span class="o">/</span> <span class="n">Vr</span><span class="p">;</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">end</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c">%!test</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="c">%! pf = [0.70 0.85 0.95 1.0];</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="c">%! [Q, I, Sloss, Vs, Ss, drop, drop_approx] = feeder_power_factor(1.2e6, pf, 11e3, 1.5 + 3i);</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="c">%! assert(Q / 1e3, [1224.2 743.7 394.4 0], 0.05)</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="c">%! assert(I, [155.84 128.34 114.83 109.09], 5e-3)</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="c">%! assert(real(Sloss) / 1e3, [36.43 24.71 19.78 17.85], 5e-3)</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="c">%! assert(imag(Sloss) / 1e3, [72.86 49.42 39.56 35.70], 5e-3)</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="c">%! assert(Vs, [11498.6 11368.7 11274.5 11168.4], 0.05)</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="c">%! assert(drop_approx, [497.5 366.5 271.2 163.6], 0.05)</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="c">%! assert(Ss, 1.2e6 + 1i * Q + Sloss, 1e-6)           % complex power is conserved along the feeder</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="c">%! assert(Ss(1) / 1e3, 1236.4 + 1297.1i, 0.06)</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="c">%! assert(real(Sloss) / real(Sloss(end)), 1 ./ pf.^2, 1e-12)</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="c">%!test</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="c">%! Qc = 1.2e6 * (tan(acos(0.70)) - tan(acos(0.95)));    % capacitor at the load end, 0.70 -&gt; 0.95</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="c">%! C = Qc / (2 * pi * 50 * 11e3^2);</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="c">%! assert(Qc / 1e3, 829.8, 0.05)</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="c">%! assert(C * 1e6, 21.8, 0.05)</span>
+</code></pre></div>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
+<h2 id="exercise-8">Exercise 8<a class="headerlink" href="#exercise-8" title="Permanent link">&para;</a></h2>
+<p>The common node's voltage follows from <abbr title="Kirchhoff's current law">KCL</abbr> at that node (Millman's theorem),</p>
+<div class="arithmatex">\[
+V = \frac{E_1/Z_1 + E_2/Z_2}{1/Z_1 + 1/Z_2 + 1/Z_L},
+\]</div>
+<p>and a source that is switched off becomes a short circuit that leaves its impedance in place. The load current
+is <span class="arithmatex">\(I_L = V/Z_L\)</span> and the current out of source 1 towards the node is <span class="arithmatex">\(I_1 = (E_1 - V)/Z_1\)</span>.</p>
+<p><strong>(a)</strong> <code>power_superposition.py</code> gives <span class="arithmatex">\(I_L = 11.198\angle -28.00^\circ\)</span> A with <span class="arithmatex">\(E_1\)</span> alone,
+<span class="arithmatex">\(8.604\angle -34.29^\circ\)</span> A with <span class="arithmatex">\(E_2\)</span> alone, and <span class="arithmatex">\(19.773\angle -30.74^\circ\)</span> A with both, exactly the phasor sum
+of the two: the circuit is linear, so currents and voltages superpose.</p>
+<p><strong>(b)</strong> Power is quadratic in the current. With <span class="arithmatex">\(E_1\)</span> alone the load takes <span class="arithmatex">\(1\,254.0\)</span> W, with <span class="arithmatex">\(E_2\)</span> alone
+<span class="arithmatex">\(740.3\)</span> W; the sum, <span class="arithmatex">\(1\,994.3\)</span> W, is about half the <span class="arithmatex">\(3\,909.7\)</span> W the load takes with both sources. The missing term
+comes from expanding the square,</p>
+<div class="arithmatex">\[
+|I_a + I_b|^2 R = |I_a|^2 R + |I_b|^2 R + 2\,\text{Re}(I_a I_b^*)\,R ,
+\]</div>
+<p>and the cross term <span class="arithmatex">\(2\,\text{Re}(I_a I_b^*)\,R = 1\,915.4\)</span> W closes the gap. It is nearly as large as the two
+partial powers together because the two partial currents are almost in phase.</p>
+<p><strong>(c)</strong> The current through <span class="arithmatex">\(Z_1\)</span> is <span class="arithmatex">\(53.777\angle -69.22^\circ\)</span> A with <span class="arithmatex">\(E_1\)</span> alone (source 1 feeds both the load
+and the short-circuited branch of source 2) and <span class="arithmatex">\(44.950\angle 91.54^\circ\)</span> A with <span class="arithmatex">\(E_2\)</span> alone, nearly opposite in
+phase: source 2 now drives current from the node back into the short circuit that replaced source 1. With both
+sources acting the two nearly cancel, leaving <span class="arithmatex">\(18.653\angle -16.65^\circ\)</span> A. The partial magnitudes add up to
+98.73 A, 5.29 times the real current. A current limit is a bound on a magnitude, and magnitudes do not superpose:
+partial flows of opposite phase cancel, so neither their magnitudes nor their sum say how loaded the branch is.
+This is why ToOp can add DC flow contributions (<abbr title="Power transfer distribution factor">PTDF</abbr> and <abbr title="Line outage distribution factor">LODF</abbr> terms are linear in the injections, signed real
+numbers that cancel the way the phasors do here) but checks AC loadings, <span class="arithmatex">\(|I|\)</span> against its limit, only on the
+solved AC state (<a href="../../../part-3-power-systems/ch19-operational-security/">Chapter 19</a>).</p>
+<p><strong>(d)</strong> At 150 Hz every reactance is three times larger for <span class="arithmatex">\(E_2\)</span>: <span class="arithmatex">\(Z_1 = 0.5 + j6\)</span>, <span class="arithmatex">\(Z_2 = 0.8 + j7.5\)</span> and
+<span class="arithmatex">\(Z_L = 10 + j12\ \Omega\)</span>. Its load current is <span class="arithmatex">\(5.405\angle -65.34^\circ\)</span> A and its power 292.2 W. The current is
+now <span class="arithmatex">\(i_L(t) = \sqrt{2}\,|I_a|\cos(\omega t + \theta_a) + \sqrt{2}\,|I_b|\cos(3\omega t + \theta_b)\)</span>; over one
+period of 50 Hz (20 ms) the mean of the product <span class="arithmatex">\(\cos(\omega t + \theta_a)\cos(3\omega t + \theta_b)\)</span> is zero,
+whatever the phases, so the cross term vanishes and the powers add: <span class="arithmatex">\(1\,254.0 + 292.2 = 1\,546.2\)</span> W, the same value
+as the sampled mean of <span class="arithmatex">\(R_L\, i_L^2\)</span> over 20 000 points. Superposition of powers holds for sources at different
+frequencies, never for sources at the same frequency, which is the case of every generator in a power system.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist of (a)–(c) runs the circuit at 50 Hz, each reactance written as an inductance. With both
+sources the load current <code>i(vil)</code> is <span class="arithmatex">\(19.773\angle -30.74^\circ\)</span> A and the current through <span class="arithmatex">\(Z_1\)</span>, <code>i(vi1)</code>, is
+<span class="arithmatex">\(18.653\angle -16.65^\circ\)</span> A. Switch one source off by setting its <code>AC</code> value to <code>AC 0</code>: the load current
+becomes <span class="arithmatex">\(11.198\angle -28.00^\circ\)</span> A with <span class="arithmatex">\(E_1\)</span> alone and <span class="arithmatex">\(8.604\angle -34.29^\circ\)</span> A with <span class="arithmatex">\(E_2\)</span> alone, whose
+phasor sum is the current with both, while <span class="arithmatex">\(10\,|I_L|^2\)</span> gives <span class="arithmatex">\(1\,254.0\)</span> W, <span class="arithmatex">\(740.3\)</span> W and <span class="arithmatex">\(3\,909.7\)</span> W.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_3_2">Python</label><label for="__tabbed_3_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 9, Exercise 8 (a)-(c): two 50 Hz sources feeding a common load, by superposition
+* Node n is the common node, ground is node 0. The .ac phasors are RMS values.
+* Each reactance X at 50 Hz is an inductance X / (2 pi 50) H.
+.param w={2*3.141592653589793*50}
+* The sources are VE1 and VE2: in SPICE a name that starts with E is a controlled source, not a voltage source.
+* Source 1: E1 = 230 V at 0 degrees behind Z1 = 0.5 + j2 ohm. VI1 is a 0 V ammeter: i(vi1) is the current
+* through Z1, from source 1 towards node n.
+VE1 s1 0 AC 230 0
+VI1 s1 a1 DC 0
+R1 a1 b1 0.5
+L1 b1 n {2/w}
+* Source 2: E2 = 225 V at -10 degrees behind Z2 = 0.8 + j2.5 ohm.
+VE2 s2 0 AC 225 -10
+R2 s2 b2 0.8
+L2 b2 n {2.5/w}
+* The load ZL = 10 + j4 ohm. VIL is its ammeter: i(vil) is the load current IL, and the load power is
+* 10 |i(vil)|^2 W.
+VIL n c DC 0
+RL c d 10
+LL d 0 {4/w}
+* Switch a source off by changing its AC 230 0 (or AC 225 -10) to AC 0: it becomes a short circuit that
+* keeps its impedance. The two partial load currents add up to IL, but their powers do not add up.
+.ac lin 1 50 50
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">power_superposition.py</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="sd">"""Superposition of two AC sources: phasor currents add, powers and current magnitudes do not (Chapter 9).</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="sd">Two sources E1 behind Z1 and E2 behind Z2 feed a common node loaded by ZL. The node voltage is</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="sd">V = (E1/Z1 + E2/Z2) / (1/Z1 + 1/Z2 + 1/ZL) (Millman); a source switched off is a short circuit and</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="sd">leaves its impedance in place. The load current is IL = V / ZL and the current out of source 1 is</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="sd">I1 = (E1 − V) / Z1. With partial currents Ia and Ib, |Ia + Ib|² R = |Ia|² R + |Ib|² R + 2 Re(Ia Ib*) R:</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="sd">the cross term is why powers do not add. At different frequencies the cross term averages to zero over</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="sd">a common period, and the powers add again.</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="sd">"""</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="kn">import</span><span class="w"> </span><span class="nn">cmath</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="n">E1</span> <span class="o">=</span> <span class="mf">230.0</span> <span class="o">+</span> <span class="mf">0.0</span><span class="n">j</span>  <span class="c1"># V rms</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="n">E2</span> <span class="o">=</span> <span class="mf">225.0</span> <span class="o">*</span> <span class="n">cmath</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mf">10.0</span><span class="p">))</span>  <span class="c1"># V rms</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="n">Z1</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="mf">2.0</span><span class="n">j</span>  <span class="c1"># ohm at 50 Hz</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="n">Z2</span> <span class="o">=</span> <span class="mf">0.8</span> <span class="o">+</span> <span class="mf">2.5</span><span class="n">j</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="n">ZL</span> <span class="o">=</span> <span class="mf">10.0</span> <span class="o">+</span> <span class="mf">4.0</span><span class="n">j</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="n">F_HZ</span> <span class="o">=</span> <span class="mf">50.0</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="k">def</span><span class="w"> </span><span class="nf">node_voltage</span><span class="p">(</span><span class="n">e1</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">e2</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">z1</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">z2</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">zl</span><span class="p">:</span> <span class="nb">complex</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">complex</span><span class="p">:</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="w">    </span><span class="sd">"""Voltage of the common node, by Millman's theorem."""</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">e1</span> <span class="o">/</span> <span class="n">z1</span> <span class="o">+</span> <span class="n">e2</span> <span class="o">/</span> <span class="n">z2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">z1</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">z2</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">zl</span><span class="p">)</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="k">def</span><span class="w"> </span><span class="nf">currents</span><span class="p">(</span><span class="n">e1</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">e2</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">z1</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">z2</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">zl</span><span class="p">:</span> <span class="nb">complex</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">complex</span><span class="p">,</span> <span class="nb">complex</span><span class="p">]:</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="w">    </span><span class="sd">"""Load current V / ZL and the current (E1 − V) / Z1 flowing out of source 1 towards the node."""</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>    <span class="n">v</span> <span class="o">=</span> <span class="n">node_voltage</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span> <span class="n">e2</span><span class="p">,</span> <span class="n">z1</span><span class="p">,</span> <span class="n">z2</span><span class="p">,</span> <span class="n">zl</span><span class="p">)</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>    <span class="k">return</span> <span class="n">v</span> <span class="o">/</span> <span class="n">zl</span><span class="p">,</span> <span class="p">(</span><span class="n">e1</span> <span class="o">-</span> <span class="n">v</span><span class="p">)</span> <span class="o">/</span> <span class="n">z1</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a><span class="k">def</span><span class="w"> </span><span class="nf">at_harmonic</span><span class="p">(</span><span class="n">z</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">complex</span><span class="p">:</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="w">    </span><span class="sd">"""Impedance of an R + jX branch at k times the base frequency (inductive reactance scales with k)."""</span>
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a>    <span class="k">return</span> <span class="nb">complex</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">k</span> <span class="o">*</span> <span class="n">z</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a>
+<a id="__codelineno-5-39" name="__codelineno-5-39" href="#__codelineno-5-39"></a>
+<a id="__codelineno-5-40" name="__codelineno-5-40" href="#__codelineno-5-40"></a><span class="k">def</span><span class="w"> </span><span class="nf">sampled_load_power</span><span class="p">(</span><span class="n">i_a</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">i_b</span><span class="p">:</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">k_b</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">r_load</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">f_hz</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20_000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-5-41" name="__codelineno-5-41" href="#__codelineno-5-41"></a><span class="w">    </span><span class="sd">"""Mean of R iL(t)² over one base period, iL(t) = √2 |Ia| cos(ωt + θa) + √2 |Ib| cos(k ω t + θb)."""</span>
+<a id="__codelineno-5-42" name="__codelineno-5-42" href="#__codelineno-5-42"></a>    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">f_hz</span><span class="p">)</span>
+<a id="__codelineno-5-43" name="__codelineno-5-43" href="#__codelineno-5-43"></a>    <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f_hz</span>
+<a id="__codelineno-5-44" name="__codelineno-5-44" href="#__codelineno-5-44"></a>    <span class="n">i_t</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span>
+<a id="__codelineno-5-45" name="__codelineno-5-45" href="#__codelineno-5-45"></a>        <span class="nb">abs</span><span class="p">(</span><span class="n">i_a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="n">cmath</span><span class="o">.</span><span class="n">phase</span><span class="p">(</span><span class="n">i_a</span><span class="p">))</span> <span class="o">+</span> <span class="nb">abs</span><span class="p">(</span><span class="n">i_b</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">k_b</span> <span class="o">*</span> <span class="n">w</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="n">cmath</span><span class="o">.</span><span class="n">phase</span><span class="p">(</span><span class="n">i_b</span><span class="p">))</span>
+<a id="__codelineno-5-46" name="__codelineno-5-46" href="#__codelineno-5-46"></a>    <span class="p">)</span>
+<a id="__codelineno-5-47" name="__codelineno-5-47" href="#__codelineno-5-47"></a>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">r_load</span> <span class="o">*</span> <span class="n">i_t</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-5-48" name="__codelineno-5-48" href="#__codelineno-5-48"></a>
+<a id="__codelineno-5-49" name="__codelineno-5-49" href="#__codelineno-5-49"></a>
+<a id="__codelineno-5-50" name="__codelineno-5-50" href="#__codelineno-5-50"></a><span class="k">def</span><span class="w"> </span><span class="nf">polar</span><span class="p">(</span><span class="n">z</span><span class="p">:</span> <span class="nb">complex</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-5-51" name="__codelineno-5-51" href="#__codelineno-5-51"></a><span class="w">    </span><span class="sd">"""'magnitude at angle deg' with three decimals and two for the angle."""</span>
+<a id="__codelineno-5-52" name="__codelineno-5-52" href="#__codelineno-5-52"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> A at </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">cmath</span><span class="o">.</span><span class="n">phase</span><span class="p">(</span><span class="n">z</span><span class="p">))</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> deg'</span>
+<a id="__codelineno-5-53" name="__codelineno-5-53" href="#__codelineno-5-53"></a>
+<a id="__codelineno-5-54" name="__codelineno-5-54" href="#__codelineno-5-54"></a>
+<a id="__codelineno-5-55" name="__codelineno-5-55" href="#__codelineno-5-55"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-5-56" name="__codelineno-5-56" href="#__codelineno-5-56"></a><span class="w">    </span><span class="sd">"""Print every number of Exercise 8."""</span>
+<a id="__codelineno-5-57" name="__codelineno-5-57" href="#__codelineno-5-57"></a>    <span class="n">il_a</span><span class="p">,</span> <span class="n">i1_a</span> <span class="o">=</span> <span class="n">currents</span><span class="p">(</span><span class="n">E1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">Z1</span><span class="p">,</span> <span class="n">Z2</span><span class="p">,</span> <span class="n">ZL</span><span class="p">)</span>
+<a id="__codelineno-5-58" name="__codelineno-5-58" href="#__codelineno-5-58"></a>    <span class="n">il_b</span><span class="p">,</span> <span class="n">i1_b</span> <span class="o">=</span> <span class="n">currents</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">E2</span><span class="p">,</span> <span class="n">Z1</span><span class="p">,</span> <span class="n">Z2</span><span class="p">,</span> <span class="n">ZL</span><span class="p">)</span>
+<a id="__codelineno-5-59" name="__codelineno-5-59" href="#__codelineno-5-59"></a>    <span class="n">il</span><span class="p">,</span> <span class="n">i1</span> <span class="o">=</span> <span class="n">currents</span><span class="p">(</span><span class="n">E1</span><span class="p">,</span> <span class="n">E2</span><span class="p">,</span> <span class="n">Z1</span><span class="p">,</span> <span class="n">Z2</span><span class="p">,</span> <span class="n">ZL</span><span class="p">)</span>
+<a id="__codelineno-5-60" name="__codelineno-5-60" href="#__codelineno-5-60"></a>    <span class="n">r</span> <span class="o">=</span> <span class="n">ZL</span><span class="o">.</span><span class="n">real</span>
+<a id="__codelineno-5-61" name="__codelineno-5-61" href="#__codelineno-5-61"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(a) IL with E1 alone: </span><span class="si">{</span><span class="n">polar</span><span class="p">(</span><span class="n">il_a</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-5-62" name="__codelineno-5-62" href="#__codelineno-5-62"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    IL with E2 alone: </span><span class="si">{</span><span class="n">polar</span><span class="p">(</span><span class="n">il_b</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-5-63" name="__codelineno-5-63" href="#__codelineno-5-63"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    sum of the two:   </span><span class="si">{</span><span class="n">polar</span><span class="p">(</span><span class="n">il_a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">il_b</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-5-64" name="__codelineno-5-64" href="#__codelineno-5-64"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    IL with both:     </span><span class="si">{</span><span class="n">polar</span><span class="p">(</span><span class="n">il</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-5-65" name="__codelineno-5-65" href="#__codelineno-5-65"></a>    <span class="n">p_a</span><span class="p">,</span> <span class="n">p_b</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">il_a</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">r</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">il_b</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">r</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">il</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">r</span>
+<a id="__codelineno-5-66" name="__codelineno-5-66" href="#__codelineno-5-66"></a>    <span class="n">cross</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">il_a</span> <span class="o">*</span> <span class="n">il_b</span><span class="o">.</span><span class="n">conjugate</span><span class="p">())</span><span class="o">.</span><span class="n">real</span> <span class="o">*</span> <span class="n">r</span>
+<a id="__codelineno-5-67" name="__codelineno-5-67" href="#__codelineno-5-67"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(b) P_L: </span><span class="si">{</span><span class="n">p_a</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> W + </span><span class="si">{</span><span class="n">p_b</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> W = </span><span class="si">{</span><span class="n">p_a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p_b</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> W, with both </span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> W'</span><span class="p">)</span>
+<a id="__codelineno-5-68" name="__codelineno-5-68" href="#__codelineno-5-68"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    cross term 2 Re(Ia Ib*) R = </span><span class="si">{</span><span class="n">cross</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> W, sum + cross = </span><span class="si">{</span><span class="n">p_a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p_b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">cross</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> W'</span><span class="p">)</span>
+<a id="__codelineno-5-69" name="__codelineno-5-69" href="#__codelineno-5-69"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(c) I through Z1 with E1 alone: </span><span class="si">{</span><span class="n">polar</span><span class="p">(</span><span class="n">i1_a</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-5-70" name="__codelineno-5-70" href="#__codelineno-5-70"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    I through Z1 with E2 alone: </span><span class="si">{</span><span class="n">polar</span><span class="p">(</span><span class="n">i1_b</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-5-71" name="__codelineno-5-71" href="#__codelineno-5-71"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    I through Z1 with both:     </span><span class="si">{</span><span class="n">polar</span><span class="p">(</span><span class="n">i1</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-5-72" name="__codelineno-5-72" href="#__codelineno-5-72"></a>    <span class="nb">print</span><span class="p">(</span>
+<a id="__codelineno-5-73" name="__codelineno-5-73" href="#__codelineno-5-73"></a>        <span class="sa">f</span><span class="s1">'    sum of partial magnitudes </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">i1_a</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">i1_b</span><span class="p">)</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> A, ratio </span><span class="si">{</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">i1_a</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">i1_b</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">i1</span><span class="p">)</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span>
+<a id="__codelineno-5-74" name="__codelineno-5-74" href="#__codelineno-5-74"></a>    <span class="p">)</span>
+<a id="__codelineno-5-75" name="__codelineno-5-75" href="#__codelineno-5-75"></a>    <span class="n">il_b3</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">currents</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">E2</span><span class="p">,</span> <span class="n">at_harmonic</span><span class="p">(</span><span class="n">Z1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">at_harmonic</span><span class="p">(</span><span class="n">Z2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">at_harmonic</span><span class="p">(</span><span class="n">ZL</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<a id="__codelineno-5-76" name="__codelineno-5-76" href="#__codelineno-5-76"></a>    <span class="n">p_b3</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">il_b3</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">r</span>
+<a id="__codelineno-5-77" name="__codelineno-5-77" href="#__codelineno-5-77"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'(d) E2 at 150 Hz: IL from E2 = </span><span class="si">{</span><span class="n">polar</span><span class="p">(</span><span class="n">il_b3</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-5-78" name="__codelineno-5-78" href="#__codelineno-5-78"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    P_L: </span><span class="si">{</span><span class="n">p_a</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> W + </span><span class="si">{</span><span class="n">p_b3</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> W = </span><span class="si">{</span><span class="n">p_a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p_b3</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> W'</span><span class="p">)</span>
+<a id="__codelineno-5-79" name="__codelineno-5-79" href="#__codelineno-5-79"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    sampled mean of R iL(t)^2 over 20 ms = </span><span class="si">{</span><span class="n">sampled_load_power</span><span class="p">(</span><span class="n">il_a</span><span class="p">,</span><span class="w"> </span><span class="n">il_b3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">F_HZ</span><span class="p">)</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> W'</span><span class="p">)</span>
+<a id="__codelineno-5-80" name="__codelineno-5-80" href="#__codelineno-5-80"></a>
+<a id="__codelineno-5-81" name="__codelineno-5-81" href="#__codelineno-5-81"></a>
+<a id="__codelineno-5-82" name="__codelineno-5-82" href="#__codelineno-5-82"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<a id="__codelineno-5-83" name="__codelineno-5-83" href="#__codelineno-5-83"></a>    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">power_superposition.m</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>IL, I1<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">power_superposition</span><span class="p">(</span>E1, E2, Z1, Z2, ZL<span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  <span class="c">% Two sources E1 behind Z1 and E2 behind Z2 feeding a common node loaded by ZL (Chapter 9,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  <span class="c">% Exercise 8). Returns the load current V / ZL and the current (E1 - V) / Z1 out of source 1,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  <span class="c">% with the node voltage V from Millman's theorem. A source set to zero is a short circuit.</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>  <span class="n">V</span> <span class="p">=</span> <span class="p">(</span><span class="n">E1</span> <span class="o">/</span> <span class="n">Z1</span> <span class="o">+</span> <span class="n">E2</span> <span class="o">/</span> <span class="n">Z2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">Z1</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">Z2</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">ZL</span><span class="p">);</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>  <span class="n">IL</span> <span class="p">=</span> <span class="n">V</span> <span class="o">/</span> <span class="n">ZL</span><span class="p">;</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>  <span class="n">I1</span> <span class="p">=</span> <span class="p">(</span><span class="n">E1</span> <span class="o">-</span> <span class="n">V</span><span class="p">)</span> <span class="o">/</span> <span class="n">Z1</span><span class="p">;</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">end</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="c">%!test</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="c">%! E1 = 230; E2 = 225 * exp(-1i * pi / 18); Z1 = 0.5 + 2i; Z2 = 0.8 + 2.5i; ZL = 10 + 4i; R = real(ZL);</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="c">%! [Ia, I1a] = power_superposition(E1, 0, Z1, Z2, ZL);</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="c">%! [Ib, I1b] = power_superposition(0, E2, Z1, Z2, ZL);</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="c">%! [I, I1] = power_superposition(E1, E2, Z1, Z2, ZL);</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="c">%! assert(I, Ia + Ib, 1e-12)                              % currents superpose</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="c">%! assert([abs(I), angle(I) * 180 / pi], [19.773, -30.74], 5e-3)</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="c">%! assert(R * [abs(Ia)^2, abs(Ib)^2, abs(I)^2], [1254.0, 740.3, 3909.7], 0.05)</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="c">%! assert(2 * real(Ia * conj(Ib)) * R, 1915.4, 0.05)      % the cross term powers lack</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="c">%! assert([abs(I1a), abs(I1b), abs(I1)], [53.78, 44.95, 18.65], 5e-3)</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="c">%!test</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="c">%! E1 = 230; E2 = 225 * exp(-1i * pi / 18); R = 10;</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="c">%! [Ia, ~] = power_superposition(E1, 0, 0.5 + 2i, 0.8 + 2.5i, 10 + 4i);</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="c">%! [Ib, ~] = power_superposition(0, E2, 0.5 + 6i, 0.8 + 7.5i, 10 + 12i);    % E2 at 150 Hz</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="c">%! assert(R * abs(Ib)^2, 292.2, 0.05)</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="c">%! t = (0:19999) / (20000 * 50);</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="c">%! w = 2 * pi * 50;</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="c">%! i = sqrt(2) * (abs(Ia) * cos(w * t + angle(Ia)) + abs(Ib) * cos(3 * w * t + angle(Ib)));</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="c">%! assert(mean(R * i.^2), R * (abs(Ia)^2 + abs(Ib)^2), 1e-6)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>The second netlist is (d) in the time domain: <span class="arithmatex">\(E_2\)</span> runs at 150 Hz, and the same inductances show three times
+their 50 Hz reactance by themselves. A behavioural source gives the load's instantaneous power <span class="arithmatex">\(v(t)\,i_L(t)\)</span>,
+and the <code>.meas</code> lines average it over two 50 Hz periods once the start-up transient has died out: the mean
+load power is <span class="arithmatex">\(1\,546.2\)</span> W, the sum of the two partial powers, and the RMS load current is
+<span class="arithmatex">\(12.43\)</span> A <span class="arithmatex">\(= \sqrt{11.198^2 + 5.405^2}\)</span> A. Change <span class="arithmatex">\(E_2\)</span>'s frequency from 150 to 50 and the cross term comes back:
+the mean power becomes the <span class="arithmatex">\(3\,909.7\)</span> W of (b).</p>
+<pre class="language-spice"><code>Chapter 9, Exercise 8 (d): E2 at 150 Hz, where the load powers add
+* The circuit of (a)-(c): node n is the common node, ground is node 0. Each inductance is the 50 Hz reactance
+* X / (2 pi 50) H, so at 150 Hz it shows three times that reactance by itself.
+.param w={2*3.141592653589793*50}
+* The sources as time functions: E1 = sqrt(2) 230 cos(wt) at 50 Hz and E2 = sqrt(2) 225 cos(3wt - 10 deg) at
+* 150 Hz. SIN takes its phase in degrees, as a sine: a cosine of phase -10 degrees needs 90 - 10 = 80.
+VE1 s1 0 SIN(0 {230*sqrt(2)} 50 0 0 90)
+R1 s1 b1 0.5
+L1 b1 n {2/w}
+VE2 s2 0 SIN(0 {225*sqrt(2)} 150 0 0 80)
+R2 s2 b2 0.8
+L2 b2 n {2.5/w}
+* The load ZL = 10 + j4 ohm at 50 Hz, with VIL, a 0 V ammeter: i(vil) is the load current.
+VIL n c DC 0
+RL c d 10
+LL d 0 {4/w}
+* Bp's voltage is the load's instantaneous power v(n) i(vil), in watts.
+Bp p 0 V=v(n)*i(vil)
+* The run starts from the DC operating point at t = 0 and the start-up offset decays with time constants of
+* up to 11 ms. The plot starts at 120 ms, once it has died out, and the .meas lines average over the last two
+* 50 Hz periods, 160 ms to 200 ms: the mean load power is the sum of the two partial powers, and the RMS load
+* current is the root of the sum of the squares of the partial ones. Change E2's 150 to 50 to bring it back
+* to 50 Hz: the cross term returns and the mean power jumps to the value of (b) with both sources.
+* interp saves the results every 10 us exactly, so the .meas windows hold whole periods.
+.options interp
+.tran 10u 200m 120m 10u
+.meas tran pavg avg v(p) from=160m to=200m
+.meas tran ilrms rms i(vil) from=160m to=200m
+.end
+</code></pre>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../js/print-site.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../../assets/js/spice-embed.js" type="module"></script>
+      
+        <script src="../../../javascripts/sidebar-toggle.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
