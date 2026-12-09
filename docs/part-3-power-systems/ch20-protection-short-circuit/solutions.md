@@ -254,6 +254,21 @@ remote end. Infeed always makes a distance relay under-reach (the apparent imped
 that adds an infeed behind a relay therefore changes the apparent fault position, and settings validated for
 the unsplit station may not protect the split one.
 
+The SPICE netlist is the line at $\omega = 1$ rad/s, where an inductance of $X$ henry has a reactance of
+$X\ \Omega$, with each end feeding the fault as a current source. The relay end feeds 1 A, so the voltage
+`v(a)` of the relay bus is the apparent impedance in ohms, $12.7 + j27.0$, and `v(f)` $= 10$ V shows the
+fault resistance carrying both amperes. Change the remote source `Ib` from 1 to 0 and `v(a)` drops to the true
+$7.7 + j27.0$; change it to 3, a 75 % share of the fault current, and $R_f$ appears four times as large,
+$22.7 + j27.0$.
+
+--8<-- "includes/spice-tip.md"
+
+```spice
+--8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/infeed.cir"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src){ target="_blank" } to see or download all the files of this chapter.
+
 ## Exercise 6
 
 `va_diff_toop.py` runs the Chapter 19 AC N-1 (nine single-line outages on `grid.xiidm`) through the Chapter 19
@@ -408,8 +423,6 @@ current-controlled source feeds $3 I_1$ into $1\ \Omega$). Along the chain, `v(p
 condition $V_a = 0$ of [Exercise 1](#exercise-1). Change the transformer branch's `1e12` to `1e-6` to switch the
 YNd transformer in: $I_1$ rises to 1.823 kA and the fault current to 5.47 kA, while $Z_1$, and with it the
 three-phase level, stays where it was.
-
---8<-- "includes/spice-tip.md"
 
 === "SPICE"
 

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pytest
 from rx_plane import (
@@ -12,6 +14,8 @@ from rx_plane import (
     tripping_mva,
     trips,
 )
+
+from spice import run_netlist, run_spice
 
 POLY = toop_polygon(30.0, 2.5, 10.0, 15.0)
 
@@ -66,3 +70,31 @@ def test_infeed_pushes_the_fault_out_of_zone_2():
     assert not contains(zone1, (z0.real, z0.imag)) and contains(zone2, (z0.real, z0.imag))
     assert not contains(zone2, (z1.real, z1.imag))
     assert contains(zone1, (2.4, 24.0 * 0.5))  # a close-in bolted fault is in zone 1
+
+
+# Exercise 5's SPICE netlist: the line at omega = 1 rad/s, both ends feeding the fault as current sources
+NETLIST = Path(__file__).resolve().parent / 'infeed.cir'
+INFEED_LINE = 'Ib 0 b DC 0 AC 1'
+Z_LINE = 100 * complex(0.03, 0.3)
+
+
+def _relay_impedance(text: str) -> complex:
+    """V/I at the relay, from the relay bus voltage and the relay ammeter's current."""
+    result = run_spice(text)
+    return result.value('a') / result.value('vrelay#branch')
+
+
+@pytest.mark.parametrize(('ib', 'share'), [('1', 0.5), ('0', 0.0), ('3', 0.75)])
+def test_spice_relay_sees_the_infeed_apparent_impedance(ib, share):
+    text = NETLIST.read_text(encoding='utf-8')
+    assert INFEED_LINE in text
+    z = _relay_impedance(text.replace(INFEED_LINE, f'Ib 0 b DC 0 AC {ib}'))
+    expected = infeed_apparent_impedance(Z_LINE, 0.9, 5.0, share)
+    assert abs(z - expected) <= 1e-9 * abs(expected)
+
+
+def test_spice_netlist_as_given_reads_the_impedance_at_bus_a():
+    result = run_netlist(NETLIST)
+    assert result.value('vrelay#branch') == pytest.approx(1.0, abs=1e-12)
+    expected = infeed_apparent_impedance(Z_LINE, 0.9, 5.0, 0.5)
+    assert abs(result.value('a') - expected) <= 1e-9 * abs(expected)

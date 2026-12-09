@@ -356,6 +356,24 @@ moves 10 MW from the $10 generator at bus 1 to the $20 one at bus 2, the $100/h 
 general, a bus split redistributes flow among parallel paths; it cannot change the flow through a cut whose
 remaining branches all lie on one side of a fixed injection.
 
+The argument can be watched in a circuit, because the DC power flow is one: bus angles are node voltages
+(radians read as volts), reactances are resistances (pu as ohms), injections are current sources (pu as
+amperes), the slack is ground and line flows are branch currents. The SPICE netlist is the 7-bus case with the
+OPF dispatch (250, 90 and 0 MW) and line 1–2 out, a resistance of `1e12` instead of its $0.10$; 1 A stands for
+100 MW. The ground wire `vslack` reads $-2.5$ A, the 250 MW of the slack bus, and the ammeter `vl13` reads
+$2.5$ A, since nothing else is left at bus 1. Split bus 3 as in action 1 (write `3b` for the bus-3 ends of
+L1-3 and L3-6): `vl36` goes from $0.719$ A to $2.5$ A, the 125.0 % of the table, and `vl13` still reads $2.5$ A.
+Split bus 6 as in action 9 (`6b` for the bus-6 ends of L3-6 and L4-6): `vl36` drops to $0.412$ A, and `vl13`
+again reads $2.5$ A. Put back the $0.10$ of line 1–2 and `vl13` falls to the base-case $1.333$ A.
+
+--8<-- "includes/spice-tip.md"
+
+```spice
+--8<-- "docs/part-3-power-systems/ch19-operational-security/src/case7.cir"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch19-operational-security/src){ target="_blank" } to see or download all the files of this chapter.
+
 ## Exercise 10
 
 
