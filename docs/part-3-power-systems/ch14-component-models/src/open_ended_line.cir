@@ -1,0 +1,50 @@
+Chapter 14, Exercise 7: a 200 km, 400 kV line energized from one end and open at the other
+* One phase of the balanced three-phase line, from phase to neutral: ground (node 0) is the neutral, and the
+* source VS is 400 kV / sqrt(3) = 230.9 kV rms at node s. The line is lossless, drawn as 20 nominal pi sections
+* of len_km/20 = 10 km each: L = x*l/w in series and C/2 = c*l/2 at each end of a section.
+* The four-conductor line of Exercise 6: x = 0.2665 ohm/km and c = 13.31 nF/km, here with more digits.
+* For the 40 km cable of part (c), change the next line to: .param len_km=40 xkm=0.12 ckm=200n
+.param len_km=200 xkm=0.26651289 ckm=13.311809n
+* w = 2*pi*50 rad/s
+.param w=314.15926535898 sec_km={len_km/20}
+
+.subckt pisec a b
+L1 a b {xkm*sec_km/w}
+C1 a 0 {ckm*sec_km/2}
+C2 b 0 {ckm*sec_km/2}
+.ends
+
+* The source. I(VS) is the line's current into the source's + terminal: the source absorbs
+* Q = 3 * 230.9 kV * |I(VS)| for the three phases.
+VS s 0 AC {400e3/sqrt(3)}
+* Twenty sections in a row, from s through nodes 1 ... 19 to the open end r. To use fewer sections, delete
+* lines and change the 20 in sec_km to match: one section, X1 s r pisec, is the single pi of part (d).
+X1 s 1 pisec
+X2 1 2 pisec
+X3 2 3 pisec
+X4 3 4 pisec
+X5 4 5 pisec
+X6 5 6 pisec
+X7 6 7 pisec
+X8 7 8 pisec
+X9 8 9 pisec
+X10 9 10 pisec
+X11 10 11 pisec
+X12 11 12 pisec
+X13 12 13 pisec
+X14 13 14 pisec
+X15 14 15 pisec
+X16 15 16 pisec
+X17 16 17 pisec
+X18 17 18 pisec
+X19 18 19 pisec
+X20 19 r pisec
+* Part (b): the shunt reactor X = 2382 ohm (67.2 Mvar at 400 kV) at the open end, L = X/w = 7.58 H.
+* Delete the * at the start of the next line to connect it.
+* LR r 0 {2382/w}
+* Node r_pu is the open-end voltage in pu of 230.9 kV (a voltage-controlled source of gain 1/230.9 kV).
+EPU r_pu 0 r 0 {sqrt(3)/400e3}
+
+* One frequency, 50 Hz
+.ac lin 1 50 50
+.end

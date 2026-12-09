@@ -78,6 +78,22 @@
     4. Plot the instantaneous power $p(t) = e(t)^2 / R$ into a resistor and show that its mean equals
        $E_{\text{RMS}}^2/R$: this is why RMS values are used for AC power.
 
+    A circuit simulator can check steps 2–4. In the SPICE netlist below, Faraday's law is an inductor: a 1 H
+    inductor carrying a current $i(t)$ has the flux linkage $1\ \text{H} \times i(t)$, and its voltage is the rate
+    of change of that linkage. Driven with $i(t) = 0.5 \cos\omega t$ A, numerically the coil's flux linkage
+    $NBA\cos\omega t$ in Wb-turns, it shows the EMF $NBA\omega\sin\omega t$, differentiated by the simulator as
+    `np.gradient` does in step 2. The netlist simulates one period, and its `.meas` lines give the RMS of the EMF,
+    111.072 V, and the mean power into 100 Ω, 123.37 W. Change the 150 Hz source's amplitude from 0 to 40 for
+    step 3: its RMS is 28.2843 V, the total 114.617 V, and $\sqrt{111.072^2 + 28.2843^2} = 114.617$.
+
+    --8<-- "includes/spice-tip.md"
+
+    ```spice
+    --8<-- "docs/part-2-circuits/ch07-electromagnetism/src/coil_emf.cir"
+    ```
+
+    [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch07-electromagnetism/src){ target="_blank" } to see or download all the files of this chapter.
+
     Solutions: [Lab](solutions.md#lab) · Notebook: [lab.ipynb](src/lab.ipynb).
 
 ## Exercises
@@ -120,7 +136,8 @@ All statements, each followed by its runnable solution, are also in [exercises.i
    the result show that such a pair of coils cannot exist, and what bound on $M$ follows? (e) At 50 Hz, compute
    the reactance of coil 1 alone and the reactance seen from coil 1 with coil 2 short-circuited,
    $\omega(L_1 - M^2/L_2)$. What is left of it as $k \to 1$? It is the seed of a transformer's series reactance
-   in [Chapter 11](../ch11-transformers-psts-hvdc/index.md). See Alexander & Sadiku [§13.2](book:as/13.2) and
+   in [Chapter 11](../ch11-transformers-psts-hvdc/index.md). You can check (b) and (e) by simulating the coils in
+   your browser (see the solution). See Alexander & Sadiku [§13.2](book:as/13.2) and
    [§13.3](book:as/13.3). *(Pen and paper, then Jupyter: NumPy + matplotlib)*
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).

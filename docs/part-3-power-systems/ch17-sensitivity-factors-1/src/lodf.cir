@@ -1,0 +1,29 @@
+Chapter 17, worked example: N-1 flows of the four-bus grid of lodf.py, 100 MW from bus 0 to bus 3
+* Resistor network of the DC power flow: node voltage = bus angle (V as rad), resistance = reactance
+* (ohm as pu), current source = injection (A as pu, 1 A = 100 MW), ground = the slack, branch current = flow.
+* Buses 0-3 are nodes b0-b3. Each branch is an ammeter (a 0 V source) in series with its reactance:
+* i(vbr0)-i(vbr4) are the flows of branches 0-4 in pu, from bus to bus as listed.
+Vbr0 b0 m0 DC 0
+R0 m0 b1 0.1
+Vbr1 b0 m1 DC 0
+R1 m1 b2 0.2
+Vbr2 b1 m2 DC 0
+R2 m2 b2 0.1
+Vbr3 b1 m3 DC 0
+R3 m3 b3 0.2
+Vbr4 b2 m4 DC 0
+R4 m4 b3 0.1
+* The generator feeds 1 pu into bus 0 and the load draws 1 pu from bus 3
+* ("I name n+ n- value" pushes its current out of n-).
+Igen 0 b0 DC 1
+Iload b3 0 DC 1
+* The slack: bus 0 tied to ground through an ammeter, i(vslack) positive from bus 0 into ground.
+* It reads 0 because generation matches the load.
+Vslack b0 0 DC 0
+* Outage of branch k: change its resistance to 1e12. The ammeters then read row k of the N-1 matrix of
+* lodf.py (in pu), and each change divided by branch k's base flow is the LODF column of k.
+* Delete the Igen line: no flow changes and i(vslack) reads -1, the slack now supplying the load, since an
+* injection at the slack bus goes straight to ground. The flows are the load's alone, -1 times the PTDF
+* column of bus 3.
+.op
+.end

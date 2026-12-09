@@ -1,0 +1,32 @@
+Chapter 10, Exercise 8: an unbalanced Y load on three wires
+* Ground (node 0) is the source neutral; a, b, c are the source's phase terminals and n is the load's star
+* point N. The source is balanced, 400 V line to line: 400/sqrt(3) = 230.94 V per phase, phase a at 0 degrees,
+* b lagging by 120 degrees (an AC source's phase is in degrees).
+Va a 0 AC {400/sqrt(3)} 0
+Vb b 0 AC {400/sqrt(3)} -120
+Vc c 0 AC {400/sqrt(3)} 120
+* Ammeters (0 V sources): i(vma), i(vmb), i(vmc) are the line currents I_a, I_b, I_c, from the source to the load.
+Vma a la DC 0
+Vmb b lb DC 0
+Vmc c lc DC 0
+* The load at 50 Hz: Z_a = Z_b = 20 ohm and Z_c = 40 ohm at 36.87 degrees, each a resistor in series with an
+* inductor, R = |Z| cos 36.87 deg (16 and 32 ohm) and L = |Z| sin 36.87 deg / (2 pi 50) (38.2 and 76.4 mH).
+.param pi={4*atan(1)}
+Ra la xa {20*cos(36.87*pi/180)}
+La xa n {20*sin(36.87*pi/180)/(2*pi*50)}
+Rb lb xb {20*cos(36.87*pi/180)}
+Lb xb n {20*sin(36.87*pi/180)/(2*pi*50)}
+Rc lc xc {40*cos(36.87*pi/180)}
+Lc xc n {40*sin(36.87*pi/180)/(2*pi*50)}
+* Without a neutral wire the star point floats: 1 Gohm to ground gives it a reference and carries no current
+* worth counting.
+RN n 0 1G
+* Voltmeters: nodes ua, ub, uc carry the voltage across each phase of the load, V_k - V_N.
+Eua ua 0 la n 1
+Eub ub 0 lb n 1
+Euc uc 0 lc n 1
+* Part (d): to connect the neutral wire, delete the * at the start of the next line. i(vneutral) is then the
+* neutral current, from the star point back to the source neutral, and v(n) drops to 0.
+*Vneutral n 0 DC 0
+.ac lin 1 50 50
+.end

@@ -22,6 +22,7 @@ dev = [
     "pre-commit",
     "commitizen",
     "nbstripout>=0.9.1",
+    "nodejs-wheel-binaries>=24.19.0",
 ]
 doc = [
     # MkDocs 2.0 removes the plugin system outright, which would take

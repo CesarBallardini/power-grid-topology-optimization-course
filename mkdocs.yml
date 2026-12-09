@@ -31,6 +31,8 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
+    # Choosing SPICE, Python or Octave in one set of tabs switches every set on the page.
+    - content.tabs.link
     - content.tooltips
   # navigation.instant is deliberately not enabled: the print-site plugin does not support it.
   palette:
@@ -51,6 +53,14 @@ extra_javascript:
   - javascripts/mathjax.js
   # Pinned: bump deliberately, together with the font path in docs/javascripts/mathjax.js.
   - https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js
+  # The SPICE widget: turns every ```spice block into an editor that simulates in the browser with ngspice
+  # compiled to WebAssembly (docs/assets/js/ngspice/, rebuilt with tools/ngspice-wasm/build.sh). The engine is
+  # downloaded only when the reader first presses Simulate.
+  - path: assets/js/spice-embed.js
+    type: module
+
+extra_css:
+  - assets/stylesheets/spice-embed.css
 
 plugins:
   - search
@@ -109,6 +119,14 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+        # A ```spice block stays unhighlighted (<pre class="language-spice"><code>): Pygments' "spice" lexer is
+        # for another programming language, not for netlists. spice-embed.js replaces the block with its widget.
+        - name: spice
+          class: language-spice
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  # Tabs for one circuit in SPICE, Python and Octave (=== "SPICE").
+  - pymdownx.tabbed:
+      alternate_style: true
 
 nav:
   - Home: index.md

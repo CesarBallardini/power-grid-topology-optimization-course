@@ -1,0 +1,20 @@
+Chapter 20, worked example: the fault level of a double-busbar station, coupler closed or open
+* Reactances in ohm, resistance neglected. The circuit runs at omega = 1 rad/s (f = 1/(2 pi) Hz), where an
+* inductance of X henry has a reactance of X ohm, so each inductor below is the reactance of the page
+* (and every current lags the sources by 90 degrees).
+* The circuit is linear: skip the DC operating point, where the inductors would be short circuits.
+.options noopac
+* Each infeed is the equivalent source c Un / sqrt(3) = 1.1 * 220 kV / sqrt(3) = 139.7 kV (rms phasor)
+* behind its path impedance: Z1 = Z_Q1 + 40 km * 0.4 = 6.66 + 16 = 22.66 ohm to busbar S1,
+* Z2 = Z_Q2 + 60 km * 0.4 = 8.87 + 24 = 32.87 ohm to busbar S2, with Z_Q = c Un^2 / S''kQ.
+V1 e1 0 DC 0 AC {1.1 * 220e3 / sqrt(3)}
+L1 e1 S1 {1.1 * 220 * 220 / 8000 + 0.4 * 40}
+V2 e2 0 DC 0 AC {1.1 * 220e3 / sqrt(3)}
+L2 e2 S2 {1.1 * 220 * 220 / 6000 + 0.4 * 60}
+* The busbar coupler, closed: 1 micro-ohm. Change 1e-6 to 1e12 to open it.
+Rc S1 S2 1e-6
+* The fault: a 0 V ammeter from busbar S1 to ground, so i(vf) is I''k and I(L1), I(L2) are the two infeeds'
+* contributions (I(L2) crosses the coupler). Change "Vf S1" to "Vf S2" to put the fault on busbar S2.
+Vf S1 0 DC 0 AC 0
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

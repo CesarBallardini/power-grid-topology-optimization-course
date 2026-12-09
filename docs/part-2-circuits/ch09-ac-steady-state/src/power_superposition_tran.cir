@@ -1,0 +1,29 @@
+Chapter 9, Exercise 8 (d): E2 at 150 Hz, where the load powers add
+* The circuit of (a)-(c): node n is the common node, ground is node 0. Each inductance is the 50 Hz reactance
+* X / (2 pi 50) H, so at 150 Hz it shows three times that reactance by itself.
+.param w={2*3.141592653589793*50}
+* The sources as time functions: E1 = sqrt(2) 230 cos(wt) at 50 Hz and E2 = sqrt(2) 225 cos(3wt - 10 deg) at
+* 150 Hz. SIN takes its phase in degrees, as a sine: a cosine of phase -10 degrees needs 90 - 10 = 80.
+VE1 s1 0 SIN(0 {230*sqrt(2)} 50 0 0 90)
+R1 s1 b1 0.5
+L1 b1 n {2/w}
+VE2 s2 0 SIN(0 {225*sqrt(2)} 150 0 0 80)
+R2 s2 b2 0.8
+L2 b2 n {2.5/w}
+* The load ZL = 10 + j4 ohm at 50 Hz, with VIL, a 0 V ammeter: i(vil) is the load current.
+VIL n c DC 0
+RL c d 10
+LL d 0 {4/w}
+* Bp's voltage is the load's instantaneous power v(n) i(vil), in watts.
+Bp p 0 V=v(n)*i(vil)
+* The run starts from the DC operating point at t = 0 and the start-up offset decays with time constants of
+* up to 11 ms. The plot starts at 120 ms, once it has died out, and the .meas lines average over the last two
+* 50 Hz periods, 160 ms to 200 ms: the mean load power is the sum of the two partial powers, and the RMS load
+* current is the root of the sum of the squares of the partial ones. Change E2's 150 to 50 to bring it back
+* to 50 Hz: the cross term returns and the mean power jumps to the value of (b) with both sources.
+* interp saves the results every 10 us exactly, so the .meas windows hold whole periods.
+.options interp
+.tran 10u 200m 120m 10u
+.meas tran pavg avg v(p) from=160m to=200m
+.meas tran ilrms rms i(vil) from=160m to=200m
+.end

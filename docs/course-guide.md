@@ -62,6 +62,7 @@ Every lab states the tools it uses. Students need:
 | NumPy, pandas, matplotlib | Matrices, tables and plots | <https://numpy.org>, <https://pandas.pydata.org>, <https://matplotlib.org> |
 | GNU Octave | Linear algebra, numerical methods, and MATPOWER power flow cases | <https://octave.org> |
 | MATPOWER | Power flow, DC power flow and sensitivity factors in Octave | <https://matpower.org> |
+| ngspice, in the browser | The chapters' circuits as SPICE netlists you edit and simulate on the page itself, with nothing to install; the desktop ngspice runs the same files | <https://ngspice.sourceforge.io> |
 | GeoGebra | Phasors, the complex plane, two-bus power transfer, LP geometry, Pareto fronts | <https://www.geogebra.org> |
 | pandapower and pypowsybl | Grid models, AC/DC power flow, contingency analysis | <https://pandapower.readthedocs.io/>, <https://powsybl.readthedocs.io/projects/pypowsybl/en/latest/> |
 | ToOp | The engine studied in the course, run in a container | <https://github.com/eliagroup/ToOp> |

@@ -1,0 +1,26 @@
+Chapter 20, Exercise 9: what the relays see during a bolted fault at bus 3 of the five-bus grid
+* The 110 kV grid of Exercise 2, reactances in ohm. The circuit runs at omega = 1 rad/s (f = 1/(2 pi) Hz),
+* where an inductance of X henry has a reactance of X ohm: each inductor below is a branch of the page, and
+* I(Lij) is the current in branch i-j, positive from bus i to bus j (every current lags the sources by 90
+* degrees, the voltages are in phase with them).
+* The circuit is linear: skip the DC operating point, where the inductors would be short circuits.
+.options noopac
+* The infeeds: the prefault voltage c Un / sqrt(3) = 1.1 * 110 kV / sqrt(3) = 69.86 kV (rms phasor) behind
+* 2 ohm at bus 1 and 3 ohm at bus 5. A bus voltage divided by 69.86 kV is its retained voltage.
+V1 e1 0 DC 0 AC {1.1 * 110e3 / sqrt(3)}
+Ls1 e1 1 2
+V5 e5 0 DC 0 AC {1.1 * 110e3 / sqrt(3)}
+Ls5 e5 5 3
+* The six branches.
+L12 1 2 8
+L23 2 3 6
+L34 3 4 6
+L45 4 5 8
+L24 2 4 10
+L13 1 3 12
+* To split bus 3 as in (c), move branches 3-4 and 1-3 to a new node 6: change "L34 3 4" to "L34 6 4"
+* and "L13 1 3" to "L13 1 6". The fault stays on the half of bus 3 that keeps branch 2-3.
+* The fault: a 0 V ammeter from bus 3 to ground; i(vf) is I''k.
+Vf 3 0 DC 0 AC 0
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end

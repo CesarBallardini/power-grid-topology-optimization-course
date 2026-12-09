@@ -107,9 +107,28 @@ series, so all of it appears on 1–3 ($\text{LODF} = +1$) and on 2–3 with the
 matrices and checks the base flows for 1 MW from bus 1 to bus 3, $(1/3, 2/3, 1/3)$, becoming $(0, 1, 0)$ after
 the outage of 1–2.
 
-```python title="triangle.py"
---8<-- "docs/part-3-power-systems/ch17-sensitivity-factors-1/src/triangle.py"
-```
+The current divider is literal: the DC power flow is a resistor network, with bus angles as node voltages
+(radians read as volts), reactances as resistances (pu as ohms), injections as current sources (pu as amperes),
+the slack as ground and line flows as branch currents. The SPICE netlist is the triangle with three $1\ \Omega$
+resistors, $1$ A injected at bus 1 and bus 3 grounded. Its ammeters read the first column of $H$, $1/3$, $2/3$ and
+$1/3$, the node voltages are the angles $(2/3, 1/3, 0)$, and the ground wire `vslack` returns the $1$ A. Open
+branch 1–2 by changing its $1\ \Omega$ to `1e12`: the flows become $0$, $1$ and $0$. Each change, divided by the
+$1/3$ that 1–2 carried, is the LODF column of 1–2, $(-1, 1, -1)$. Opening 1–3 or 2–3 the same way gives the two
+other columns.
+
+--8<-- "includes/spice-tip.md"
+
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-3-power-systems/ch17-sensitivity-factors-1/src/triangle.cir"
+    ```
+
+=== "Python"
+
+    ```python title="triangle.py"
+    --8<-- "docs/part-3-power-systems/ch17-sensitivity-factors-1/src/triangle.py"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch17-sensitivity-factors-1/src){ target="_blank" } to see or download all the files of this chapter.
 

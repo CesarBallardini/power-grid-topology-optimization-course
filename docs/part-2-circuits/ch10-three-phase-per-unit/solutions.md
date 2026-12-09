@@ -82,6 +82,22 @@ against $3 \times 230 \times 10 \times \cos 30^\circ = 5975.6$ W). This is the m
 transmission: a three-phase generator delivers constant torque, a single-phase one pulsates at 100 Hz.
 The figure in `examples.ipynb` shows the three pulsating curves and the flat total (not saved).
 
+The SPICE netlist builds the circuit itself: a balanced 230 V, 50 Hz source feeding three RL loads of
+$23\ \Omega$ at $30^\circ$, so that each phase draws 10 A, simulated over one period. Nodes `pa`, `pb`, `pc` carry
+each phase's instantaneous power in watts and `p` their sum. The `.meas` lines give $p_a$ between $-308.1$ and
+$4\,291.9$ W, a swing of $\pm 2300$ W, while the minimum and maximum of the total are both 5 975.6 W. Change
+`phi` to 60 and the total drops to $3 \times 230 \times 10 \times \cos 60^\circ = 3450$ W, still flat. Change `kc`
+to 2, so that phase $c$ draws only 5 A, and the total pulsates at 100 Hz by $\pm 1150$ W: the constant total
+needs a balanced load.
+
+--8<-- "includes/spice-tip.md"
+
+```spice
+--8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/three_phase_power.cir"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch10-three-phase-per-unit/src){ target="_blank" } to see or download all the files of this chapter.
+
 ## Exercise 3
 
 $V_{\text{ph}} = 380 / \sqrt3 = 219.39$ kV, so $|Z| = V_{\text{ph}} / I = 219\,393 / 1000 = 219.4\ \Omega$. The angle
@@ -321,12 +337,30 @@ are the grid models they read: they assume the transmission grid is balanced, wh
 loads are aggregated over many customers and phases. The negative sequence and the worst phase current are
 left to the distribution grid and to protection.
 
-```python title="unbalanced_wye.py"
---8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/unbalanced_wye.py"
-```
+The SPICE netlist is the three-wire circuit of (a)–(b) at 50 Hz, each impedance a resistor in series with an
+inductor, and the star point tied to ground through 1 GΩ only so that the solver has a reference. Its table
+gives the star point `v(n)` $= 46.19\angle -60^\circ$ V, the line currents `i(vma)`, `i(vmb)`, `i(vmc)`
+($I_a = 10.58\angle -25.98^\circ$ A) and the voltages across the load phases at nodes `ua`, `ub`, `uc`
+(277.1 V on phase $c$). Delete the `*` in front of `Vneutral` to connect the neutral wire of (d): `v(n)` drops
+to 0, the line currents become 11.55, 11.55 and 5.77 A, and `i(vneutral)` is the neutral current,
+$5.77\angle -96.87^\circ$ A.
 
-```octave title="unbalanced_wye.m"
---8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/unbalanced_wye.m"
-```
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/unbalanced_wye.cir"
+    ```
+
+=== "Python"
+
+    ```python title="unbalanced_wye.py"
+    --8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/unbalanced_wye.py"
+    ```
+
+=== "Octave"
+
+    ```octave title="unbalanced_wye.m"
+    --8<-- "docs/part-2-circuits/ch10-three-phase-per-unit/src/unbalanced_wye.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch10-three-phase-per-unit/src){ target="_blank" } to see or download all the files of this chapter.

@@ -339,16 +339,44 @@ far end and pushes its charging into the rest of the grid. Those are the voltage
 measures ([Chapter 15](../ch15-ac-power-flow/index.md),
 [Chapter 20](../ch20-protection-short-circuit/index.md)).
 
-```python title="open_ended_line.py"
---8<-- "docs/part-3-power-systems/ch14-component-models/src/open_ended_line.py"
-```
+**In SPICE.** The netlist draws the line per phase: one phase conductor against the neutral (ground), fed with
+$400/\sqrt{3} = 230.9$ kV rms, the balanced three-phase line being three copies of it. The line is the cascade of
+part (d), twenty nominal $\pi$ sections of 10 km, each an instance of the subcircuit `pisec` ($L = x l/\omega$ in
+series, $C/2$ at each end, no resistance), and the `.ac` analysis runs at 50 Hz. Node `r_pu` gives the open-end
+voltage in pu, 1.023, and the source current `I(VS)` is 196.1 A at $-90°$: it enters the source and lags its
+voltage, so the source absorbs $3 \times 230.9\ \text{kV} \times 196.1\ \text{A} = 135.8$ Mvar. The table also
+lists the current in each section's inductor, which falls from the source toward the open end as every section
+draws its own charging current. To try the other parts:
 
-`open_ended_line.m` computes (a)–(c) in Octave with the line parameters of `line_parameters.m`; part (d) needs
-pandapower (MATPOWER, which also uses a single $\pi$ per branch, is the Octave route).
+- delete the `*` in front of `LR` to connect the 2382 Ω reactor of (b) ($L = X/\omega = 7.58$ H): `r_pu` drops to
+  1.000 and `I(VS)` to 96.9 A, the source's even share of the charging, 67.2 Mvar;
+- replace the `.param len_km=200 ...` line with the cable's, written in the comment above it: `r_pu` is 1.006,
+  but `I(VS)` is 582.8 A, 403.7 Mvar;
+- keep only the first section, written `X1 s r pisec`, and change the 20 in `sec_km` to 1: this is pandapower's
+  single $\pi$ of (d), and `I(VS)` becomes 195.4 A, the 135.4 Mvar of the table.
 
-```octave title="open_ended_line.m"
---8<-- "docs/part-3-power-systems/ch14-component-models/src/open_ended_line.m"
-```
+--8<-- "includes/spice-tip.md"
+
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-3-power-systems/ch14-component-models/src/open_ended_line.cir"
+    ```
+
+=== "Python"
+
+    ```python title="open_ended_line.py"
+    --8<-- "docs/part-3-power-systems/ch14-component-models/src/open_ended_line.py"
+    ```
+
+=== "Octave"
+
+    `open_ended_line.m` computes (a)–(c) in Octave with the line parameters of `line_parameters.m`; part (d) needs
+    pandapower (MATPOWER, which also uses a single $\pi$ per branch, is the Octave route).
+
+    ```octave title="open_ended_line.m"
+    --8<-- "docs/part-3-power-systems/ch14-component-models/src/open_ended_line.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src){ target="_blank" } to see or download all the files of this chapter.
 
@@ -420,15 +448,35 @@ practice even though the DC model ignores it: it changes the voltage profile alo
 capacitor bank and its protection see, and the line's behaviour when one end trips. `series_compensation.main()`
 prints every number above.
 
-```python title="series_compensation.py"
---8<-- "docs/part-3-power-systems/ch14-component-models/src/series_compensation.py"
-```
+**In SPICE.** As in [Exercise 7](#exercise-7), the netlist draws the line per phase, fed with 230.9 kV rms from
+phase to neutral, now as ten nominal $\pi$ sections of 30 km with their resistance, which stay within
+$10^{-5}$ pu of the exact two-port. A 66.3 µF capacitor ($X_C = 1/(\omega C) = 48\ \Omega$) sits at the
+sending end and another at mid-line, each with a bypass breaker across it, a 1 µΩ resistor when closed and 1 GΩ
+when open; the `.param` line sets which one is in service, and its comment lists the three settings. With the
+mid-line capacitor in service, as given, node `r_pu` reads the no-load voltage $1/|A| = 1.027$ pu, and the
+ammeter `VMID` reads 127.5 A, half the 254.9 A that `VS` delivers: the charging current of the far half crosses
+the capacitor. Set the sending-end capacitor in service instead and `r_pu` falls to 1.000, with the whole
+245.2 A through the capacitor; bypass both and the bare line rises to 1.054 pu with 258.4 A.
 
-`series_compensation.m` computes the same matrices, equivalent $\pi$, transfer limits and no-load voltages in
-Octave.
+=== "SPICE"
 
-```octave title="series_compensation.m"
---8<-- "docs/part-3-power-systems/ch14-component-models/src/series_compensation.m"
-```
+    ```spice
+    --8<-- "docs/part-3-power-systems/ch14-component-models/src/series_compensation.cir"
+    ```
+
+=== "Python"
+
+    ```python title="series_compensation.py"
+    --8<-- "docs/part-3-power-systems/ch14-component-models/src/series_compensation.py"
+    ```
+
+=== "Octave"
+
+    `series_compensation.m` computes the same matrices, equivalent $\pi$, transfer limits and no-load voltages in
+    Octave.
+
+    ```octave title="series_compensation.m"
+    --8<-- "docs/part-3-power-systems/ch14-component-models/src/series_compensation.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src){ target="_blank" } to see or download all the files of this chapter.

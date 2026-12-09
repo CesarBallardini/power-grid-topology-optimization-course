@@ -159,6 +159,22 @@ If the bay breakers are rated 8 kA breaking current, the split is what makes the
 2 protection needs at least 5 kA to operate selectively, the same split is not acceptable. A flow-only optimizer
 sees neither constraint.
 
+The SPICE netlist is this station at $\omega = 1$ rad/s, where an inductance of $X$ henry has a reactance of
+$X\ \Omega$: two sources of $1.1 \cdot 220 / \sqrt3 = 139.7$ kV behind $Z_1$ and $Z_2$, the coupler as a
+1 µΩ resistor, and the fault as a 0 V ammeter `Vf` on busbar S1. With the coupler closed, `i(vf)` is
+$I''_k = 10.42$ kA, and the infeed currents `I(L1)` and `I(L2)` are 6.17 and 4.25 kA: both busbars sit at zero
+volts, so each infeed delivers what it would deliver alone, and the coupler carries infeed 2's share. Change the
+coupler's `1e-6` to `1e12` to open it, and the fault current on S1 falls to 6.17 kA; move the fault to busbar S2
+(`Vf S2`) and it is 4.25 kA.
+
+--8<-- "includes/spice-tip.md"
+
+```spice
+--8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/busbar_coupler.cir"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src){ target="_blank" } to see or download all the files of this chapter.
+
 ## Documentation vs code: known discrepancies
 
 - The relay table example in `docs/contingency_analysis/cascade.md` (`angle` 80°, `r_i` 2.5 Ω, `r_v` 10 Ω,
@@ -183,6 +199,32 @@ sees neither constraint.
     2. Run `pandapower.shortcircuit.calc_sc(net, case="max", ip=True)` with the coupler closed and open, and
        tabulate `net.res_bus_sc` (`ikss_ka`, `skss_mw`, `ip_ka`). Keep `branch_results=False`: in pandapower
        3.5.4 branch results fail on a grid with a bus-bus switch.
+
+        The peak `ip_ka` exceeds $\sqrt2\,I''_k$ because the current in an inductive circuit cannot jump: the
+        fault closes the source onto $R + jX$ with no current flowing, and a decaying DC term, with the time
+        constant $\tau = L/R = X/(\omega R)$, bridges the gap between zero and the steady-state sine. The SPICE
+        netlist closes one phase of the coupled station ($X = 13.41\ \Omega$, $R/X = 0.1$, so $L = 42.69$ mH
+        and $\tau = 31.8$ ms) at a voltage zero, the worst instant: the first peak `ipeak` is 25.46 kA against a
+        steady-state peak of $\sqrt2 \cdot 10.37$ kA ($|Z|$ now includes $R$), so $\kappa$ (`kappa`) is 1.737,
+        close to IEC's $1.02 + 0.98\,e^{-3R/X} = 1.746$. Set `alpha = 84.29`, the angle of $R + jX$, and the
+        offset disappears ($\kappa = 1.000$, 14.66 kA); set `RX = 0.3` and $\kappa$ falls to 1.415 (IEC: 1.418).
+        `dc_offset.py` gives the same current in closed form,
+        $i(t) = \dfrac{V_m}{|Z|}\left[\sin(\omega t + \alpha - \varphi) - \sin(\alpha - \varphi)\,e^{-t/\tau}\right]$
+        with $\varphi = \arctan(X/R)$.
+
+        === "SPICE"
+
+            ```spice
+            --8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/dc_offset.cir"
+            ```
+
+        === "Python"
+
+            ```python title="dc_offset.py"
+            --8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/dc_offset.py"
+            ```
+
+        [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src){ target="_blank" } to see or download all the files of this chapter.
     3. Repeat with `case="min"`. Explain the extra paths (via L and G1–G2) that make the pandapower results
        differ from the hand calculation, then remove them and match the hand calculation.
     4. Run `pandapower.runpp` in both states and record the voltage angle difference between S1 and S2 with the

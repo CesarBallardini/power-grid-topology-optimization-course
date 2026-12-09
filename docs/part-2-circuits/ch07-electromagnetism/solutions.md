@@ -175,12 +175,32 @@ DC power flow keeps.
 
 `python coupled_coils.py` prints every number above; `coupled_coils.m` computes them in Octave.
 
-```python title="coupled_coils.py"
---8<-- "docs/part-2-circuits/ch07-electromagnetism/src/coupled_coils.py"
-```
+The SPICE netlist measures (b) and (e) the way a laboratory would: it drives 1 A at 50 Hz through the coils and
+reads the voltage, so $v(1) = jX$ of the connection. The coupling is `K1 L1 L2 0.9`, and each coil's dot is at
+its first node. Node `lmh` divides by $\omega$ to show the inductance in mH: $j238$ for the series aiding
+connection ($X = 74.77\ \Omega$). Swap coil 2's nodes for the opposing connection, $j22$ ($6.912\ \Omega$).
+Uncomment the 1 µΩ short across coil 2 and the reactance falls to $2.388\ \Omega$ ($j7.6$ mH, $L_1 - M^2/L_2$):
+coil 1 now sees only its leakage. Then push `K1` toward 1: $0.2501\ \Omega$ at 0.99 and
+$0.0251\ \Omega$ at 0.999.
 
-```octave title="coupled_coils.m"
---8<-- "docs/part-2-circuits/ch07-electromagnetism/src/coupled_coils.m"
-```
+--8<-- "includes/spice-tip.md"
+
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-2-circuits/ch07-electromagnetism/src/coupled_coils.cir"
+    ```
+
+=== "Python"
+
+    ```python title="coupled_coils.py"
+    --8<-- "docs/part-2-circuits/ch07-electromagnetism/src/coupled_coils.py"
+    ```
+
+=== "Octave"
+
+    ```octave title="coupled_coils.m"
+    --8<-- "docs/part-2-circuits/ch07-electromagnetism/src/coupled_coils.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch07-electromagnetism/src){ target="_blank" } to see or download all the files of this chapter.

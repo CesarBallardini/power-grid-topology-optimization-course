@@ -125,6 +125,19 @@ incidence matrix of the three branches over the nodes $\{0, 1, 2\}$.
        Compare it with the imbalance at A computed from the **unsplit** solution: flows into A over its
        branches plus the injection at A (expected: both about 0.766 A). This is the quantity computed in
        `dc_solver/jax/cross_coupler_flow.py`.
+
+        To check your solve, simulate the split network: the ammeter `Vc` reads the coupler current, and the
+        ammeters `V02` and `V12` read the flows into busbar A over its two branches, which add up to it with the
+        0.5 A injection. Change the coupler's `1e-6` Ω to `1e12` to open it: the two busbars become two buses and
+        the coupler current drops to zero.
+
+        --8<-- "includes/spice-tip.md"
+
+        ```spice
+        --8<-- "docs/part-2-circuits/ch08-dc-circuits/src/split_node.cir"
+        ```
+
+        [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch08-dc-circuits/src){ target="_blank" } to see or download all the files of this chapter.
     6. Keep `nodal_solve`: it becomes the DC power flow in
        [Chapter 16](../../part-3-power-systems/ch16-dc-power-flow/index.md) by replacing conductances with susceptances.
 

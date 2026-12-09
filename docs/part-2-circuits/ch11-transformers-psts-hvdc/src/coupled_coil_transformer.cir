@@ -1,0 +1,23 @@
+Chapter 11, Exercise 9: a 100 kVA, 10 kV/400 V transformer as two coupled coils
+* Ground (node 0) is the common return of both sides. Node 1 is the 10 kV terminal, node 2 the 400 V terminal.
+* The source V1 is 10 kV at 0 degrees, 50 Hz.
+V1 1 0 AC 10e3 0
+* Ammeters (0 V sources): i(vm1) is I1, into the dotted end of the 10 kV coil; i(vm2) is I2, out of the dotted end
+* of the 400 V coil into the load.
+Vm1 1 p DC 0
+Vm2 s 2 DC 0
+* The coils, each with its dot at its first node: L1 = 320 H, L2 = 0.512 H. K1 is the coupling coefficient
+* k = M / sqrt(L1 L2) with M = 12.797 H: 0.99977. Change it to 1 and the leakage disappears: V2 is exactly
+* 10 kV / 25 = 400 V, while I1 still carries the magnetizing current of L1.
+* R1, 1 micro-ohm, is not a winding resistance: at the operating point SPICE computes first, L1 is a short
+* circuit across V1, and R1 keeps that loop solvable.
+R1 p p1 1u
+L1 p1 0 320
+L2 s 0 0.512
+K1 L1 L2 {12.797/sqrt(320*0.512)}
+* The load: 1.6 ohm, rated power at rated voltage. Change it to 1u to short the 400 V side: |V1 / I1| is then
+* the short-circuit reactance X_sc = 47.12 ohm (the short-circuit test applies a few percent of 10 kV; this one
+* applies all of it). Change it to 1e12 to open the 400 V side: I1 is the no-load current, 0.0995 A.
+Rload 2 0 1.6
+.ac lin 1 50 50
+.end

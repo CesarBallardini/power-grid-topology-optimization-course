@@ -1,4 +1,7 @@
+from pathlib import Path
+
 import numpy as np
+import pytest
 from coil_emf import (
     E_PEAK,
     OMEGA,
@@ -13,6 +16,8 @@ from coil_emf import (
     rms_window_error_bound,
     sample_period,
 )
+
+from spice import run_netlist, run_spice
 
 
 def test_peak_and_rms_emf_match_exercise_3():
@@ -57,3 +62,44 @@ def test_exercise_5_window_not_sample_density_sets_the_error():
     assert 1e-3 < e10 < e1000 < rms_window_error_bound(10.4)  # more samples do not help
     assert abs(rms_window_error(40.4, 1000, 325)) < 1e-3 < abs(rms_window_error(10.4, 1000, 325))
     assert abs(periods_for_accuracy(1e-3) - 39.8) < 0.1
+
+
+# The lab's SPICE netlist: the EMF as the voltage of a 1 H inductor carrying the flux linkage, over one period.
+NETLIST = Path(__file__).resolve().parent / 'coil_emf.cir'
+HARMONIC_OFF = 'V3 e x SIN(0 0 150)'
+HARMONIC_ON = 'V3 e x SIN(0 40 150)'
+# Tolerances. The simulator differentiates the flux with its trapezoidal rule in steps of at most 20 us, so its
+# EMF deviates from N B A w sin(w t) by about 3.5e-5 of the peak (observed); 1e-4 leaves room. RMS values from
+# the vectors agree to a few 1e-6; the .meas values carry six digits, and ngspice's avg of the power expression
+# reads about 2.5e-5 low (observed), so the mean power is checked at 1e-4.
+
+
+def _trapezoid_rms(t: np.ndarray, v: np.ndarray) -> float:
+    return float(np.sqrt(np.trapezoid(v**2, t) / (t[-1] - t[0])))
+
+
+def test_spice_emf_is_the_derivative_of_the_flux():
+    result = run_netlist(NETLIST)
+    t = result['time']
+    assert abs(t[-1] - 0.02) < 1e-12
+    assert np.max(np.abs(result['x'] - emf_analytic(t))) < 1e-4 * E_PEAK
+    e1 = emf_analytic(sample_period(1000))
+    assert _trapezoid_rms(t, result['x']) == pytest.approx(rms(e1), rel=1e-5)
+    assert result.measures['e1_rms'] == pytest.approx(rms(e1), rel=1e-5)
+    assert result.measures['e1_rms'] == pytest.approx(111.07, abs=0.005)
+    assert result.measures['e_rms'] == result.measures['e1_rms'] and result.measures['e3_rms'] == 0
+    assert result.measures['p_mean'] == pytest.approx(mean_power(e1, 100.0), rel=1e-4)
+
+
+def test_spice_harmonic_rms_values_add_in_squares():
+    text = NETLIST.read_text(encoding='utf-8')
+    assert HARMONIC_OFF in text
+    result = run_spice(text.replace(HARMONIC_OFF, HARMONIC_ON))
+    t = sample_period(1000)
+    e1, e3 = emf_analytic(t), 40.0 * np.sin(3 * OMEGA * t)
+    m = result.measures
+    assert m['e3_rms'] == pytest.approx(rms(e3), rel=1e-5)
+    assert m['e_rms'] == pytest.approx(rms(e1 + e3), rel=1e-5)
+    assert m['e_rms'] == pytest.approx(np.hypot(m['e1_rms'], m['e3_rms']), rel=1e-5)
+    assert _trapezoid_rms(result['time'], result['e']) == pytest.approx(rms(e1 + e3), rel=1e-5)
+    assert m['p_mean'] == pytest.approx(mean_power(e1 + e3, 100.0), rel=1e-4)

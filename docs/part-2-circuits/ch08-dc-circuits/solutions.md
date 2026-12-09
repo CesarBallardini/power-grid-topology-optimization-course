@@ -182,6 +182,20 @@ coupler in a real substation is a busbar section with a negligible impedance, so
 open coupler is the opposite case (the two busbars become two buses with no flow between them), handled as
 a different topology, not as a weak coupler. `split_node_2(coupler_g)` prints the table.
 
+The SPICE netlist is the split network of lab step 5 with the coupler's resistance $1/g_c$ swept from
+$1$ m$\Omega$ ($10^3$ S) to $0.1\ \Omega$ ($10$ S). The plot of the coupler current `i(vc)` falls from
+$0.76517$ A to $0.68443$ A, the two ends that the `.meas` lines `i_1000s` and `i_10s` print, and tends to the
+unsplit imbalance $0.76608$ A as the resistance tends to zero. Change the stop value `0.1` to `1` and the step
+`0.001` to `0.01` to watch the current keep falling as the coupler weakens.
+
+--8<-- "includes/spice-tip.md"
+
+```spice
+--8<-- "docs/part-2-circuits/ch08-dc-circuits/src/split_node_sweep.cir"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch08-dc-circuits/src){ target="_blank" } to see or download all the files of this chapter.
+
 ## Exercise 6
 
 `_compute_bus_a_imbalance` in `toop_engine_dc_solver/jax/cross_coupler_flow.py` (ToOp commit `ba1874e`)
@@ -263,12 +277,27 @@ difference across open retained switches and across the ends of outaged branches
 before reclosing ([Chapter 20](../../part-3-power-systems/ch20-protection-short-circuit/index.md)). A large
 standing angle across a small Thévenin reactance means a large flow surge when the switch closes.
 
-```python title="switch_closing.py: thevenin_across"
---8<-- "docs/part-2-circuits/ch08-dc-circuits/src/switch_closing.py:thevenin_across"
-```
+The SPICE netlist is the same network with the switch closed: the node voltages and the switch current
+`i(vsw)` $= -0.9754$ A are those of the closed solve. Change the switch's $0.5\ \Omega$ to `1e12` to open it,
+and $v_2 - v_3$ becomes $V_\text{oc} = -0.9233$ V; make it `1e-9` and the switch carries the ideal coupler's
+$-2.0672$ A.
 
-```octave title="switch_closing.m"
---8<-- "docs/part-2-circuits/ch08-dc-circuits/src/switch_closing.m"
-```
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-2-circuits/ch08-dc-circuits/src/switch_closing.cir"
+    ```
+
+=== "Python"
+
+    ```python title="switch_closing.py: thevenin_across"
+    --8<-- "docs/part-2-circuits/ch08-dc-circuits/src/switch_closing.py:thevenin_across"
+    ```
+
+=== "Octave"
+
+    ```octave title="switch_closing.m"
+    --8<-- "docs/part-2-circuits/ch08-dc-circuits/src/switch_closing.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch08-dc-circuits/src){ target="_blank" } to see or download all the files of this chapter.

@@ -1,0 +1,20 @@
+Chapter 7, Exercise 6: two coupled coils in series, aiding, at 50 Hz
+* Ground is node 0. I1 drives 1 A at 50 Hz into node 1; coil 1 runs from node 1 to node 2, coil 2 from 2 to 0.
+* Each coil's dot is at its first node, so the current enters both dotted terminals: series aiding.
+* v(1) is then j X of the connection in ohms (1 A times the reactance).
+I1 0 1 DC 0 AC 1
+L1 1 2 40m
+L2 2 0 90m
+* The coupling coefficient k = M / sqrt(L1 L2) = 54 / 60 = 0.9. Push it toward 1: 0.99, 0.999.
+K1 L1 L2 0.9
+* Series opposing: swap coil 2's nodes, L2 0 2 90m, so the current enters its undotted terminal.
+* Coil 2 short-circuited: remove the * from the Rsh line below (1 uohm across coil 2, from node 2 to 0);
+* v(1) is then the reactance seen from coil 1, w (L1 - M^2/L2).
+* Rsh 2 0 1u
+* A meter for the inductance: node lmh is v(1) / (w * 1 A) in mH, so its imaginary part is L in mH.
+* ngspice's expressions have no pi, so it is defined here.
+.param pi = {4*atan(1)}
+Elmh lmh 0 1 0 {1000/(2*pi*50)}
+* One frequency, 50 Hz: the table shows each node voltage as a phasor.
+.ac lin 1 50 50
+.end
