@@ -1,0 +1,22 @@
+Chapter 20, Lab Part A step 2: the DC offset of a fault current at the coupled station
+* One phase of a bolted three-phase fault at the worked example's station, coupler closed. The equivalent
+* source c Un sqrt(2/3) = 197.6 kV peak (c = 1.1, Un = 220 kV) closes at t = 0 onto Z_k = R + jX, with
+* X = 13.41 ohm and R/X = 0.1 (as the lab's external grids); the current starts from zero (IC = 0, uic).
+* alpha is the source's angle at the closing instant, in degrees: 0 closes at a voltage zero, the worst case;
+* 84.29 = arctan(X/R) gives no DC offset at all. Try RX = 0.05 or 0.3 to see the peak factor kappa move.
+.param X = 13.41 RX = 0.1 alpha = 0
+.param Vm = {sqrt(2) * 1.1 * 220e3 / sqrt(3)}
+* The steady-state peak current sqrt(2) I''k = Vm / |Z|, to compare the transient peak with.
+.param Iac = {Vm / sqrt(X * X + RX * X * RX * X)}
+Vs src 0 SIN(0 {Vm} 50 0 0 {alpha})
+R src a {RX * X}
+* L = X / (2 pi 50) = 42.7 mH
+L a f {X / (100 * 3.141592653589793)} IC=0
+* Vf is the fault: a 0 V ammeter from the fault point f to ground; i(vf) is the fault current.
+Vf f 0 DC 0
+* Three cycles, a step of at most 20 us (1/1000 of a cycle).
+.tran 20u 60m 0 20u uic
+* ipeak is the first peak i_p; kappa = i_p / (sqrt(2) I''k), against IEC's 1.02 + 0.98 exp(-3 R/X).
+.meas tran ipeak max i(vf)
+.meas tran kappa param = 'ipeak / Iac'
+.end

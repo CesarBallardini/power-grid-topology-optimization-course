@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-08T18:58:03.409261Z",
+      "created": "2026-12-09T12:26:59.422779Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-08T18:58:03.409261Z",
+      "last_modified": "2026-12-09T12:26:59.422779Z",
       "mimetype": null,
       "name": "src",
       "path": "part-1-math/ch04-numerical-linear-algebra/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-08T18:58:03.407005Z",
+  "created": "2026-12-09T12:26:59.421098Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-08T18:58:03.407005Z",
+  "last_modified": "2026-12-09T12:26:59.421098Z",
   "mimetype": null,
   "name": "ch04-numerical-linear-algebra",
   "path": "part-1-math/ch04-numerical-linear-algebra",

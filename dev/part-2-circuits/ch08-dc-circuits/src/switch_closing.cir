@@ -1,0 +1,19 @@
+Chapter 8, Exercise 7: closing a switch between nodes 2 and 3
+* Ground is node 0. Each branch is the exercise's conductance g, written as R = 1/g.
+R01 0 1 {1/5}
+R12 1 2 {1/2}
+R13 1 3 {1/4}
+R24 2 4 {1/3}
+R34 3 4 {1/1}
+R04 0 4 {1/2}
+* Injections: 6 A enter node 1; 2 A and 3 A leave nodes 2 and 4; ground takes the 1 A balance.
+* "I name n+ n- value" pushes its current out of n-, so I1 feeds node 1 and I2, I4 draw from nodes 2, 4.
+I1 0 1 DC 6
+I2 2 0 DC 2
+I4 4 0 DC 3
+* The switch, r = 0.5 ohm, closed. Vsw is a 0 V ammeter in series with it: i(vsw) is the switch current,
+* positive from node 2 to node 3. To open the switch, change 0.5 to 1e12.
+Vsw 2 sw DC 0
+Rsw sw 3 0.5
+.op
+.end

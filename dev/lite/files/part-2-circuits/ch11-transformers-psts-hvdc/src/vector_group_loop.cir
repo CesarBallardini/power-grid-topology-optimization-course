@@ -1,0 +1,22 @@
+Chapter 11, Exercise 8: two transformers of different vector groups in parallel
+* Per unit on 100 MVA. The circuit is given as reactances, so it runs at omega = 1 rad/s (f = 1/(2 pi) Hz),
+* where a reactance of x pu is an inductance of x H.
+* Each unit is an ideal transformer behind its reactance. Node e0 is the YNyn0 unit's internal voltage, the
+* 220 kV bus at 1 pu and 0 degrees; node e1 is the shifted unit's, 1 pu lagging by its shift of 30 degrees.
+* Change -30 to -150 for a 150 degree shift (Dyn5 against YNyn0).
+V0 e0 0 AC 1 0
+V1 e1 0 AC 1 -30
+* Ammeters (0 V sources): i(vm1) is the current through the YNyn0 unit towards the 110 kV bus, i(vm2) the
+* current through the shifted unit, in the same direction.
+Vm1 e0 m1 DC 0
+Vm2 e1 m2 DC 0
+* The reactances x1 = x2 = 0.12 pu meet at node lv, the 110 kV bus, where nothing else is connected.
+* R1 and R2, 1 micro-ohm each, are not winding resistances: at the operating point SPICE computes first, the
+* inductors are short circuits and the two sources would form a loop of zero resistance.
+R1 m1 r1 1u
+L1 r1 lv 0.12
+R2 m2 r2 1u
+L2 r2 lv 0.12
+.param pi={4*atan(1)}
+.ac lin 1 {1/(2*pi)} {1/(2*pi)}
+.end

@@ -1,0 +1,14 @@
+Chapter 1, Exercise 6: the voltage across an open bus coupler after a busbar split
+* Ground is node 0, the neutral. Node 1 is the first busbar half, node 2 the second, in per unit.
+* V1 = 1.02 at 0 degrees and V2 = 0.97 at -18 degrees, phase to neutral (RMS phasors, as on the page).
+* Try V2 0.97 -18 -> 1 -20 with V1 1.02 -> 1: ToOp's 20 degree limit. With 1 -60, the coupler sees 1 pu.
+V1 1 0 DC 0 AC 1.02 0
+V2 2 0 DC 0 AC 0.97 -18
+* The open coupler between the halves: 1 Gohm, so it draws no current.
+Rcb 1 2 1G
+* Two voltmeters: node cb is v(1) - v(2) in per unit, node kv the same in kV on the 400/sqrt(3) kV base.
+Ecb cb 0 1 2 1
+Ekv kv 0 1 2 {400/sqrt(3)}
+* One frequency, 50 Hz: the table shows each node voltage as a phasor.
+.ac lin 1 50 50
+.end

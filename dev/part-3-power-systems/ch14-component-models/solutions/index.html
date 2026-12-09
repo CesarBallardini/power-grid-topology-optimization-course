@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2949,6 +2951,86 @@ busbar split that leaves a line or cable energized from one side only produces t
 far end and pushes its charging into the rest of the grid. Those are the voltage jumps that ToOp's AC check
 measures (<a href="../../ch15-ac-power-flow/">Chapter 15</a>,
 <a href="../../ch20-protection-short-circuit/">Chapter 20</a>).</p>
+<p><strong>In <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>.</strong> The netlist draws the line per phase: one phase conductor against the neutral (ground), fed with
+<span class="arithmatex">\(400/\sqrt{3} = 230.9\)</span> kV rms, the balanced three-phase line being three copies of it. The line is the cascade of
+part (d), twenty nominal <span class="arithmatex">\(\pi\)</span> sections of 10 km, each an instance of the subcircuit <code>pisec</code> (<span class="arithmatex">\(L = x l/\omega\)</span> in
+series, <span class="arithmatex">\(C/2\)</span> at each end, no resistance), and the <code>.ac</code> analysis runs at 50 Hz. Node <code>r_pu</code> gives the open-end
+voltage in pu, 1.023, and the source current <code>I(VS)</code> is 196.1 A at <span class="arithmatex">\(-90°\)</span>: it enters the source and lags its
+voltage, so the source absorbs <span class="arithmatex">\(3 \times 230.9\ \text{kV} \times 196.1\ \text{A} = 135.8\)</span> Mvar. The table also
+lists the current in each section's inductor, which falls from the source toward the open end as every section
+draws its own charging current. To try the other parts:</p>
+<ul>
+<li>delete the <code>*</code> in front of <code>LR</code> to connect the 2382 Ω reactor of (b) (<span class="arithmatex">\(L = X/\omega = 7.58\)</span> H): <code>r_pu</code> drops to
+  1.000 and <code>I(VS)</code> to 96.9 A, the source's even share of the charging, 67.2 Mvar;</li>
+<li>replace the <code>.param len_km=200 ...</code> line with the cable's, written in the comment above it: <code>r_pu</code> is 1.006,
+  but <code>I(VS)</code> is 582.8 A, 403.7 Mvar;</li>
+<li>keep only the first section, written <code>X1 s r pisec</code>, and change the 20 in <code>sec_km</code> to 1: this is pandapower's
+  single <span class="arithmatex">\(\pi\)</span> of (d), and <code>I(VS)</code> becomes 195.4 A, the 135.4 Mvar of the table.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Python</label><label for="__tabbed_1_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 14, Exercise 7: a 200 km, 400 kV line energized from one end and open at the other
+* One phase of the balanced three-phase line, from phase to neutral: ground (node 0) is the neutral, and the
+* source VS is 400 kV / sqrt(3) = 230.9 kV rms at node s. The line is lossless, drawn as 20 nominal pi sections
+* of len_km/20 = 10 km each: L = x*l/w in series and C/2 = c*l/2 at each end of a section.
+* The four-conductor line of Exercise 6: x = 0.2665 ohm/km and c = 13.31 nF/km, here with more digits.
+* For the 40 km cable of part (c), change the next line to: .param len_km=40 xkm=0.12 ckm=200n
+.param len_km=200 xkm=0.26651289 ckm=13.311809n
+* w = 2*pi*50 rad/s
+.param w=314.15926535898 sec_km={len_km/20}
+
+.subckt pisec a b
+L1 a b {xkm*sec_km/w}
+C1 a 0 {ckm*sec_km/2}
+C2 b 0 {ckm*sec_km/2}
+.ends
+
+* The source. I(VS) is the line's current into the source's + terminal: the source absorbs
+* Q = 3 * 230.9 kV * |I(VS)| for the three phases.
+VS s 0 AC {400e3/sqrt(3)}
+* Twenty sections in a row, from s through nodes 1 ... 19 to the open end r. To use fewer sections, delete
+* lines and change the 20 in sec_km to match: one section, X1 s r pisec, is the single pi of part (d).
+X1 s 1 pisec
+X2 1 2 pisec
+X3 2 3 pisec
+X4 3 4 pisec
+X5 4 5 pisec
+X6 5 6 pisec
+X7 6 7 pisec
+X8 7 8 pisec
+X9 8 9 pisec
+X10 9 10 pisec
+X11 10 11 pisec
+X12 11 12 pisec
+X13 12 13 pisec
+X14 13 14 pisec
+X15 14 15 pisec
+X16 15 16 pisec
+X17 16 17 pisec
+X18 17 18 pisec
+X19 18 19 pisec
+X20 19 r pisec
+* Part (b): the shunt reactor X = 2382 ohm (67.2 Mvar at 400 kV) at the open end, L = X/w = 7.58 H.
+* Delete the * at the start of the next line to connect it.
+* LR r 0 {2382/w}
+* Node r_pu is the open-end voltage in pu of 230.9 kV (a voltage-controlled source of gain 1/230.9 kV).
+EPU r_pu 0 r 0 {sqrt(3)/400e3}
+
+* One frequency, 50 Hz
+.ac lin 1 50 50
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">open_ended_line.py</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="sd">"""A line or a cable energized from one end and open at the other, and its compensating shunt reactor (Chapter 14).</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="sd">For a lossless line of length l the exact two-port has A = cos βl and C = j sin(βl) / Zc. With the far end open,</span>
@@ -3062,6 +3144,8 @@ measures (<a href="../../ch15-ac-power-flow/">Chapter 15</a>,
 <a id="__codelineno-7-111" name="__codelineno-7-111" href="#__codelineno-7-111"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-7-112" name="__codelineno-7-112" href="#__codelineno-7-112"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <p><code>open_ended_line.m</code> computes (a)–(c) in Octave with the line parameters of <code>line_parameters.m</code>; part (d) needs
 pandapower (MATPOWER, which also uses a single <span class="arithmatex">\(\pi\)</span> per branch, is the Octave route).</p>
 <div class="highlight"><span class="filename">open_ended_line.m</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">function</span><span class="w"> </span>r<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">open_ended_line</span><span class="p">(</span>length_km, x_ohm_per_km, c_nf_per_km, v_kv<span class="p">)</span>
@@ -3098,6 +3182,9 @@ pandapower (MATPOWER, which also uses a single <span class="arithmatex">\(\pi\)<
 <a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a><span class="c">%! assert(r.q_charging, 403.7, 0.05)</span>
 <a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a><span class="c">%! assert(r.q_reactor, 201.3, 0.05)</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="exercise-8">Exercise 8<a class="headerlink" href="#exercise-8" title="Permanent link">&para;</a></h2>
 <p><strong>(a) The line alone.</strong> <code>series_compensation.line_abcd</code> calls <code>long_line.abcd</code> of <a href="#exercise-5">Exercise 5</a> with
@@ -3209,6 +3296,72 @@ of it at the sending end, where the whole charging current does. That is why the
 practice even though the DC model ignores it: it changes the voltage profile along the line, the voltages the
 capacitor bank and its protection see, and the line's behaviour when one end trips. <code>series_compensation.main()</code>
 prints every number above.</p>
+<p><strong>In <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>.</strong> As in <a href="#exercise-7">Exercise 7</a>, the netlist draws the line per phase, fed with 230.9 kV rms from
+phase to neutral, now as ten nominal <span class="arithmatex">\(\pi\)</span> sections of 30 km with their resistance, which stay within
+<span class="arithmatex">\(10^{-5}\)</span> pu of the exact two-port. A 66.3 µF capacitor (<span class="arithmatex">\(X_C = 1/(\omega C) = 48\ \Omega\)</span>) sits at the
+sending end and another at mid-line, each with a bypass breaker across it, a 1 µΩ resistor when closed and 1 GΩ
+when open; the <code>.param</code> line sets which one is in service, and its comment lists the three settings. With the
+mid-line capacitor in service, as given, node <code>r_pu</code> reads the no-load voltage <span class="arithmatex">\(1/|A| = 1.027\)</span> pu, and the
+ammeter <code>VMID</code> reads 127.5 A, half the 254.9 A that <code>VS</code> delivers: the charging current of the far half crosses
+the capacitor. Set the sending-end capacitor in service instead and <code>r_pu</code> falls to 1.000, with the whole
+245.2 A through the capacitor; bypass both and the bare line rises to 1.054 pu with 258.4 A.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_2_2">Python</label><label for="__tabbed_2_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 14, Exercise 8: a 300 km, 400 kV line with a series capacitor, receiving end open
+* One phase of the balanced three-phase line, from phase to neutral: ground (node 0) is the neutral, and the
+* source VS is 400 kV / sqrt(3) = 230.9 kV rms at node s. The line, z = 0.03 + j0.32 ohm/km and
+* y = j3.6 uS/km, is drawn as 10 nominal pi sections of 30 km: R and L = x*l/w in series, C/2 = b*l/(2w)
+* at each end. The receiving end r is open.
+.param rkm=0.03 xkm=0.32 bkm=3.6u sec_km=30
+* w = 2*pi*50 rad/s
+.param w=314.15926535898
+* The series capacitor cancels X_C = 48 ohm, half the line's 96 ohm: C = 1/(w*X_C) = 66.3 uF. There is one
+* at the sending end and one at mid-line, each with a bypass breaker across it, as real banks have: a closed
+* bypass (1 microohm) shorts its capacitor, an open one (1 Gohm) leaves it in the line.
+* Capacitor at mid-line (as given):  .param xc=48 byp_send=1u byp_mid=1G
+* Capacitor at the sending end:      .param xc=48 byp_send=1G byp_mid=1u
+* No capacitor:                      .param xc=48 byp_send=1u byp_mid=1u
+.param xc=48 byp_send=1u byp_mid=1G
+
+.subckt pisec a b
+R1 a i {rkm*sec_km}
+L1 i b {xkm*sec_km/w}
+C1 a 0 {bkm*sec_km/(2*w)}
+C2 b 0 {bkm*sec_km/(2*w)}
+.ends
+
+* The source. I(VS) is the current into its + terminal, the line's charging current.
+VS s 0 AC {400e3/sqrt(3)}
+* Sending-end capacitor, from s to a, and its bypass. Even open, the bypass gives ngspice the DC path its
+* operating point needs; at 50 Hz 1 Gohm changes nothing.
+CSEND s a {1/(w*xc)}
+RSEND s a {byp_send}
+* First half: five sections, a to m1.
+X1 a 1 pisec
+X2 1 2 pisec
+X3 2 3 pisec
+X4 3 4 pisec
+X5 4 m1 pisec
+* Mid-line capacitor, from mc to m2, and its bypass. The ammeter VMID before it reads the current at mid-line.
+VMID m1 mc 0
+CMID mc m2 {1/(w*xc)}
+RMID mc m2 {byp_mid}
+* Second half: five sections, m2 to the open end r.
+X6 m2 6 pisec
+X7 6 7 pisec
+X8 7 8 pisec
+X9 8 9 pisec
+X10 9 r pisec
+* Node r_pu is the receiving-end voltage in pu of 230.9 kV, the no-load voltage 1/|A| of the exercise.
+EPU r_pu 0 r 0 {sqrt(3)/400e3}
+
+* One frequency, 50 Hz
+.ac lin 1 50 50
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">series_compensation.py</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sd">"""Series compensation of a long line as a cascade of two-ports (Chapter 14, Exercise 8).</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="sd">Two two-ports in cascade have the product of their ABCD matrices, in the order the power flows through them. A</span>
@@ -3306,6 +3459,8 @@ prints every number above.</p>
 <a id="__codelineno-9-95" name="__codelineno-9-95" href="#__codelineno-9-95"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-9-96" name="__codelineno-9-96" href="#__codelineno-9-96"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <p><code>series_compensation.m</code> computes the same matrices, equivalent <span class="arithmatex">\(\pi\)</span>, transfer limits and no-load voltages in
 Octave.</p>
 <div class="highlight"><span class="filename">series_compensation.m</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">function</span><span class="w"> </span>r<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">series_compensation</span><span class="p">(</span>length_km, z_per_km, y_per_km, x_c, v_kv<span class="p">)</span>
@@ -3352,6 +3507,9 @@ Octave.</p>
 <a id="__codelineno-10-42" name="__codelineno-10-42" href="#__codelineno-10-42"></a><span class="c">%! assert(round(r.p_max), [1696, 3362, 3277])</span>
 <a id="__codelineno-10-43" name="__codelineno-10-43" href="#__codelineno-10-43"></a><span class="c">%! assert(r.v_open, [1.054, 1.027, 1.000], 5e-4)</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch14-component-models/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 
 
@@ -3370,6 +3528,8 @@ Octave.</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -3410,7 +3570,7 @@ Octave.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -3420,6 +3580,8 @@ Octave.</p>
         <script src="../../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

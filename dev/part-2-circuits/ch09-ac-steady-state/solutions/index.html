@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2222,7 +2224,46 @@ is <span class="arithmatex">\(P / |S| = 10 / 18.62 = 0.537\)</span> lagging. To 
 C = \frac{Q_C}{\omega V^2} = \frac{1895}{314.16 \times 230^2} = 114.0\ \mu\text{F}.
 \]</div>
 <p><code>rl_load.py</code> prints these numbers and checks them by recomputing <span class="arithmatex">\(S\)</span> with the capacitor in parallel: <span class="arithmatex">\(1526 + j501\)</span>
-VA, pf <span class="arithmatex">\(0.950\)</span> (the capacitor leaves <span class="arithmatex">\(P\)</span> untouched). The Octave version is <code>rl_load.m</code>:</p>
+VA, pf <span class="arithmatex">\(0.950\)</span> (the capacitor leaves <span class="arithmatex">\(P\)</span> untouched). The Octave version is <code>rl_load.m</code>.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist runs one <code>.ac</code> point at 50 Hz with the capacitor in place, its value computed from the
+formula above. The load current <code>i(vil)</code> is <span class="arithmatex">\(12.35\)</span> A at <span class="arithmatex">\(-57.5^\circ\)</span>, while the source current <code>i(vis)</code> drops
+to <span class="arithmatex">\(6.98\)</span> A at <span class="arithmatex">\(-18.2^\circ\)</span>, and <span class="arithmatex">\(\cos 18.2^\circ = 0.95\)</span>. Comment out the capacitor line and the source
+current is the load's again, with <span class="arithmatex">\(\cos 57.5^\circ = 0.537\)</span>; set <code>pf=1</code> and it shrinks to <span class="arithmatex">\(6.63\)</span> A, in phase
+with the voltage.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 9, Exercise 1: series RL load on 230 V, 50 Hz, with its power-factor correction capacitor
+* Node 1 is the load's terminal, ground is node 0. The .ac phasors are RMS values: V1 is 230 V at angle 0.
+.param V=230 f=50 R=10 L=50m pf=0.95
+* The capacitor in parallel that raises the power factor to pf: with |Z|^2 = R^2 + (wL)^2 it supplies
+* Qc = Q - P tan(acos pf), so C = Qc / (w V^2) = (wL - R tan(acos pf)) / (w |Z|^2), about 114 uF.
+.param w={2*3.141592653589793*f}
+.param C={(w*L - R*tan(acos(pf))) / (w*(R^2 + (w*L)^2))}
+V1 src 0 AC {V}
+* VIs is a 0 V ammeter for the source current, i(vis), and VIl one for the load current, i(vil).
+VIs src 1 DC 0
+VIl 1 a DC 0
+RL a b {R}
+LL b 0 {L}
+* The correction capacitor. Remove it (put a * at the start of the line) and the source current is the
+* load's, 12.35 A at -57.5 degrees: the power factor cos(57.5) = 0.537. With it, the source current
+* is 6.98 A at -18.2 degrees, cos(18.2) = 0.95, while the load current does not change.
+* Set pf=1 above for full correction: the source current drops to 6.63 A, in phase with V1.
+C1 1 0 {C}
+.ac lin 1 {f} {f}
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">rl_load.m</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>Z, I, S, pf, C<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">rl_load</span><span class="p">(</span>R, L, V, f, pf_target<span class="p">)</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  <span class="c">% Series RL load on a sinusoidal supply: impedance, current, complex power, power factor and the</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  <span class="c">% parallel capacitance that raises the power factor to pf_target (Chapter 9, Exercise 1).</span>
@@ -2246,6 +2287,9 @@ VA, pf <span class="arithmatex">\(0.950\)</span> (the capacitor leaves <span cla
 <a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="c">%! Sc = 230 * conj(230 / Zc);</span>
 <a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="c">%! assert(real(Sc) / abs(Sc), 0.95, 1e-9)</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="exercise-2">Exercise 2<a class="headerlink" href="#exercise-2" title="Permanent link">&para;</a></h2>
 <p><em>(GeoGebra construction not run here.)</em> With sliders <code>V_m</code>, <code>ω</code>, <code>φ</code> and an animated <code>t</code>, the point
@@ -2269,6 +2313,37 @@ and a swing <span class="arithmatex">\((\max - \min)/2\)</span> of 2300.0 VA (ag
 period the load returns energy to the source, which is what a non-unity power factor means in the time domain.
 The test also checks that the spectrum of <span class="arithmatex">\(p(t) - P\)</span> peaks at the second harmonic. A plot of <span class="arithmatex">\(p(t)\)</span> with the mean
 drawn as a horizontal line shows the 100 Hz ripple around <span class="arithmatex">\(P\)</span> (figure in <code>examples.ipynb</code>, not saved).</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist builds the same signals from a circuit: the load that draws 10 A at <span class="arithmatex">\(36.87^\circ\)</span> from 230 V is
+<span class="arithmatex">\(Z = 23\angle 36.87^\circ = 18.4 + j13.8\ \Omega\)</span>, and a behavioural source multiplies <span class="arithmatex">\(v(t)\)</span> by the load current
+to give <span class="arithmatex">\(p(t)\)</span> as the voltage of node <code>p</code>. The <code>.tran</code> run plots <span class="arithmatex">\(p(t)\)</span> over three periods, and its <code>.meas</code> lines
+give the mean <span class="arithmatex">\(1840.0\)</span> W, the minimum <span class="arithmatex">\(-460.0\)</span> W and the maximum <span class="arithmatex">\(4140.0\)</span> W over the last two, so the swing is
+<span class="arithmatex">\((4140 + 460)/2 = 2300\)</span> VA. Make the load a pure resistor, as the comments describe, and the minimum rises to
+0 W: at power factor 1 no energy returns to the source.</p>
+<pre class="language-spice"><code>Chapter 9, Exercise 3: instantaneous power p(t) = v(t) i(t) of a 230 V, 10 A load at 36.87 degrees
+* Node 1 is the load's terminal, ground is node 0.
+* v(t) = sqrt(2) 230 cos(wt) at 50 Hz: SIN takes its phase in degrees, as a sine, so a cosine needs 90.
+V1 1 0 SIN(0 {230*sqrt(2)} 50 0 0 90)
+* The load draws I = 10 A lagging by 36.87 degrees, so Z = 230/10 at 36.87 degrees = 18.4 + j13.8 ohm:
+* R = 18.4 ohm and L = 13.8 / (2 pi 50) H. VL is a 0 V ammeter: i(vl) is the load current.
+VL 1 a DC 0
+R1 a b 18.4
+L1 b 0 {13.8/(2*3.141592653589793*50)}
+* Bp is a behavioural source whose voltage is the product v(t) i(t): v(p) is p(t) in watts.
+Bp p 0 V=v(1)*i(vl)
+* The run starts from the DC operating point at t = 0, so the load current carries an offset that decays
+* with L/R = 2.4 ms. The plot starts at 40 ms, once it has died out (change 40m to 0 to see it), and the
+* .meas lines cover the last two whole periods, 60 ms to 100 ms. The mean is P = V I cos(phi) = 1840 W, the swing about it S = V I = 2300 VA,
+* and the minimum is 1840 - 2300 = -460 W. Make the load a pure resistor (change R1's line to R1 a 0 18.4
+* and put a * before L1) and the minimum rises to 0 W: p(t) is never negative at power factor 1.
+* interp saves the results every 10 us exactly, so the .meas windows hold whole periods.
+.options interp
+.tran 10u 100m 40m 10u
+.meas tran pavg avg v(p) from=60m to=100m
+.meas tran pmin min v(p) from=60m to=100m
+.meas tran pmax max v(p) from=60m to=100m
+.end
+</code></pre>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="exercise-4">Exercise 4<a class="headerlink" href="#exercise-4" title="Permanent link">&para;</a></h2>
 <p>From the worked example, <span class="arithmatex">\(Q_{12} = (V_1^2 - V_1 V_2 \cos\delta) / X\)</span>. At <span class="arithmatex">\(\delta = 0\)</span>, <span class="arithmatex">\(Q_{12} = V_1 (V_1 - V_2) / X\)</span>,
 which is positive when <span class="arithmatex">\(V_1 &gt; V_2\)</span> and negative otherwise: reactive power leaves the bus whose voltage magnitude
@@ -2297,7 +2372,39 @@ supply, <span class="arithmatex">\(I_1 = 16.71\angle 7.4^\circ\)</span> A, which
 <span class="arithmatex">\(4927.9 - j351.9\)</span> VA: the sources deliver 4 928 W, all dissipated in the two resistors, and the circuit as a whole
 is slightly capacitive (the RC branch's <span class="arithmatex">\(-j4\ \Omega\)</span> with its larger current outweighs the <span class="arithmatex">\(+j5\ \Omega\)</span> of the
 <abbr title="Reinforcement learning">RL</abbr> branch). The test checks the balance to <span class="arithmatex">\(10^{-9}\)</span>. The same circuit in Octave, with <code>Y \ I</code> replaced by the
-one-unknown division, is <code>ac_nodal.m</code>:</p>
+one-unknown division, is <code>ac_nodal.m</code>.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist is the same circuit. Since it is given as impedances, it runs at <span class="arithmatex">\(\omega = 1\)</span> rad/s, where
+<span class="arithmatex">\(+j5\ \Omega\)</span> is a 5 H inductor and <span class="arithmatex">\(-j4\ \Omega\)</span> a <span class="arithmatex">\(1/4\)</span> F capacitor. Its <code>.ac</code> point gives
+<span class="arithmatex">\(V_2 = 225.14\angle{-22.8^\circ}\)</span> V at node 2, the source current <code>i(vi1)</code> <span class="arithmatex">\(= I_1 = 16.71\angle 7.4^\circ\)</span> A
+and the RC branch current <code>i(vrc)</code> <span class="arithmatex">\(= 20.90\angle{-1.0^\circ}\)</span> A. Set the current source to <code>AC 0</code> and node 2
+falls to <span class="arithmatex">\(205.72\angle{-26.6^\circ}\)</span> V, the share of <span class="arithmatex">\(V_1\)</span> alone; the difference, <span class="arithmatex">\(24.08\angle 11.6^\circ\)</span> V, is
+the share of <span class="arithmatex">\(I_2\)</span>, as superposition says.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_2_2">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 9, Exercise 5: complex nodal analysis of a three-node AC circuit
+* Node 0 is ground; V1 holds node 1 at 230 V at angle 0; I2 injects 5 A at -30 degrees into node 2.
+* The circuit is given as impedances, so it runs at w = 1 rad/s (f = 1/(2 pi) Hz), where jX is an
+* inductance of X henry and -jX a capacitance of 1/X farad.
+.param f={1/(2*3.141592653589793)}
+* VI1 is a 0 V ammeter: i(vi1) is I1, the current the voltage source supplies to node 1.
+V1 s 0 AC 230
+VI1 s 1 DC 0
+* RL branch from node 1 to node 2: Z = 2 + j5 ohm, so 2 ohm and 5 H.
+RRL 1 m 2
+LRL m 2 5
+* RC branch from node 2 to ground: Z = 10 - j4 ohm, so 10 ohm and 1/4 F. VRC is its ammeter, i(vrc).
+VRC 2 n DC 0
+RRC n k 10
+CRC k 0 {1/4}
+* "I name n+ n- value" pushes its current out of n-: I2 injects into node 2.
+* Change AC 5 -30 to AC 0 to keep V1 alone: by superposition, the change in v(2) is the current source's share.
+I2 0 2 AC 5 -30
+.ac lin 1 {f} {f}
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">ac_nodal.m</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>V, Iinj, Ib, Sin, Sabs<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">ac_nodal</span><span class="p">(</span>fr, to, z, V1, I2<span class="p">)</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  <span class="c">% Complex nodal analysis of the three-node circuit of Chapter 9, Exercise 5: node 1 is ground, node 2</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  <span class="c">% is held at V1 by a voltage source, node 3 receives the current I2; branches have impedances z between</span>
@@ -2323,6 +2430,9 @@ one-unknown division, is <code>ac_nodal.m</code>:</p>
 <a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="c">%! assert(abs(Ib(1)), abs(Iinj(2)), 1e-9)               % the voltage source current flows through RL</span>
 <a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="c">%! assert(Iinj(1) + Iinj(2) + Iinj(3), 0, 1e-9)         % KCL over the whole circuit</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="exercise-6">Exercise 6<a class="headerlink" href="#exercise-6" title="Permanent link">&para;</a></h2>
 <p>The branch can carry at most <span class="arithmatex">\(|S| = V I_{\max}\)</span>. At power factor 0.95 the admissible active power is
@@ -2587,6 +2697,41 @@ period of 50 Hz (20 ms) the mean of the product <span class="arithmatex">\(\cos(
 whatever the phases, so the cross term vanishes and the powers add: <span class="arithmatex">\(1\,254.0 + 292.2 = 1\,546.2\)</span> W, the same value
 as the sampled mean of <span class="arithmatex">\(R_L\, i_L^2\)</span> over 20 000 points. Superposition of powers holds for sources at different
 frequencies, never for sources at the same frequency, which is the case of every generator in a power system.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist of (a)–(c) runs the circuit at 50 Hz, each reactance written as an inductance. With both
+sources the load current <code>i(vil)</code> is <span class="arithmatex">\(19.773\angle -30.74^\circ\)</span> A and the current through <span class="arithmatex">\(Z_1\)</span>, <code>i(vi1)</code>, is
+<span class="arithmatex">\(18.653\angle -16.65^\circ\)</span> A. Switch one source off by setting its <code>AC</code> value to <code>AC 0</code>: the load current
+becomes <span class="arithmatex">\(11.198\angle -28.00^\circ\)</span> A with <span class="arithmatex">\(E_1\)</span> alone and <span class="arithmatex">\(8.604\angle -34.29^\circ\)</span> A with <span class="arithmatex">\(E_2\)</span> alone, whose
+phasor sum is the current with both, while <span class="arithmatex">\(10\,|I_L|^2\)</span> gives <span class="arithmatex">\(1\,254.0\)</span> W, <span class="arithmatex">\(740.3\)</span> W and <span class="arithmatex">\(3\,909.7\)</span> W.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_3_2">Python</label><label for="__tabbed_3_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 9, Exercise 8 (a)-(c): two 50 Hz sources feeding a common load, by superposition
+* Node n is the common node, ground is node 0. The .ac phasors are RMS values.
+* Each reactance X at 50 Hz is an inductance X / (2 pi 50) H.
+.param w={2*3.141592653589793*50}
+* The sources are VE1 and VE2: in SPICE a name that starts with E is a controlled source, not a voltage source.
+* Source 1: E1 = 230 V at 0 degrees behind Z1 = 0.5 + j2 ohm. VI1 is a 0 V ammeter: i(vi1) is the current
+* through Z1, from source 1 towards node n.
+VE1 s1 0 AC 230 0
+VI1 s1 a1 DC 0
+R1 a1 b1 0.5
+L1 b1 n {2/w}
+* Source 2: E2 = 225 V at -10 degrees behind Z2 = 0.8 + j2.5 ohm.
+VE2 s2 0 AC 225 -10
+R2 s2 b2 0.8
+L2 b2 n {2.5/w}
+* The load ZL = 10 + j4 ohm. VIL is its ammeter: i(vil) is the load current IL, and the load power is
+* 10 |i(vil)|^2 W.
+VIL n c DC 0
+RL c d 10
+LL d 0 {4/w}
+* Switch a source off by changing its AC 230 0 (or AC 225 -10) to AC 0: it becomes a short circuit that
+* keeps its impedance. The two partial load currents add up to IL, but their powers do not add up.
+.ac lin 1 50 50
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">power_superposition.py</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="sd">"""Superposition of two AC sources: phasor currents add, powers and current magnitudes do not (Chapter 9).</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="sd">Two sources E1 behind Z1 and E2 behind Z2 feed a common node loaded by ZL. The node voltage is</span>
@@ -2671,6 +2816,8 @@ frequencies, never for sources at the same frequency, which is the case of every
 <a id="__codelineno-5-82" name="__codelineno-5-82" href="#__codelineno-5-82"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-5-83" name="__codelineno-5-83" href="#__codelineno-5-83"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">power_superposition.m</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>IL, I1<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">power_superposition</span><span class="p">(</span>E1, E2, Z1, Z2, ZL<span class="p">)</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  <span class="c">% Two sources E1 behind Z1 and E2 behind Z2 feeding a common node loaded by ZL (Chapter 9,</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  <span class="c">% Exercise 8). Returns the load current V / ZL and the current (E1 - V) / Z1 out of source 1,</span>
@@ -2700,6 +2847,45 @@ frequencies, never for sources at the same frequency, which is the case of every
 <a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="c">%! i = sqrt(2) * (abs(Ia) * cos(w * t + angle(Ia)) + abs(Ib) * cos(3 * w * t + angle(Ib)));</span>
 <a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="c">%! assert(mean(R * i.^2), R * (abs(Ia)^2 + abs(Ib)^2), 1e-6)</span>
 </code></pre></div>
+</div>
+</div>
+</div>
+<p>The second netlist is (d) in the time domain: <span class="arithmatex">\(E_2\)</span> runs at 150 Hz, and the same inductances show three times
+their 50 Hz reactance by themselves. A behavioural source gives the load's instantaneous power <span class="arithmatex">\(v(t)\,i_L(t)\)</span>,
+and the <code>.meas</code> lines average it over two 50 Hz periods once the start-up transient has died out: the mean
+load power is <span class="arithmatex">\(1\,546.2\)</span> W, the sum of the two partial powers, and the RMS load current is
+<span class="arithmatex">\(12.43\)</span> A <span class="arithmatex">\(= \sqrt{11.198^2 + 5.405^2}\)</span> A. Change <span class="arithmatex">\(E_2\)</span>'s frequency from 150 to 50 and the cross term comes back:
+the mean power becomes the <span class="arithmatex">\(3\,909.7\)</span> W of (b).</p>
+<pre class="language-spice"><code>Chapter 9, Exercise 8 (d): E2 at 150 Hz, where the load powers add
+* The circuit of (a)-(c): node n is the common node, ground is node 0. Each inductance is the 50 Hz reactance
+* X / (2 pi 50) H, so at 150 Hz it shows three times that reactance by itself.
+.param w={2*3.141592653589793*50}
+* The sources as time functions: E1 = sqrt(2) 230 cos(wt) at 50 Hz and E2 = sqrt(2) 225 cos(3wt - 10 deg) at
+* 150 Hz. SIN takes its phase in degrees, as a sine: a cosine of phase -10 degrees needs 90 - 10 = 80.
+VE1 s1 0 SIN(0 {230*sqrt(2)} 50 0 0 90)
+R1 s1 b1 0.5
+L1 b1 n {2/w}
+VE2 s2 0 SIN(0 {225*sqrt(2)} 150 0 0 80)
+R2 s2 b2 0.8
+L2 b2 n {2.5/w}
+* The load ZL = 10 + j4 ohm at 50 Hz, with VIL, a 0 V ammeter: i(vil) is the load current.
+VIL n c DC 0
+RL c d 10
+LL d 0 {4/w}
+* Bp's voltage is the load's instantaneous power v(n) i(vil), in watts.
+Bp p 0 V=v(n)*i(vil)
+* The run starts from the DC operating point at t = 0 and the start-up offset decays with time constants of
+* up to 11 ms. The plot starts at 120 ms, once it has died out, and the .meas lines average over the last two
+* 50 Hz periods, 160 ms to 200 ms: the mean load power is the sum of the two partial powers, and the RMS load
+* current is the root of the sum of the squares of the partial ones. Change E2's 150 to 50 to bring it back
+* to 50 Hz: the cross term returns and the mean power jumps to the value of (b) with both sources.
+* interp saves the results every 10 us exactly, so the .meas windows hold whole periods.
+.options interp
+.tran 10u 200m 120m 10u
+.meas tran pavg avg v(p) from=160m to=200m
+.meas tran ilrms rms i(vil) from=160m to=200m
+.end
+</code></pre>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 
 
@@ -2718,6 +2904,8 @@ frequencies, never for sources at the same frequency, which is the case of every
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2758,7 +2946,7 @@ frequencies, never for sources at the same frequency, which is the case of every
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -2768,6 +2956,8 @@ frequencies, never for sources at the same frequency, which is the case of every
         <script src="../../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

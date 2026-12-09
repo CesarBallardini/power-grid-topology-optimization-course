@@ -1,0 +1,51 @@
+Chapter 14, Exercise 8: a 300 km, 400 kV line with a series capacitor, receiving end open
+* One phase of the balanced three-phase line, from phase to neutral: ground (node 0) is the neutral, and the
+* source VS is 400 kV / sqrt(3) = 230.9 kV rms at node s. The line, z = 0.03 + j0.32 ohm/km and
+* y = j3.6 uS/km, is drawn as 10 nominal pi sections of 30 km: R and L = x*l/w in series, C/2 = b*l/(2w)
+* at each end. The receiving end r is open.
+.param rkm=0.03 xkm=0.32 bkm=3.6u sec_km=30
+* w = 2*pi*50 rad/s
+.param w=314.15926535898
+* The series capacitor cancels X_C = 48 ohm, half the line's 96 ohm: C = 1/(w*X_C) = 66.3 uF. There is one
+* at the sending end and one at mid-line, each with a bypass breaker across it, as real banks have: a closed
+* bypass (1 microohm) shorts its capacitor, an open one (1 Gohm) leaves it in the line.
+* Capacitor at mid-line (as given):  .param xc=48 byp_send=1u byp_mid=1G
+* Capacitor at the sending end:      .param xc=48 byp_send=1G byp_mid=1u
+* No capacitor:                      .param xc=48 byp_send=1u byp_mid=1u
+.param xc=48 byp_send=1u byp_mid=1G
+
+.subckt pisec a b
+R1 a i {rkm*sec_km}
+L1 i b {xkm*sec_km/w}
+C1 a 0 {bkm*sec_km/(2*w)}
+C2 b 0 {bkm*sec_km/(2*w)}
+.ends
+
+* The source. I(VS) is the current into its + terminal, the line's charging current.
+VS s 0 AC {400e3/sqrt(3)}
+* Sending-end capacitor, from s to a, and its bypass. Even open, the bypass gives ngspice the DC path its
+* operating point needs; at 50 Hz 1 Gohm changes nothing.
+CSEND s a {1/(w*xc)}
+RSEND s a {byp_send}
+* First half: five sections, a to m1.
+X1 a 1 pisec
+X2 1 2 pisec
+X3 2 3 pisec
+X4 3 4 pisec
+X5 4 m1 pisec
+* Mid-line capacitor, from mc to m2, and its bypass. The ammeter VMID before it reads the current at mid-line.
+VMID m1 mc 0
+CMID mc m2 {1/(w*xc)}
+RMID mc m2 {byp_mid}
+* Second half: five sections, m2 to the open end r.
+X6 m2 6 pisec
+X7 6 7 pisec
+X8 7 8 pisec
+X9 8 9 pisec
+X10 9 r pisec
+* Node r_pu is the receiving-end voltage in pu of 230.9 kV, the no-load voltage 1/|A| of the exercise.
+EPU r_pu 0 r 0 {sqrt(3)/400e3}
+
+* One frequency, 50 Hz
+.ac lin 1 50 50
+.end

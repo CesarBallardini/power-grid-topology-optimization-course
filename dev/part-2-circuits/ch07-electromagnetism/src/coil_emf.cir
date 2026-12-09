@@ -1,0 +1,23 @@
+Chapter 7, Lab: the EMF of a coil turning in a field, its RMS value and the power into a resistor
+* Ground is node 0. The coil has N = 100 turns of area A = 0.01 m2 in B = 0.5 T and turns at 50 Hz, so its flux
+* linkage is N B A cos(w t) = 0.5 cos(w t) Wb-turn.
+* Faraday's law with an inductor: a 1 H inductor carrying i(t) has the flux linkage 1 H x i(t), and its voltage
+* is the rate of change of that linkage. Iphi drives i(t) = 0.5 cos(w t) A (a sine of phase 90 degrees) through
+* Lc, so node f carries e(t) = -d(flux linkage)/dt = N B A w sin(w t), 157.08 V peak, computed by the simulator.
+* ("I name n+ n- value" pushes its current out of n-, so Iphi's current enters Lc at ground: the minus sign.)
+Iphi f 0 SIN(0 0.5 50 0 0 90)
+Lc f 0 1
+* Ecoil copies e(t) to node x, so that the load below draws nothing from the flux circuit.
+Ecoil x 0 f 0 1
+* Step 3: a 150 Hz component in series, 40 sin(3 w t). Change its amplitude 0 to 40 to add it.
+V3 e x SIN(0 0 150)
+* Step 4: the EMF at node e feeds R = 100 ohm.
+R e 0 100
+* One period, 20 ms, in steps of at most 20 us (1000 per period, as in the lab's sampling).
+.tran 20u 20m 0 20u
+* RMS of the fundamental (node x), of the harmonic (e - x) and of the total (node e), and the mean power in R.
+.meas tran e1_rms rms v(x) from=0 to=20m
+.meas tran e3_rms rms par('v(e)-v(x)') from=0 to=20m
+.meas tran e_rms rms v(e) from=0 to=20m
+.meas tran p_mean avg par('v(e)*v(e)/100') from=0 to=20m
+.end

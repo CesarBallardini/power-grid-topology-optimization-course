@@ -1,0 +1,17 @@
+Chapter 1, Exercise 6 (b): the waveforms across the open coupler and their RMS value
+* Ground is node 0, the neutral. Node 1 is the first busbar half, node 2 the second, in per unit.
+* v(t) = sqrt(2) |V| cos(w t + theta) at 50 Hz. SIN(offset peak frequency delay damping phase) is a sine with its
+* phase in degrees, so a cosine at theta is a sine at theta + 90: V1 at 0 + 90, V2 at -18 + 90 = 72.
+* Change the magnitudes or V2's phase and rerun: the RMS of the difference follows |V1 - V2|.
+V1 1 0 SIN(0 {sqrt(2)*1.02} 50 0 0 90)
+V2 2 0 SIN(0 {sqrt(2)*0.97} 50 0 0 72)
+* The open coupler between the halves: 1 Gohm, so it draws no current.
+Rcb 1 2 1G
+* A voltmeter: node cb is v1(t) - v2(t), the voltage across the coupler.
+Ecb cb 0 1 2 1
+* One period, 20 ms, in steps of at most 20 us (1000 per period, as in the exercise's sampling).
+.tran 20u 20m 0 20u
+* The RMS of v1 - v2 over that period, and the RMS of v1 for comparison (1.02 pu).
+.meas tran vcb_rms rms v(cb) from=0 to=20m
+.meas tran v1_rms rms v(1) from=0 to=20m
+.end

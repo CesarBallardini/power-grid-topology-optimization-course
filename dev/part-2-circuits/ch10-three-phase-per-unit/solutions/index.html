@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2200,6 +2202,62 @@ around its mean while the total stays at <span class="arithmatex">\(5975.6\)</sp
 against <span class="arithmatex">\(3 \times 230 \times 10 \times \cos 30^\circ = 5975.6\)</span> W). This is the mechanical reason for three-phase
 transmission: a three-phase generator delivers constant torque, a single-phase one pulsates at 100 Hz.
 The figure in <code>examples.ipynb</code> shows the three pulsating curves and the flat total (not saved).</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist builds the circuit itself: a balanced 230 V, 50 Hz source feeding three <abbr title="Reinforcement learning">RL</abbr> loads of
+<span class="arithmatex">\(23\ \Omega\)</span> at <span class="arithmatex">\(30^\circ\)</span>, so that each phase draws 10 A, simulated over one period. Nodes <code>pa</code>, <code>pb</code>, <code>pc</code> carry
+each phase's instantaneous power in watts and <code>p</code> their sum. The <code>.meas</code> lines give <span class="arithmatex">\(p_a\)</span> between <span class="arithmatex">\(-308.1\)</span> and
+<span class="arithmatex">\(4\,291.9\)</span> W, a swing of <span class="arithmatex">\(\pm 2300\)</span> W, while the minimum and maximum of the total are both 5 975.6 W. Change
+<code>phi</code> to 60 and the total drops to <span class="arithmatex">\(3 \times 230 \times 10 \times \cos 60^\circ = 3450\)</span> W, still flat. Change <code>kc</code>
+to 2, so that phase <span class="arithmatex">\(c\)</span> draws only 5 A, and the total pulsates at 100 Hz by <span class="arithmatex">\(\pm 1150\)</span> W: the constant total
+needs a balanced load.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<pre class="language-spice"><code>Chapter 10, Exercise 2: the instantaneous power of a balanced three-phase load
+* Ground (node 0) is the neutral; a, b, c are the phase terminals of a balanced 50 Hz source of Vrms = 230 V per
+* phase, and each phase draws Irms = 10 A lagging its voltage by phi = 30 degrees: a load of 23 ohm at 30 degrees.
+* kc scales the impedance of phase c: kc = 1 is the balanced load of the exercise.
+.param Vrms=230 Irms=10 phi=30 kc=1
+.param pi={4*atan(1)}
+.param Z={Vrms/Irms}
+* SIN(offset amplitude frequency delay damping phase) is a sine with its phase in degrees: 90 makes v_a a cosine,
+* and b and c lag it by 120 and 240 degrees.
+Va a 0 SIN(0 {Vrms*sqrt(2)} 50 0 0 90)
+Vb b 0 SIN(0 {Vrms*sqrt(2)} 50 0 0 -30)
+Vc c 0 SIN(0 {Vrms*sqrt(2)} 50 0 0 -150)
+* Ammeters (0 V sources): i(vma), i(vmb), i(vmc) are the phase currents, from the source into the load.
+Vma a la DC 0
+Vmb b lb DC 0
+Vmc c lc DC 0
+* Each phase is R = Z cos(phi) in series with L = Z sin(phi) / (2 pi 50), its star point on the neutral. IC= starts
+* each inductor at its steady-state current, so the simulation shows the steady state from t = 0.
+Ra la xa {Z*cos(phi*pi/180)}
+La xa 0 {Z*sin(phi*pi/180)/(2*pi*50)} IC={Irms*sqrt(2)*cos(-phi*pi/180)}
+Rb lb xb {Z*cos(phi*pi/180)}
+Lb xb 0 {Z*sin(phi*pi/180)/(2*pi*50)} IC={Irms*sqrt(2)*cos((-120-phi)*pi/180)}
+Rc lc xc {kc*Z*cos(phi*pi/180)}
+Lc xc 0 {kc*Z*sin(phi*pi/180)/(2*pi*50)} IC={Irms/kc*sqrt(2)*cos((-240-phi)*pi/180)}
+* The instantaneous powers, in watts, as node voltages: pa, pb, pc of each phase and p, their sum.
+Bpa pa 0 V=v(a)*i(vma)
+Bpb pb 0 V=v(b)*i(vmb)
+Bpc pc 0 V=v(c)*i(vmc)
+Bp p 0 V=v(pa)+v(pb)+v(pc)
+* One period, 20 ms, in steps of 2 us; uic starts from the IC= values instead of an operating point.
+.tran 2u 20m 0 2u uic
+* Each phase power pulsates at 100 Hz; the total does not: its min and max are both 3 Vrms Irms cos(phi).
+* Change phi to 60 and the total drops to 3450 W, still constant. Change kc to 2 (phase c draws half the
+* current) and the total pulsates too: a constant total needs a balanced load.
+.meas tran pa_min min v(pa)
+.meas tran pa_max max v(pa)
+.meas tran p_min min v(p)
+.meas tran p_max max v(p)
+.end
+</code></pre>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch10-three-phase-per-unit/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="exercise-3">Exercise 3<a class="headerlink" href="#exercise-3" title="Permanent link">&para;</a></h2>
 <p><span class="arithmatex">\(V_{\text{ph}} = 380 / \sqrt3 = 219.39\)</span> kV, so <span class="arithmatex">\(|Z| = V_{\text{ph}} / I = 219\,393 / 1000 = 219.4\ \Omega\)</span>. The angle
 is <span class="arithmatex">\(\operatorname{atan2}(200, 600) = 18.43^\circ\)</span>, hence</p>
@@ -2712,6 +2770,51 @@ same power reproduces the positive sequence and nothing else; with the neutral i
 are the grid models they read: they assume the transmission grid is balanced, which it nearly is, because
 loads are aggregated over many customers and phases. The negative sequence and the worst phase current are
 left to the distribution grid and to protection.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist is the three-wire circuit of (a)–(b) at 50 Hz, each impedance a resistor in series with an
+inductor, and the star point tied to ground through 1 GΩ only so that the solver has a reference. Its table
+gives the star point <code>v(n)</code> <span class="arithmatex">\(= 46.19\angle -60^\circ\)</span> V, the line currents <code>i(vma)</code>, <code>i(vmb)</code>, <code>i(vmc)</code>
+(<span class="arithmatex">\(I_a = 10.58\angle -25.98^\circ\)</span> A) and the voltages across the load phases at nodes <code>ua</code>, <code>ub</code>, <code>uc</code>
+(277.1 V on phase <span class="arithmatex">\(c\)</span>). Delete the <code>*</code> in front of <code>Vneutral</code> to connect the neutral wire of (d): <code>v(n)</code> drops
+to 0, the line currents become 11.55, 11.55 and 5.77 A, and <code>i(vneutral)</code> is the neutral current,
+<span class="arithmatex">\(5.77\angle -96.87^\circ\)</span> A.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Python</label><label for="__tabbed_1_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 10, Exercise 8: an unbalanced Y load on three wires
+* Ground (node 0) is the source neutral; a, b, c are the source's phase terminals and n is the load's star
+* point N. The source is balanced, 400 V line to line: 400/sqrt(3) = 230.94 V per phase, phase a at 0 degrees,
+* b lagging by 120 degrees (an AC source's phase is in degrees).
+Va a 0 AC {400/sqrt(3)} 0
+Vb b 0 AC {400/sqrt(3)} -120
+Vc c 0 AC {400/sqrt(3)} 120
+* Ammeters (0 V sources): i(vma), i(vmb), i(vmc) are the line currents I_a, I_b, I_c, from the source to the load.
+Vma a la DC 0
+Vmb b lb DC 0
+Vmc c lc DC 0
+* The load at 50 Hz: Z_a = Z_b = 20 ohm and Z_c = 40 ohm at 36.87 degrees, each a resistor in series with an
+* inductor, R = |Z| cos 36.87 deg (16 and 32 ohm) and L = |Z| sin 36.87 deg / (2 pi 50) (38.2 and 76.4 mH).
+.param pi={4*atan(1)}
+Ra la xa {20*cos(36.87*pi/180)}
+La xa n {20*sin(36.87*pi/180)/(2*pi*50)}
+Rb lb xb {20*cos(36.87*pi/180)}
+Lb xb n {20*sin(36.87*pi/180)/(2*pi*50)}
+Rc lc xc {40*cos(36.87*pi/180)}
+Lc xc n {40*sin(36.87*pi/180)/(2*pi*50)}
+* Without a neutral wire the star point floats: 1 Gohm to ground gives it a reference and carries no current
+* worth counting.
+RN n 0 1G
+* Voltmeters: nodes ua, ub, uc carry the voltage across each phase of the load, V_k - V_N.
+Eua ua 0 la n 1
+Eub ub 0 lb n 1
+Euc uc 0 lc n 1
+* Part (d): to connect the neutral wire, delete the * at the start of the next line. i(vneutral) is then the
+* neutral current, from the star point back to the source neutral, and v(n) drops to 0.
+*Vneutral n 0 DC 0
+.ac lin 1 50 50
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">unbalanced_wye.py</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="sd">"""An unbalanced Y load on three wires: star-point displacement, sequence currents and the per-phase error (Ch. 10).</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="sd">A balanced source (V_a, V_b, V_c) feeds Y-connected impedances Z_a, Z_b, Z_c. Without a neutral wire the star</span>
@@ -2795,6 +2898,8 @@ left to the distribution grid and to protection.</p>
 <a id="__codelineno-7-81" name="__codelineno-7-81" href="#__codelineno-7-81"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-7-82" name="__codelineno-7-82" href="#__codelineno-7-82"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">unbalanced_wye.m</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">function</span><span class="w"> </span>r<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">unbalanced_wye</span><span class="p">(</span>z_abc, v_ll, neutral<span class="p">)</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  <span class="c">% An unbalanced Y load on a balanced positive-sequence source of v_ll volts line to line (Chapter 10,</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  <span class="c">% Exercise 8). Without neutral (neutral = false) the star point floats at V_N = sum(V .* Y) / sum(Y);</span>
@@ -2833,6 +2938,9 @@ left to the distribution grid and to protection.</p>
 <a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a><span class="c">%! assert(abs(r.i_neutral), 5.77, 5e-3)</span>
 <a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a><span class="c">%! assert([real(r.s_va), imag(r.s_va)] / 1e3, [5.33 4.00], 5e-3)</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch10-three-phase-per-unit/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 
 
@@ -2851,6 +2959,8 @@ left to the distribution grid and to protection.</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2891,7 +3001,7 @@ left to the distribution grid and to protection.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -2901,6 +3011,8 @@ left to the distribution grid and to protection.</p>
         <script src="../../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

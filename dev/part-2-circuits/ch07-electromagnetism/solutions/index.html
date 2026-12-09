@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2245,6 +2247,47 @@ reactance; it is the short-circuit (leakage) reactance measured in the short-cir
 reactance of the transformer model in <a href="../../ch11-transformers-psts-hvdc/">Chapter 11</a>, the <span class="arithmatex">\(x\)</span> that the
 DC power flow keeps.</p>
 <p><code>python coupled_coils.py</code> prints every number above; <code>coupled_coils.m</code> computes them in Octave.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist measures (b) and (e) the way a laboratory would: it drives 1 A at 50 Hz through the coils and
+reads the voltage, so <span class="arithmatex">\(v(1) = jX\)</span> of the connection. The coupling is <code>K1 L1 L2 0.9</code>, and each coil's dot is at
+its first node. Node <code>lmh</code> divides by <span class="arithmatex">\(\omega\)</span> to show the inductance in mH: <span class="arithmatex">\(j238\)</span> for the series aiding
+connection (<span class="arithmatex">\(X = 74.77\ \Omega\)</span>). Swap coil 2's nodes for the opposing connection, <span class="arithmatex">\(j22\)</span> (<span class="arithmatex">\(6.912\ \Omega\)</span>).
+Uncomment the 1 µΩ short across coil 2 and the reactance falls to <span class="arithmatex">\(2.388\ \Omega\)</span> (<span class="arithmatex">\(j7.6\)</span> mH, <span class="arithmatex">\(L_1 - M^2/L_2\)</span>):
+coil 1 now sees only its leakage. Then push <code>K1</code> toward 1: <span class="arithmatex">\(0.2501\ \Omega\)</span> at 0.99 and
+<span class="arithmatex">\(0.0251\ \Omega\)</span> at 0.999.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Python</label><label for="__tabbed_1_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 7, Exercise 6: two coupled coils in series, aiding, at 50 Hz
+* Ground is node 0. I1 drives 1 A at 50 Hz into node 1; coil 1 runs from node 1 to node 2, coil 2 from 2 to 0.
+* Each coil's dot is at its first node, so the current enters both dotted terminals: series aiding.
+* v(1) is then j X of the connection in ohms (1 A times the reactance).
+I1 0 1 DC 0 AC 1
+L1 1 2 40m
+L2 2 0 90m
+* The coupling coefficient k = M / sqrt(L1 L2) = 54 / 60 = 0.9. Push it toward 1: 0.99, 0.999.
+K1 L1 L2 0.9
+* Series opposing: swap coil 2's nodes, L2 0 2 90m, so the current enters its undotted terminal.
+* Coil 2 short-circuited: remove the * from the Rsh line below (1 uohm across coil 2, from node 2 to 0);
+* v(1) is then the reactance seen from coil 1, w (L1 - M^2/L2).
+* Rsh 2 0 1u
+* A meter for the inductance: node lmh is v(1) / (w * 1 A) in mH, so its imaginary part is L in mH.
+* ngspice's expressions have no pi, so it is defined here.
+.param pi = {4*atan(1)}
+Elmh lmh 0 1 0 {1000/(2*pi*50)}
+* One frequency, 50 Hz: the table shows each node voltage as a phasor.
+.ac lin 1 50 50
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">coupled_coils.py</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="sd">"""Mutual inductance and the energy of two coupled coils (Chapter 7, Exercise 6).</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="sd">Currents are signed with the dot convention: positive when they enter the dotted terminal. Then</span>
@@ -2340,6 +2383,8 @@ DC power flow keeps.</p>
 <a id="__codelineno-3-93" name="__codelineno-3-93" href="#__codelineno-3-93"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-3-94" name="__codelineno-3-94" href="#__codelineno-3-94"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">coupled_coils.m</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">function</span><span class="w"> </span>r<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">coupled_coils</span><span class="p">(</span>l1, l2, m, i1, i2, f<span class="p">)</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  <span class="c">% Two coupled coils (Chapter 7, Exercise 6): inductances in henries, currents in amperes signed by the dot</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  <span class="c">% convention (positive into the dotted terminal), frequency f in hertz. Fields of r:</span>
@@ -2375,6 +2420,9 @@ DC power flow keeps.</p>
 <a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="c">%! assert([r.i2_min r.w_min], [-7.778 -0.722], 5e-4)</span>
 <a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="c">%! assert(r.k &gt; 1)</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch07-electromagnetism/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 
 
@@ -2393,6 +2441,8 @@ DC power flow keeps.</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2433,7 +2483,7 @@ DC power flow keeps.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -2443,6 +2493,8 @@ DC power flow keeps.</p>
         <script src="../../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

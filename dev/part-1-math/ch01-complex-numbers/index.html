@@ -59,6 +59,8 @@
     
       <link rel="stylesheet" href="../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2267,8 +2269,44 @@ I = \frac{V}{Z} = 4.6\angle -36.87^\circ\ \text{A} = 3.68 - j2.76\ \text{A},
 \qquad
 S = V I^* = 1058\angle 36.87^\circ\ \text{VA} = 846.4 + j634.8\ \text{VA}.
 \]</div>
-<p>The current lags the voltage by the impedance angle, and <span class="arithmatex">\(P = 846.4\)</span> W, <span class="arithmatex">\(Q = 634.8\)</span> var. In plain Python (no
-libraries) and in Octave:</p>
+<p>The current lags the voltage by the impedance angle, and <span class="arithmatex">\(P = 846.4\)</span> W, <span class="arithmatex">\(Q = 634.8\)</span> var. The Python (no libraries)
+and Octave tabs below compute these numbers.</p>
+<p>A circuit simulator does the same complex arithmetic. The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist builds the load from parts: a 40 Ω
+resistor and, since an inductor's reactance is <span class="arithmatex">\(X = \omega L\)</span>
+(<a href="../../part-2-circuits/ch09-ac-steady-state/">Chapter 9</a>), an inductor <span class="arithmatex">\(L = 30 / (2\pi \cdot 50) = 95.49\)</span> mH, fed at 50 Hz. Its
+<code>i(vi)</code> is the current <span class="arithmatex">\(I = 3.68 - j2.76\)</span> A <span class="arithmatex">\(= 4.6\angle -36.87^\circ\)</span> A. Edit the parts and watch the angle
+move: with R1 at 30 Ω the current lags by <span class="arithmatex">\(45^\circ\)</span>; with L1 at <code>1e-12</code> it is in phase with <span class="arithmatex">\(V\)</span>; with the
+capacitor of the same 30 Ω given in the comments it leads by <span class="arithmatex">\(36.87^\circ\)</span>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Python</label><label for="__tabbed_1_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 1, worked example: a load Z = 40 + j30 ohm on V = 230 V at 0 degrees
+* Ground is node 0. V feeds node 1; the load is R1 (node 2 to 3) in series with L1 (node 3 to ground).
+* The phasor V = 230 at 0 degrees (an RMS phasor, as on the page).
+V 1 0 DC 0 AC 230 0
+* Vi is a 0 V ammeter: i(vi) is the load current I, from node 1 into the load.
+Vi 1 2 DC 0
+* Z = R + jX with R = 40 ohm and X = 30 ohm at 50 Hz, so L1 = X / (2 pi f) = 95.49 mH.
+* ngspice's expressions have no pi, so it is defined here.
+.param pi = {4*atan(1)}
+* Change R1's 40 to 30 and the current lags by 45 degrees; make L1 1e-12 and it is in phase with V.
+* For a capacitive load, replace L1 with C1 3 0 {1/(2*pi*50*30)}: the same 30 ohm, and I leads V.
+R1 2 3 40
+L1 3 0 {30/(2*pi*50)}
+* One frequency, 50 Hz: the table shows each node voltage and source current as a phasor.
+.ac lin 1 50 50
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">phasor_power.py</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="sd">"""One load on a 230 V source: current and complex power as complex numbers (Chapter 1)."""</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">cmath</span>
@@ -2297,7 +2335,8 @@ libraries) and in Octave:</p>
 <a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
-<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-1-math/ch01-complex-numbers/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">phasor_power.m</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>I, S<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">phasor_power</span><span class="p">(</span>V, Z<span class="p">)</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  <span class="c">% One load on a source: phasor current I = V / Z and complex power S = V * conj(I) (Chapter 1).</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  <span class="no">I</span> <span class="p">=</span> <span class="n">V</span> <span class="o">/</span> <span class="n">Z</span><span class="p">;</span>
@@ -2310,6 +2349,9 @@ libraries) and in Octave:</p>
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c">%! assert(S, 846.4 + 634.8i, 1e-9)</span>
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c">%! assert([abs(S), hypot(real(S), imag(S))], [1058, 1058], 1e-9)</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-1-math/ch01-complex-numbers/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="lab">Lab<a class="headerlink" href="#lab" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
@@ -2376,7 +2418,8 @@ yet; <a href="../../part-5-computing/ch30-scientific-python/">Chapter 30</a> sta
    small-angle value <span class="arithmatex">\(\Delta\theta\)</span> in radians. At which angle is the voltage across the breaker as large as the
    phase voltage itself? (d) ToOp flags an angle difference above <span class="arithmatex">\(20^\circ\)</span> (<code>critical_va_diff_degree</code>,
    <a href="../../part-3-power-systems/ch20-protection-short-circuit/">Chapter 20</a>). How many kV stand across the
-   open breaker at that limit? <em>(Pen and paper, Jupyter: NumPy, or Octave; GeoGebra for the phasor diagram)</em> See
+   open breaker at that limit? You can check (a), (b) and (d) by simulating the circuit in your browser (see the
+   solution). <em>(Pen and paper, Jupyter: NumPy, or Octave; GeoGebra for the phasor diagram)</em> See
    Alexander &amp; Sadiku §9.3, Example 9.6 and §B.2.</p>
 <p><strong>Solution:</strong> <a href="solutions/#exercise-6">Exercise 6</a>.</p>
 </li>
@@ -2407,6 +2450,8 @@ is 6.045, not 6.054.</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2485,7 +2530,7 @@ is 6.045, not 6.054.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -2495,6 +2540,8 @@ is 6.045, not 6.054.</p>
         <script src="../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

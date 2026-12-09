@@ -1,9 +1,12 @@
 import cmath
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
 from unbalanced_wye import Z_LOAD, balanced_model_current, solve, source_voltages, star_point_voltage
+
+from spice import run_netlist, run_spice
 
 
 @pytest.fixture(scope='module')
@@ -65,3 +68,34 @@ def test_the_balanced_model_sees_the_positive_sequence(three_wire, four_wire):
     # the source is balanced, so S = 3 V_1 I_1*: the balanced model's current is |I_1|, with or without neutral
     for r in (three_wire, four_wire):
         np.testing.assert_allclose(balanced_model_current(r['s_va']), abs(r['i_012'][1]))
+
+
+# The page's SPICE netlist of the same load, simulated in the browser's engine
+NETLIST = Path(__file__).resolve().parent / 'unbalanced_wye.cir'
+NEUTRAL_OFF = '*Vneutral n 0 DC 0'
+
+
+def _spice_phases(result, name: str) -> np.ndarray:
+    return np.array([result.value(name.format(k)) for k in 'abc'])
+
+
+def test_spice_three_wires_match_the_nodal_solution(three_wire):
+    result = run_netlist(NETLIST)
+    # 1 Gohm from the star point to ground leaks about |V_N| / 1 Gohm = 5e-8 A, so V_N and the currents agree
+    # to about |Z| / 1 Gohm = 4e-8 relative, not to rounding
+    np.testing.assert_allclose(result.value('n'), three_wire['v_n'], rtol=1e-7)
+    np.testing.assert_allclose(_spice_phases(result, 'vm{}#branch'), three_wire['i_abc'], rtol=1e-7)
+    np.testing.assert_allclose(_spice_phases(result, 'u{}'), three_wire['v_load'], rtol=1e-7)
+    assert abs(result.value('n')) == pytest.approx(46.19, abs=5e-3)
+    assert abs(result.value('uc')) == pytest.approx(277.1, abs=0.05)
+
+
+def test_spice_with_the_neutral_wire(four_wire):
+    text = NETLIST.read_text(encoding='utf-8')
+    assert NEUTRAL_OFF in text
+    result = run_spice(text.replace(NEUTRAL_OFF, NEUTRAL_OFF[1:]))
+    assert result.value('n') == 0
+    np.testing.assert_allclose(_spice_phases(result, 'vm{}#branch'), four_wire['i_abc'], rtol=1e-9)
+    # i(vneutral) runs from the star point to the source neutral: the sum of the line currents
+    np.testing.assert_allclose(result.value('vneutral#branch'), four_wire['i_neutral'], rtol=1e-9)
+    assert abs(result.value('vneutral#branch')) == pytest.approx(5.77, abs=5e-3)

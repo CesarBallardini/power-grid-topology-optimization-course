@@ -59,6 +59,8 @@
     
       <link rel="stylesheet" href="../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2341,6 +2343,60 @@ H' = H + \text{LODF}_{:,k}\, H_{k,:}, \qquad H'_{k,:} = 0 .
 <p>With the matrix <span class="arithmatex">\(\mathcal H = H\,(C_f - C_t)^\top\)</span> of all <span class="arithmatex">\(h_{\ell k}\)</span>, the full <abbr title="Line outage distribution factor">LODF</abbr> matrix is
 <span class="arithmatex">\(\text{LODF} = \mathcal H\,\operatorname{diag}(1 - h_{kk})^{-1}\)</span> with the diagonal set to <span class="arithmatex">\(-1\)</span> (MATPOWER manual,
 eqs. 4.38–4.39). Because <span class="arithmatex">\(\mathbf 1^\top (e_f - e_t) = 0\)</span>, the <abbr title="Line outage distribution factor">LODF</abbr> does not depend on the slack either.</p>
+<p><code>lodf.py</code> computes the N-1 flows of a four-bus grid with 100 MW sent from bus 0 to bus 3. Since the DC power
+flow is a resistor network, the same grid can be simulated as a circuit: bus angles are node voltages (radians
+read as volts), reactances are resistances (pu as ohms), injections are current sources (pu as amperes), the
+slack is ground and line flows are branch currents. In the <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist, 1 A stands for 1 pu, or 100 MW. Its
+ammeters read the base flows <span class="arithmatex">\(0.6\)</span>, <span class="arithmatex">\(0.4\)</span>, <span class="arithmatex">\(0.2\)</span>, <span class="arithmatex">\(0.4\)</span> and <span class="arithmatex">\(0.6\)</span> pu (60, 40, 20, 40, 60 MW). An outage is a
+resistance of <code>1e12</code> instead of the branch's reactance. Opening branch 2 (bus 1 to bus 2) gives <span class="arithmatex">\(0.5\)</span> on the four
+others, and opening branch 0 gives <span class="arithmatex">\((0, 1, -0.25, 0.25, 0.75)\)</span>: branch 2 reverses. Each change divided by
+the outaged branch's base flow is that branch's <abbr title="Line outage distribution factor">LODF</abbr> column, here <span class="arithmatex">\((-1, 1, -0.75, -0.25, 0.25)\)</span> for branch 0.
+Delete the generator's line <code>Igen</code> and no flow changes. The ground wire <code>vslack</code> now supplies the 1 A, because an
+injection at the slack bus flows straight to ground (<span class="arithmatex">\(H_{:,s} = 0\)</span>). By superposition the flows are the sum of
+each source's contribution, so they are the load's alone: its <abbr title="Power transfer distribution factor">PTDF</abbr> column times its <span class="arithmatex">\(-1\)</span> pu, <span class="arithmatex">\(-H_{:,3}\)</span>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 17, worked example: N-1 flows of the four-bus grid of lodf.py, 100 MW from bus 0 to bus 3
+* Resistor network of the DC power flow: node voltage = bus angle (V as rad), resistance = reactance
+* (ohm as pu), current source = injection (A as pu, 1 A = 100 MW), ground = the slack, branch current = flow.
+* Buses 0-3 are nodes b0-b3. Each branch is an ammeter (a 0 V source) in series with its reactance:
+* i(vbr0)-i(vbr4) are the flows of branches 0-4 in pu, from bus to bus as listed.
+Vbr0 b0 m0 DC 0
+R0 m0 b1 0.1
+Vbr1 b0 m1 DC 0
+R1 m1 b2 0.2
+Vbr2 b1 m2 DC 0
+R2 m2 b2 0.1
+Vbr3 b1 m3 DC 0
+R3 m3 b3 0.2
+Vbr4 b2 m4 DC 0
+R4 m4 b3 0.1
+* The generator feeds 1 pu into bus 0 and the load draws 1 pu from bus 3
+* ("I name n+ n- value" pushes its current out of n-).
+Igen 0 b0 DC 1
+Iload b3 0 DC 1
+* The slack: bus 0 tied to ground through an ammeter, i(vslack) positive from bus 0 into ground.
+* It reads 0 because generation matches the load.
+Vslack b0 0 DC 0
+* Outage of branch k: change its resistance to 1e12. The ammeters then read row k of the N-1 matrix of
+* lodf.py (in pu), and each change divided by branch k's base flow is the LODF column of k.
+* Delete the Igen line: no flow changes and i(vslack) reads -1, the slack now supplying the load, since an
+* injection at the slack bus goes straight to ground. The flows are the load's alone, -1 times the PTDF
+* column of bus 3.
+.op
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">lodf.py</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="sd">"""PTDF matrix, LODF columns and the N-1 flow matrix of a DC grid (Chapter 17)."""</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -2390,6 +2446,9 @@ eqs. 4.38–4.39). Because <span class="arithmatex">\(\mathbf 1^\top (e_f - e_t)
 <a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch17-sensitivity-factors-1/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <p><strong>Octave + MATPOWER.</strong></p>
 <div class="highlight"><span class="filename">matpower_lodf.m</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>H, L, err<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">matpower_lodf</span><span class="p">(</span>casename<span class="p">)</span>
@@ -2529,6 +2588,8 @@ before the comparison.</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2607,7 +2668,7 @@ before the comparison.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -2617,6 +2678,8 @@ before the comparison.</p>
         <script src="../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

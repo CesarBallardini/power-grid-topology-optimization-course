@@ -59,6 +59,8 @@
     
       <link rel="stylesheet" href="../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -425,6 +427,17 @@
     <span class="md-ellipsis">
       
         Notebooks in the browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#circuits-in-the-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuits in the browser
       
     </span>
   </a>
@@ -2256,6 +2269,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#circuits-in-the-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuits in the browser
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2543,6 +2567,11 @@ the prerequisites of each lab, is taught first. The dependency flowchart is in t
 <td><a href="https://matpower.org">https://matpower.org</a></td>
 </tr>
 <tr>
+<td>ngspice, in the browser</td>
+<td>The chapters' circuits as <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlists you edit and simulate on the page itself, with nothing to install; the desktop ngspice runs the same files</td>
+<td><a href="https://ngspice.sourceforge.io">https://ngspice.sourceforge.io</a></td>
+</tr>
+<tr>
 <td>GeoGebra</td>
 <td>Phasors, the complex plane, two-bus power transfer, <abbr title="Linear programming">LP</abbr> geometry, Pareto fronts</td>
 <td><a href="https://www.geogebra.org">https://www.geogebra.org</a></td>
@@ -2583,6 +2612,13 @@ browser tab (Pyodide): nothing to install and no account. The first run download
 megabytes, and your edits stay in that browser only, so download the notebook to keep your work. Notebooks that
 need JAX, pypowsybl, PuLP, ToOp or the labs container have no Run button: run them in the local setup of
 Chapter 0.</p>
+<h3 id="circuits-in-the-browser">Circuits in the browser<a class="headerlink" href="#circuits-in-the-browser" title="Permanent link">&para;</a></h3>
+<p>Where a chapter solves a circuit, from the phasor load of Chapter 1 to the fault currents of Chapter 20, the page
+also gives it as a <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist with a <strong>Simulate</strong> button. ngspice, compiled to WebAssembly, runs it inside the
+page and shows the node voltages and source currents, a plot for sweeps and transients, and its console. The
+comments in each netlist say what to change to see the point: open a switch, move the closing angle of a fault,
+add line sections. The engine downloads on the first Simulate, about 1.6 MB, and nothing is saved: copy a
+netlist you edit into a <code>.cir</code> file to keep it, and the desktop ngspice runs the same file.</p>
 <h2 id="printable-version">Printable version<a class="headerlink" href="#printable-version" title="Permanent link">&para;</a></h2>
 <p>The whole book is also available as a single page, with a table of contents, for printing or saving as PDF
 from the browser: <a href="../print_page/">print version</a>.</p>
@@ -2723,6 +2759,8 @@ also gives the Octave one: free software first, proprietary tools allowed.</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2801,7 +2839,7 @@ also gives the Octave one: free software first, proprietary tools allowed.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -2811,6 +2849,8 @@ also gives the Octave one: free software first, proprietary tools allowed.</p>
         <script src="../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-08T18:58:03.438066Z",
+      "created": "2026-12-09T12:26:59.447376Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-08T18:58:03.438066Z",
+      "last_modified": "2026-12-09T12:26:59.447376Z",
       "mimetype": null,
       "name": "src",
       "path": "part-3-power-systems/ch18-sensitivity-factors-2/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-08T18:58:03.435825Z",
+  "created": "2026-12-09T12:26:59.445661Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-08T18:58:03.435825Z",
+  "last_modified": "2026-12-09T12:26:59.445661Z",
   "mimetype": null,
   "name": "ch18-sensitivity-factors-2",
   "path": "part-3-power-systems/ch18-sensitivity-factors-2",

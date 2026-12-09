@@ -1,0 +1,27 @@
+Chapter 11, worked example: a phase-shifting transformer drives a loop flow (DC analogue)
+* The DC model as a resistive circuit: a voltage angle (rad) is a node voltage (V), a reactance (pu) is a
+* resistance (ohm) and an active power (pu) is a current (A). Bus 2 is the slack, node 0.
+* Bus 1 injects P = 1 pu, which bus 2 withdraws. "I name n+ n- value" pushes its current out of n-.
+Ip 0 1 DC 1
+* Line a: the ideal PST advances the voltage on its side by alpha, a series source from bus 1 to node pst,
+* then the line's reactance x_a = 0.1. The sweep below varies alpha.
+Valpha pst 1 DC 0
+Vma pst ra DC 0
+Ra ra 0 0.1
+* Line b: x_b = 0.3.
+Vmb 1 rb DC 0
+Rb rb 0 0.3
+* Ammeters (0 V sources): i(vma) is the flow F_a and i(vmb) the flow F_b, both from bus 1 to bus 2.
+* Sweep alpha from -10 to +10 degrees, in radians, in steps of one degree.
+.param pi={4*atan(1)}
+.dc Valpha {-10*pi/180} {10*pi/180} {pi/180}
+* F_a at alpha = 0 is the base share x_b P / (x_a + x_b) = 0.75; each degree adds (pi/180) / 0.4 = 0.0436.
+* Line b carries nothing at alpha = x_a P = 0.1 rad (5.73 degrees) and reverses beyond it.
+* Change Rb to 1e12 (no parallel path) and the PST can no longer move the flow: F_a stays at P = 1.
+.meas dc fa_0 find i(vma) at=0
+.meas dc fa_1deg find i(vma) at={pi/180}
+.meas dc fa_per_deg param='fa_1deg-fa_0'
+.meas dc fb_0 find i(vmb) at=0
+.meas dc alpha_fb_zero when i(vmb)=0
+.meas dc fb_10deg find i(vmb) at={10*pi/180}
+.end

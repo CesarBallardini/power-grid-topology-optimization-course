@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2565,6 +2567,48 @@ out of the positive-sequence data, because in a correctly built network they can
 coupling that puts two units of different vector groups in parallel breaks that assumption, and a model
 without the shifts sees two harmless parallel reactances. Such a coupling must therefore be excluded by rule
 from the actions a topology optimizer may propose, not left to a flow check that cannot see it.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist is the loop of (b). The reactances are given in per unit, so it runs at <span class="arithmatex">\(\omega = 1\)</span> rad/s,
+where <span class="arithmatex">\(x = 0.12\)</span> pu is an inductance of 0.12 H. Two sources, <span class="arithmatex">\(1\angle 0^\circ\)</span> and <span class="arithmatex">\(1\angle -30^\circ\)</span>, are the
+internal voltages of the two units, each behind its reactance, and they meet at the 110 kV bus <code>lv</code>. The table
+gives the circulating current <code>i(vm1)</code> <span class="arithmatex">\(= 2.157\)</span> pu, with <code>i(vm2)</code> the same current coming back through the
+other unit, and the bus at <code>v(lv)</code> <span class="arithmatex">\(= 0.9659\angle -15^\circ\)</span> pu. Change <code>-30</code> to <code>-150</code> for the shift of (d): the
+current rises to 8.049 pu and the bus drops to 0.2588 pu.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Python</label><label for="__tabbed_1_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 11, Exercise 8: two transformers of different vector groups in parallel
+* Per unit on 100 MVA. The circuit is given as reactances, so it runs at omega = 1 rad/s (f = 1/(2 pi) Hz),
+* where a reactance of x pu is an inductance of x H.
+* Each unit is an ideal transformer behind its reactance. Node e0 is the YNyn0 unit's internal voltage, the
+* 220 kV bus at 1 pu and 0 degrees; node e1 is the shifted unit's, 1 pu lagging by its shift of 30 degrees.
+* Change -30 to -150 for a 150 degree shift (Dyn5 against YNyn0).
+V0 e0 0 AC 1 0
+V1 e1 0 AC 1 -30
+* Ammeters (0 V sources): i(vm1) is the current through the YNyn0 unit towards the 110 kV bus, i(vm2) the
+* current through the shifted unit, in the same direction.
+Vm1 e0 m1 DC 0
+Vm2 e1 m2 DC 0
+* The reactances x1 = x2 = 0.12 pu meet at node lv, the 110 kV bus, where nothing else is connected.
+* R1 and R2, 1 micro-ohm each, are not winding resistances: at the operating point SPICE computes first, the
+* inductors are short circuits and the two sources would form a loop of zero resistance.
+R1 m1 r1 1u
+L1 r1 lv 0.12
+R2 m2 r2 1u
+L2 r2 lv 0.12
+.param pi={4*atan(1)}
+.ac lin 1 {1/(2*pi)} {1/(2*pi)}
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">vector_group_loop.py</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="sd">"""Two transformers of different vector groups in parallel: a fixed phase shifter in a loop (Chapter 11, Exercise 8).</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="sd">Both units join the same two buses; the second one's ideal part shifts the voltage by α (30° for a Dyn11 unit</span>
@@ -2673,6 +2717,8 @@ from the actions a topology optimizer may propose, not left to a flow check that
 <a id="__codelineno-3-106" name="__codelineno-3-106" href="#__codelineno-3-106"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-3-107" name="__codelineno-3-107" href="#__codelineno-3-107"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">vector_group_loop.m</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>dc, current, s1, s2, vlv<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">vector_group_loop</span><span class="p">(</span>shift_deg, x1, x2<span class="p">)</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  <span class="c">% Two transformers in parallel between the same buses, the second with a phase shift of shift_deg degrees</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  <span class="c">% (Chapter 11, Exercise 8). 1 pu on the high-voltage side, nothing on the low-voltage side. dc is the DC</span>
@@ -2705,6 +2751,9 @@ from the actions a topology optimizer may propose, not left to a flow check that
 <a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="c">%! assert(current, 8.049, 5e-4)</span>
 <a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="c">%! assert(real(s1), sin(5 * pi / 6) / 0.24, 1e-12)   % the same active power as at 30 degrees</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch11-transformers-psts-hvdc/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="exercise-9">Exercise 9<a class="headerlink" href="#exercise-9" title="Permanent link">&para;</a></h2>
 <p><strong>(a) Coupling.</strong> The coupling coefficient is</p>
@@ -2743,6 +2792,42 @@ against <span class="arithmatex">\(9.989\)</span> A, an angle of <span class="ar
 series reactance are the same transformer to within a few tenths of a percent at rated load; the DC model keeps
 only <span class="arithmatex">\(x_{sc}\)</span> (divided by the ratio, Exercise 2), and what it gives up are the 0.13 % voltage drop and the
 1 % magnetizing current, both reactive-power effects.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist is the loaded transformer of (d): the coils <span class="arithmatex">\(L_1\)</span> and <span class="arithmatex">\(L_2\)</span> coupled by <code>K1</code> <span class="arithmatex">\(= 0.99977\)</span>, 10 kV
+applied and <span class="arithmatex">\(1.6\ \Omega\)</span> on the 400 V side. Its table gives <code>i(vm1)</code> <span class="arithmatex">\(= I_1 = 9.989\angle -3.27^\circ\)</span> A,
+<code>i(vm2)</code> <span class="arithmatex">\(= I_2 = 249.664\angle -2.70^\circ\)</span> A and <code>v(2)</code> <span class="arithmatex">\(= V_2 = 399.463\angle -2.70^\circ\)</span> V. Change the load to
+<code>1u</code> to short-circuit the 400 V side: 10 kV drives 212.2 A, so <span class="arithmatex">\(|V_1/I_1| = X_{sc} = 47.12\ \Omega\)</span>, as in (c).
+Change it to <code>1e12</code> to open the 400 V side: <span class="arithmatex">\(I_1\)</span> is the no-load current, 0.0995 A at <span class="arithmatex">\(-90^\circ\)</span>. Change <code>K1</code> to
+1: <span class="arithmatex">\(V_2\)</span> becomes exactly 400 V, but <span class="arithmatex">\(I_1 = 10.0005\angle -0.57^\circ\)</span> A. Perfect coupling removes the leakage, not
+the magnetizing current; only an infinite <span class="arithmatex">\(L_1\)</span> removes that too, which is the ideal transformer of Exercise 1.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_2_2">Python</label><label for="__tabbed_2_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 11, Exercise 9: a 100 kVA, 10 kV/400 V transformer as two coupled coils
+* Ground (node 0) is the common return of both sides. Node 1 is the 10 kV terminal, node 2 the 400 V terminal.
+* The source V1 is 10 kV at 0 degrees, 50 Hz.
+V1 1 0 AC 10e3 0
+* Ammeters (0 V sources): i(vm1) is I1, into the dotted end of the 10 kV coil; i(vm2) is I2, out of the dotted end
+* of the 400 V coil into the load.
+Vm1 1 p DC 0
+Vm2 s 2 DC 0
+* The coils, each with its dot at its first node: L1 = 320 H, L2 = 0.512 H. K1 is the coupling coefficient
+* k = M / sqrt(L1 L2) with M = 12.797 H: 0.99977. Change it to 1 and the leakage disappears: V2 is exactly
+* 10 kV / 25 = 400 V, while I1 still carries the magnetizing current of L1.
+* R1, 1 micro-ohm, is not a winding resistance: at the operating point SPICE computes first, L1 is a short
+* circuit across V1, and R1 keeps that loop solvable.
+R1 p p1 1u
+L1 p1 0 320
+L2 s 0 0.512
+K1 L1 L2 {12.797/sqrt(320*0.512)}
+* The load: 1.6 ohm, rated power at rated voltage. Change it to 1u to short the 400 V side: |V1 / I1| is then
+* the short-circuit reactance X_sc = 47.12 ohm (the short-circuit test applies a few percent of 10 kV; this one
+* applies all of it). Change it to 1e12 to open the 400 V side: I1 is the no-load current, 0.0995 A.
+Rload 2 0 1.6
+.ac lin 1 50 50
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">coupled_coil_transformer.py</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="sd">"""A transformer as two coupled coils: coupling, T equivalent, short-circuit reactance and a loaded solution.</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="sd">Two lossless coils L₁, L₂ with mutual inductance M have coupling k = M / √(L₁ L₂). With the turns ratio a, the</span>
@@ -2830,6 +2915,8 @@ only <span class="arithmatex">\(x_{sc}\)</span> (divided by the ratio, Exercise 
 <a id="__codelineno-5-85" name="__codelineno-5-85" href="#__codelineno-5-85"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-5-86" name="__codelineno-5-86" href="#__codelineno-5-86"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">coupled_coil_transformer.m</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>k, tee, x_sc, i0, mesh, series<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">coupled_coil_transformer</span><span class="p">(</span>v1, l1, l2, m, a, z_load, f_hz<span class="p">)</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  <span class="c">% A transformer as two lossless coupled coils (Chapter 11, Exercise 9). k = M / sqrt(L1 L2);</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  <span class="c">% tee = [L1 - aM, a^2 L2 - aM, aM] in henries, referred to side 1; x_sc = w (L1 - M^2 / L2), the</span>
@@ -2859,6 +2946,9 @@ only <span class="arithmatex">\(x_{sc}\)</span> (divided by the ratio, Exercise 
 <a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="c">%! assert(abs(series), [9.989 399.56], [5e-4 5e-3])</span>
 <a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="c">%! assert(angle(series(1)) * 180 / pi, -2.70, 5e-3)</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch11-transformers-psts-hvdc/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="exercise-10">Exercise 10<a class="headerlink" href="#exercise-10" title="Permanent link">&para;</a></h2>
 <p><strong>(a) Rating and currents.</strong> As a two-winding transformer, the 180 kV winding is rated
@@ -3043,6 +3133,8 @@ the kind of choice the chapter's worked example and ToOp's <abbr title="Phase-sh
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -3083,7 +3175,7 @@ the kind of choice the chapter's worked example and ToOp's <abbr title="Phase-sh
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -3093,6 +3185,8 @@ the kind of choice the chapter's worked example and ToOp's <abbr title="Phase-sh
         <script src="../../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

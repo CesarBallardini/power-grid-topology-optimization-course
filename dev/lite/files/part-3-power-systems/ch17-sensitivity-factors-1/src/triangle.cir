@@ -1,0 +1,21 @@
+Chapter 17, Exercise 1: the three-bus triangle, 1 MW from bus 1 to the slack, bus 3
+* Resistor network of the DC power flow: node voltage = bus angle (V as rad), resistance = reactance
+* (ohm as pu), current source = injection (A as pu), ground = the slack, branch current = flow.
+* Buses 1-3 are nodes b1-b3. Each branch, x = 1, is an ammeter (a 0 V source) in series with 1 ohm:
+* i(v12) is the flow of branch 1-2 from bus 1 to bus 2, i(v13) of 1-3, i(v23) of 2-3.
+V12 b1 m12 DC 0
+R12 m12 b2 1
+V13 b1 m13 DC 0
+R13 m13 b3 1
+V23 b2 m23 DC 0
+R23 m23 b3 1
+* One unit injected at bus 1 ("I name n+ n- value" pushes its current out of n-).
+I1 0 b1 DC 1
+* The slack: bus 3 tied to ground through an ammeter, i(vslack) positive from bus 3 into ground.
+* It reads 1 A, the unit withdrawn at the slack.
+Vslack b3 0 DC 0
+* Outage of 1-2: change its 1 ohm to 1e12. The flows go from 1/3, 2/3, 1/3 to 0, 1, 0, and the change of
+* each flow divided by the 1/3 that 1-2 carried is a column of the LODF: -1, +1, -1.
+* Open 1-3 or 2-3 the same way for the other columns.
+.op
+.end

@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-08T18:58:03.426276Z",
+      "created": "2026-12-09T12:26:59.437644Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-08T18:58:03.426276Z",
+      "last_modified": "2026-12-09T12:26:59.437644Z",
       "mimetype": null,
       "name": "src",
       "path": "part-3-power-systems/ch12-power-grid-operation/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-08T18:58:03.423864Z",
+  "created": "2026-12-09T12:26:59.435805Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-08T18:58:03.423864Z",
+  "last_modified": "2026-12-09T12:26:59.435805Z",
   "mimetype": null,
   "name": "ch12-power-grid-operation",
   "path": "part-3-power-systems/ch12-power-grid-operation",

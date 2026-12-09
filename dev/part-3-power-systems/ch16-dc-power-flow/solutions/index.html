@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2403,6 +2405,50 @@ no solution of the full system; the reduced system then assigns the imbalance to
 <p>Numerically (<code>dc_approximation.main</code>), on the four-bus ring with <span class="arithmatex">\(P = (0.8, 0.2, -0.5, -0.5)\)</span> pu, slack 0 and
 slack 3 give the same flows <span class="arithmatex">\((0.3333, 0.4667, 0.5333, -0.0333)\)</span> pu while the angles move from
 <span class="arithmatex">\((0, -1.910, -5.348, -4.966)^\circ\)</span> to <span class="arithmatex">\((4.966, 3.056, -0.382, 0)^\circ\)</span>: a shift of <span class="arithmatex">\(4.966^\circ\)</span> on every bus.</p>
+<p>The same argument holds for any resistor network, because the DC power flow is one: bus angles are node voltages
+(radians read as volts), branch reactances are resistances (pu as ohms), injections are current sources (pu as
+amperes), the slack is ground and line flows are branch currents. The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist is the four-bus ring built
+that way, with bus 0 tied to ground. The ammeters <code>vbr0</code>–<code>vbr3</code> read the flows <span class="arithmatex">\(0.3333\)</span>, <span class="arithmatex">\(0.4667\)</span>, <span class="arithmatex">\(0.5333\)</span> and
+<span class="arithmatex">\(-0.0333\)</span>, and the node voltages <code>b0</code>–<code>b3</code> are the angles in radians, <span class="arithmatex">\((0, -0.0333, -0.0933, -0.0867)\)</span>. The ground
+wire <code>vslack</code> carries no current, since the injections balance. Move the ground to bus 3 (change <code>b0</code> to <code>b3</code> in
+the <code>Vslack</code> line): every node voltage rises by <span class="arithmatex">\(0.08667\)</span> V (<span class="arithmatex">\(4.966^\circ\)</span>), and no ammeter reading changes.
+Grounding a circuit at another node only shifts the voltages it measures.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<pre class="language-spice"><code>Chapter 16, Exercise 2: the four-bus ring as a resistor network, slack at bus 0
+* The DC power flow is a resistor network: node voltage = bus angle (V as rad), resistance = reactance
+* (ohm as pu), current source = injection (A as pu), ground = the slack, branch current = line flow.
+* Buses 0-3 are nodes b0-b3. Each branch is an ammeter (a 0 V source) in series with its reactance:
+* i(vbr0) is the flow of branch 0 from bus 0 to bus 1, and so on.
+Vbr0 b0 m0 DC 0
+R0 m0 b1 0.1
+Vbr1 b0 m1 DC 0
+R1 m1 b2 0.2
+Vbr2 b1 m2 DC 0
+R2 m2 b3 0.1
+Vbr3 b2 m3 DC 0
+R3 m3 b3 0.2
+* Injections P = (0.8, 0.2, -0.5, -0.5) pu. "I name n+ n- value" pushes its current out of n-:
+* I0 and I1 feed buses 0 and 1, I2 and I3 draw from buses 2 and 3.
+I0 0 b0 DC 0.8
+I1 0 b1 DC 0.2
+I2 b2 0 DC 0.5
+I3 b3 0 DC 0.5
+* The slack: bus 0 tied to ground through an ammeter. i(vslack), positive from the bus into ground, is
+* what the slack picks up, zero here because the injections balance. To make bus 3 the slack, change b0 to b3 in this line: every node
+* voltage rises by 0.08667 V (4.966 degrees) and every branch current stays the same.
+* (The nodes m0-m3 only join each ammeter to its resistor.)
+Vslack b0 0 DC 0
+.op
+.end
+</code></pre>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch16-dc-power-flow/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="exercise-3">Exercise 3<a class="headerlink" href="#exercise-3" title="Permanent link">&para;</a></h2>
 <p><code>dc_sparse_solve.susceptance_matrices</code> assembles <span class="arithmatex">\(A\)</span> as a sparse <code>(20, 14)</code> incidence matrix from the branch
 table of pandapower's <code>case14</code> (with <span class="arithmatex">\(b = 1/(x\tau)\)</span>: three transformers have taps), then <span class="arithmatex">\(B_f =
@@ -2541,6 +2587,48 @@ for a positive <code>SHIFT</code>). If the grid model reports its angle in that 
 -\theta_\text{shift}\)</span>, which is exactly the minus sign that <code>get_shift_angles</code> applies in
 <code>powsybl_backend.py</code> under its <code>TODO</code>. The minus would be unnecessary only if the model's angle already followed
 the "positive shift increases the from-to flow" convention.</p>
+<p>In the resistor network of <a href="#exercise-2">Exercise 2</a> a phase shifter is a voltage source in series with its
+branch. The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist puts <code>Vpst</code>, <span class="arithmatex">\(5^\circ = 0.08727\)</span> V, between bus 0 and the reactance of branch 0, raised
+towards bus 1, which is ToOp's sign. The ammeters read the shifted flows <span class="arithmatex">\(0.4788\)</span>, <span class="arithmatex">\(0.3212\)</span>, <span class="arithmatex">\(0.6788\)</span> and
+<span class="arithmatex">\(-0.1788\)</span>; set <code>phideg</code> to 0 and they return to <span class="arithmatex">\(0.3333\)</span>, <span class="arithmatex">\(0.4667\)</span>, <span class="arithmatex">\(0.5333\)</span> and <span class="arithmatex">\(-0.0333\)</span>. To see the <abbr title="Phase shift distribution factor">PSDF</abbr> as a
+slope, replace <code>.op</code> with the <code>.dc</code> line of the comment, which sweeps the shifter from <span class="arithmatex">\(-10^\circ\)</span> to <span class="arithmatex">\(+10^\circ\)</span>:
+every flow is a straight line, rising or falling by <span class="arithmatex">\(1/0.6 = 1.6667\)</span> pu per radian, the same on every branch of
+the single loop.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 16, Exercise 5: a 5-degree phase shifter on branch 0 of the four-bus ring
+* Resistor network of the DC power flow: node voltage = bus angle (V as rad), resistance = reactance
+* (ohm as pu), current source = injection (A as pu), ground = the slack (bus 0), branch current = flow.
+* A phase shifter is a voltage source in series with its branch.
+* Buses 0-3 are nodes b0-b3; i(vbr0)-i(vbr3) are the flows of branches 0-3, from bus to bus as listed.
+* Branch 0, bus 0 to bus 1, with the shifter: Vpst raises the angle by phi = 5 degrees in radians
+* (0.08727 V) on its way from bus 0 to the reactance, ToOp's sign: flow = (theta_0 - theta_1 + phi) / x.
+* Change phideg to try another angle (0 gives the flows without the shifter).
+.param phideg = 5
+Vpst p0 b0 DC {phideg*3.141592653589793/180}
+Vbr0 p0 m0 DC 0
+R0 m0 b1 0.1
+Vbr1 b0 m1 DC 0
+R1 m1 b2 0.2
+Vbr2 b1 m2 DC 0
+R2 m2 b3 0.1
+Vbr3 b2 m3 DC 0
+R3 m3 b3 0.2
+* Injections P = (0.8, 0.2, -0.5, -0.5) pu; "I name n+ n- value" pushes its current out of n-.
+I0 0 b0 DC 0.8
+I1 0 b1 DC 0.2
+I2 b2 0 DC 0.5
+I3 b3 0 DC 0.5
+Vslack b0 0 DC 0
+* To sweep the angle from -10 to +10 degrees (in radians, the volts of Vpst) and plot every flow
+* against it, replace .op with: .dc Vpst -0.17453 0.17453 0.017453
+* Each flow is a straight line of slope +-1/(0.1 + 0.2 + 0.1 + 0.2) = +-1.6667 pu per radian, the PSDF.
+.op
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">psdf.py</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="sd">"""Phase shift distribution factors from DC power flows (Chapter 16, Exercise 5).</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="sd">ToOp's convention: the flow on branch k is b_k (theta_f - theta_t + phi_k), so the angle phi_k (rad) acts as the</span>
@@ -2608,6 +2696,9 @@ the "positive shift increases the from-to flow" convention.</p>
 <a id="__codelineno-5-65" name="__codelineno-5-65" href="#__codelineno-5-65"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-5-66" name="__codelineno-5-66" href="#__codelineno-5-66"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch16-dc-power-flow/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 
 
@@ -2626,6 +2717,8 @@ the "positive shift increases the from-to flow" convention.</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2666,7 +2759,7 @@ the "positive shift increases the from-to flow" convention.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -2676,6 +2769,8 @@ the "positive shift increases the from-to flow" convention.</p>
         <script src="../../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

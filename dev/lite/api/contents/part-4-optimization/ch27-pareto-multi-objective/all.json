@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-08T18:58:03.456513Z",
+      "created": "2026-12-09T12:26:59.461985Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-08T18:58:03.456513Z",
+      "last_modified": "2026-12-09T12:26:59.461985Z",
       "mimetype": null,
       "name": "src",
       "path": "part-4-optimization/ch27-pareto-multi-objective/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-08T18:58:03.451364Z",
+  "created": "2026-12-09T12:26:59.458091Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-08T18:58:03.451364Z",
+  "last_modified": "2026-12-09T12:26:59.458091Z",
   "mimetype": null,
   "name": "ch27-pareto-multi-objective",
   "path": "part-4-optimization/ch27-pareto-multi-objective",

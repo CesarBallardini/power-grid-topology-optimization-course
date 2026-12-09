@@ -59,6 +59,8 @@
     
       <link rel="stylesheet" href="../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2343,6 +2345,43 @@ Z_{Q2} = \frac{1.1 \cdot 220^2}{6\,000} = 8.87\ \Omega .
 <p>If the bay breakers are rated 8 kA breaking current, the split is what makes the station operable; if the busbar
 2 protection needs at least 5 kA to operate selectively, the same split is not acceptable. A flow-only optimizer
 sees neither constraint.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist is this station at <span class="arithmatex">\(\omega = 1\)</span> rad/s, where an inductance of <span class="arithmatex">\(X\)</span> henry has a reactance of
+<span class="arithmatex">\(X\ \Omega\)</span>: two sources of <span class="arithmatex">\(1.1 \cdot 220 / \sqrt3 = 139.7\)</span> kV behind <span class="arithmatex">\(Z_1\)</span> and <span class="arithmatex">\(Z_2\)</span>, the coupler as a
+1 µΩ resistor, and the fault as a 0 V ammeter <code>Vf</code> on busbar S1. With the coupler closed, <code>i(vf)</code> is
+<span class="arithmatex">\(I''_k = 10.42\)</span> kA, and the infeed currents <code>I(L1)</code> and <code>I(L2)</code> are 6.17 and 4.25 kA: both busbars sit at zero
+volts, so each infeed delivers what it would deliver alone, and the coupler carries infeed 2's share. Change the
+coupler's <code>1e-6</code> to <code>1e12</code> to open it, and the fault current on S1 falls to 6.17 kA; move the fault to busbar S2
+(<code>Vf S2</code>) and it is 4.25 kA.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<pre class="language-spice"><code>Chapter 20, worked example: the fault level of a double-busbar station, coupler closed or open
+* Reactances in ohm, resistance neglected. The circuit runs at omega = 1 rad/s (f = 1/(2 pi) Hz), where an
+* inductance of X henry has a reactance of X ohm, so each inductor below is the reactance of the page
+* (and every current lags the sources by 90 degrees).
+* The circuit is linear: skip the DC operating point, where the inductors would be short circuits.
+.options noopac
+* Each infeed is the equivalent source c Un / sqrt(3) = 1.1 * 220 kV / sqrt(3) = 139.7 kV (rms phasor)
+* behind its path impedance: Z1 = Z_Q1 + 40 km * 0.4 = 6.66 + 16 = 22.66 ohm to busbar S1,
+* Z2 = Z_Q2 + 60 km * 0.4 = 8.87 + 24 = 32.87 ohm to busbar S2, with Z_Q = c Un^2 / S''kQ.
+V1 e1 0 DC 0 AC {1.1 * 220e3 / sqrt(3)}
+L1 e1 S1 {1.1 * 220 * 220 / 8000 + 0.4 * 40}
+V2 e2 0 DC 0 AC {1.1 * 220e3 / sqrt(3)}
+L2 e2 S2 {1.1 * 220 * 220 / 6000 + 0.4 * 60}
+* The busbar coupler, closed: 1 micro-ohm. Change 1e-6 to 1e12 to open it.
+Rc S1 S2 1e-6
+* The fault: a 0 V ammeter from busbar S1 to ground, so i(vf) is I''k and I(L1), I(L2) are the two infeeds'
+* contributions (I(L2) crosses the coupler). Change "Vf S1" to "Vf S2" to put the fault on busbar S2.
+Vf S1 0 DC 0 AC 0
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end
+</code></pre>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="documentation-vs-code-known-discrepancies">Documentation vs code: known discrepancies<a class="headerlink" href="#documentation-vs-code-known-discrepancies" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The relay table example in <code>docs/contingency_analysis/cascade.md</code> (<code>angle</code> 80°, <code>r_i</code> 2.5 Ω, <code>r_v</code> 10 Ω,
@@ -2356,17 +2395,162 @@ sees neither constraint.</p>
 <div class="admonition example">
 <p class="admonition-title">Lab: fault levels before and after a busbar split, and relay zones in the R-X plane</p>
 <p>Tools: Jupyter with pandapower, NumPy and matplotlib (<a href="../../part-5-computing/ch30-scientific-python/">Chapter 30</a>);
-GeoGebra (<a href="https://www.geogebra.org/calculator">https://www.geogebra.org/calculator</a>) or matplotlib for the R-X plane.</p>
+GeoGebra (<a href="https://www.geogebra.org/calculator">https://www.geogebra.org/calculator</a>) or matplotlib for the R-X plane; ngspice in the browser for the
+DC offset of step 2.</p>
 <p><strong>Part A: short circuit with pandapower.</strong></p>
 <ol>
 <li>Build the worked example grid at 220 kV: external grids at buses G1 and G2 (<code>s_sc_max_mva</code>,
    <code>s_sc_min_mva</code>, <code>rx_max</code>, <code>rx_min</code> set), station busbars S1 and S2 joined by a bus-bus switch of type
    <code>"CB"</code>, lines G1–S1 (40 km), G2–S2 (60 km), S1–L and S2–L (30 km) and G1–G2 (150 km), and a load at L.</li>
-<li>Run <code>pandapower.shortcircuit.calc_sc(net, case="max", ip=True)</code> with the coupler closed and open, and
+<li>
+<p>Run <code>pandapower.shortcircuit.calc_sc(net, case="max", ip=True)</code> with the coupler closed and open, and
    tabulate <code>net.res_bus_sc</code> (<code>ikss_ka</code>, <code>skss_mw</code>, <code>ip_ka</code>). Keep <code>branch_results=False</code>: in pandapower
-   3.5.4 branch results fail on a grid with a bus-bus switch.</li>
-<li>Repeat with <code>case="min"</code>. Explain the extra paths (via L and G1–G2) that make the pandapower results
-   differ from the hand calculation, then remove them and match the hand calculation.</li>
+   3.5.4 branch results fail on a grid with a bus-bus switch.</p>
+<p>The peak <code>ip_ka</code> exceeds <span class="arithmatex">\(\sqrt2\,I''_k\)</span> because the current in an inductive circuit cannot jump: the
+fault closes the source onto <span class="arithmatex">\(R + jX\)</span> with no current flowing, and a decaying DC term, with the time
+constant <span class="arithmatex">\(\tau = L/R = X/(\omega R)\)</span>, bridges the gap between zero and the steady-state sine. The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>
+netlist closes one phase of the coupled station (<span class="arithmatex">\(X = 13.41\ \Omega\)</span>, <span class="arithmatex">\(R/X = 0.1\)</span>, so <span class="arithmatex">\(L = 42.69\)</span> mH
+and <span class="arithmatex">\(\tau = 31.8\)</span> ms) at a voltage zero, the worst instant: the first peak <code>ipeak</code> is 25.46 kA against a
+steady-state peak of <span class="arithmatex">\(\sqrt2 \cdot 10.37\)</span> kA (<span class="arithmatex">\(|Z|\)</span> now includes <span class="arithmatex">\(R\)</span>), so <span class="arithmatex">\(\kappa\)</span> (<code>kappa</code>) is 1.737,
+close to IEC's <span class="arithmatex">\(1.02 + 0.98\,e^{-3R/X} = 1.746\)</span>. Set <code>alpha = 84.29</code>, the angle of <span class="arithmatex">\(R + jX\)</span>, and the
+offset disappears (<span class="arithmatex">\(\kappa = 1.000\)</span>, 14.66 kA); set <code>RX = 0.3</code> and <span class="arithmatex">\(\kappa\)</span> falls to 1.415 (IEC: 1.418).
+<code>dc_offset.py</code> gives the same current in closed form,
+<span class="arithmatex">\(i(t) = \dfrac{V_m}{|Z|}\left[\sin(\omega t + \alpha - \varphi) - \sin(\alpha - \varphi)\,e^{-t/\tau}\right]\)</span>
+with <span class="arithmatex">\(\varphi = \arctan(X/R)\)</span>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 20, Lab Part A step 2: the DC offset of a fault current at the coupled station
+* One phase of a bolted three-phase fault at the worked example's station, coupler closed. The equivalent
+* source c Un sqrt(2/3) = 197.6 kV peak (c = 1.1, Un = 220 kV) closes at t = 0 onto Z_k = R + jX, with
+* X = 13.41 ohm and R/X = 0.1 (as the lab's external grids); the current starts from zero (IC = 0, uic).
+* alpha is the source's angle at the closing instant, in degrees: 0 closes at a voltage zero, the worst case;
+* 84.29 = arctan(X/R) gives no DC offset at all. Try RX = 0.05 or 0.3 to see the peak factor kappa move.
+.param X = 13.41 RX = 0.1 alpha = 0
+.param Vm = {sqrt(2) * 1.1 * 220e3 / sqrt(3)}
+* The steady-state peak current sqrt(2) I''k = Vm / |Z|, to compare the transient peak with.
+.param Iac = {Vm / sqrt(X * X + RX * X * RX * X)}
+Vs src 0 SIN(0 {Vm} 50 0 0 {alpha})
+R src a {RX * X}
+* L = X / (2 pi 50) = 42.7 mH
+L a f {X / (100 * 3.141592653589793)} IC=0
+* Vf is the fault: a 0 V ammeter from the fault point f to ground; i(vf) is the fault current.
+Vf f 0 DC 0
+* Three cycles, a step of at most 20 us (1/1000 of a cycle).
+.tran 20u 60m 0 20u uic
+* ipeak is the first peak i_p; kappa = i_p / (sqrt(2) I''k), against IEC's 1.02 + 0.98 exp(-3 R/X).
+.meas tran ipeak max i(vf)
+.meas tran kappa param = 'ipeak / Iac'
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">dc_offset.py</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="sd">"""The DC offset of a fault current (Chapter 20, Lab Part A step 2): an R-L circuit switched onto a sine.</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="sd">A bolted fault closes the source v(t) = Vm sin(ωt + α) onto the grid's impedance R + jX, X = ωL, with no current</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="sd">before the fault. The current is the steady-state sine plus a decaying DC term that makes it start from zero:</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="sd">    i(t) = (Vm / |Z|) [sin(ωt + α − φ) − sin(α − φ) e^(−t/τ)],   φ = arctan(X / R),   τ = L / R = X / (ωR).</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="sd">Closing at a voltage zero (α = 0) gives the highest first peak, closing at α = φ no offset at all. The peak i_p,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="sd">divided by the peak √2 I''k of the steady-state current, is the peak factor κ; IEC 60909 approximates it by</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="sd">κ = 1.02 + 0.98 e^(−3R/X). The values are those of the chapter's coupled station (Z_k = 13.41 ohm at 220 kV,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="sd">c = 1.1) with R/X = 0.1, as the lab's external grids; currents in A, times in s.</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="sd">"""</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">UN_KV</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">F_HZ</span> <span class="o">=</span> <span class="mf">220.0</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mf">50.0</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">X_OHM</span><span class="p">,</span> <span class="n">RX</span> <span class="o">=</span> <span class="mf">13.41</span><span class="p">,</span> <span class="mf">0.1</span>  <span class="c1"># the coupled station's Z_k from the worked example, and R / X</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="k">def</span><span class="w"> </span><span class="nf">source_peak_v</span><span class="p">(</span><span class="n">un_kv</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">UN_KV</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">C</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="sd">"""Peak of the equivalent phase source, √2 c Un / √3, in V."""</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">un_kv</span> <span class="o">*</span> <span class="mf">1e3</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="k">def</span><span class="w"> </span><span class="nf">fault_current</span><span class="p">(</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="n">t_s</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">vm_v</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r_ohm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x_ohm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">alpha_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">f_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">F_HZ</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">    </span><span class="sd">"""Current of v = Vm sin(ωt + α) switched onto R + jX at t = 0 with zero initial current, in A."""</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    <span class="n">w</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">f_hz</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">r_ohm</span><span class="p">,</span> <span class="n">x_ohm</span><span class="p">)</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    <span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">x_ohm</span><span class="p">,</span> <span class="n">r_ohm</span><span class="p">)</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>    <span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">alpha_deg</span><span class="p">)</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="n">tau_s</span> <span class="o">=</span> <span class="n">x_ohm</span> <span class="o">/</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">r_ohm</span><span class="p">)</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    <span class="n">t_s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">t_s</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    <span class="k">return</span> <span class="n">vm_v</span> <span class="o">/</span> <span class="n">z</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">t_s</span> <span class="o">+</span> <span class="n">alpha</span> <span class="o">-</span> <span class="n">phi</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">alpha</span> <span class="o">-</span> <span class="n">phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">t_s</span> <span class="o">/</span> <span class="n">tau_s</span><span class="p">))</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="k">def</span><span class="w"> </span><span class="nf">peak_current</span><span class="p">(</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>    <span class="n">vm_v</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">r_ohm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x_ohm</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">alpha_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">f_hz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">F_HZ</span><span class="p">,</span> <span class="n">cycles</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">    </span><span class="sd">"""Largest |i(t)| over the first ``cycles`` periods, from the closed form sampled every 1/2000 period (A)."""</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>    <span class="n">t_s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">cycles</span> <span class="o">/</span> <span class="n">f_hz</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="mi">2000</span> <span class="o">*</span> <span class="n">cycles</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>    <span class="n">i</span> <span class="o">=</span> <span class="n">fault_current</span><span class="p">(</span><span class="n">t_s</span><span class="p">,</span> <span class="n">vm_v</span><span class="p">,</span> <span class="n">r_ohm</span><span class="p">,</span> <span class="n">x_ohm</span><span class="p">,</span> <span class="n">alpha_deg</span><span class="p">,</span> <span class="n">f_hz</span><span class="p">)</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>    <span class="c1"># refine around the sampled maximum: a parabola through the three neighbouring samples</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>    <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">i</span><span class="p">)),</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">))</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>    <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">:</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">2</span><span class="p">])</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">y1</span> <span class="o">+</span> <span class="p">(</span><span class="n">y2</span> <span class="o">-</span> <span class="n">y0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">8</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">y1</span> <span class="o">-</span> <span class="n">y0</span> <span class="o">-</span> <span class="n">y2</span><span class="p">)))</span> <span class="k">if</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">y1</span> <span class="o">-</span> <span class="n">y0</span> <span class="o">-</span> <span class="n">y2</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">y1</span><span class="p">)</span>
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>
+<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>
+<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="k">def</span><span class="w"> </span><span class="nf">peak_factor</span><span class="p">(</span><span class="n">r_over_x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">alpha_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="w">    </span><span class="sd">"""κ = i_p / (√2 I''k): the first peak over the steady-state peak, closing at ``alpha_deg``."""</span>
+<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>    <span class="k">return</span> <span class="n">peak_current</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">r_over_x</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">r_over_x</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">alpha_deg</span><span class="p">)</span>  <span class="c1"># Vm = |Z|: a steady peak of 1</span>
+<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>
+<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>
+<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="k">def</span><span class="w"> </span><span class="nf">kappa_iec</span><span class="p">(</span><span class="n">r_over_x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a><span class="w">    </span><span class="sd">"""IEC 60909's approximation κ = 1.02 + 0.98 e^(−3 R/X)."""</span>
+<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>    <span class="k">return</span> <span class="mf">1.02</span> <span class="o">+</span> <span class="mf">0.98</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span> <span class="o">*</span> <span class="n">r_over_x</span><span class="p">)</span>
+<a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>
+<a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>
+<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a><span class="k">def</span><span class="w"> </span><span class="nf">station</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a><span class="w">    </span><span class="sd">"""The coupled station's fault: Vm, R, L, τ, φ, I''k, and the peak current closing at 0° and at φ."""</span>
+<a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a>    <span class="n">vm</span> <span class="o">=</span> <span class="n">source_peak_v</span><span class="p">()</span>
+<a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>    <span class="n">r</span> <span class="o">=</span> <span class="n">RX</span> <span class="o">*</span> <span class="n">X_OHM</span>
+<a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a>    <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">X_OHM</span><span class="p">)</span>
+<a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a>    <span class="n">phi_deg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">X_OHM</span><span class="p">,</span> <span class="n">r</span><span class="p">))</span>
+<a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a>        <span class="s1">'vm_v'</span><span class="p">:</span> <span class="n">vm</span><span class="p">,</span>
+<a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a>        <span class="s1">'r_ohm'</span><span class="p">:</span> <span class="n">r</span><span class="p">,</span>
+<a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a>        <span class="s1">'l_h'</span><span class="p">:</span> <span class="n">X_OHM</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">F_HZ</span><span class="p">),</span>
+<a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>        <span class="s1">'tau_s'</span><span class="p">:</span> <span class="n">X_OHM</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">F_HZ</span> <span class="o">*</span> <span class="n">r</span><span class="p">),</span>
+<a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a>        <span class="s1">'phi_deg'</span><span class="p">:</span> <span class="n">phi_deg</span><span class="p">,</span>
+<a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a>        <span class="s1">'ik_ka'</span><span class="p">:</span> <span class="n">vm</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">z</span> <span class="o">/</span> <span class="mf">1e3</span><span class="p">,</span>
+<a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a>        <span class="s1">'ip_ka'</span><span class="p">:</span> <span class="n">peak_current</span><span class="p">(</span><span class="n">vm</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">X_OHM</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e3</span><span class="p">,</span>
+<a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a>        <span class="s1">'ip_no_offset_ka'</span><span class="p">:</span> <span class="n">peak_current</span><span class="p">(</span><span class="n">vm</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">X_OHM</span><span class="p">,</span> <span class="n">phi_deg</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e3</span><span class="p">,</span>
+<a id="__codelineno-0-75" name="__codelineno-0-75" href="#__codelineno-0-75"></a>        <span class="s1">'kappa'</span><span class="p">:</span> <span class="n">peak_factor</span><span class="p">(</span><span class="n">RX</span><span class="p">),</span>
+<a id="__codelineno-0-76" name="__codelineno-0-76" href="#__codelineno-0-76"></a>        <span class="s1">'kappa_iec'</span><span class="p">:</span> <span class="n">kappa_iec</span><span class="p">(</span><span class="n">RX</span><span class="p">),</span>
+<a id="__codelineno-0-77" name="__codelineno-0-77" href="#__codelineno-0-77"></a>    <span class="p">}</span>
+<a id="__codelineno-0-78" name="__codelineno-0-78" href="#__codelineno-0-78"></a>
+<a id="__codelineno-0-79" name="__codelineno-0-79" href="#__codelineno-0-79"></a>
+<a id="__codelineno-0-80" name="__codelineno-0-80" href="#__codelineno-0-80"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-0-81" name="__codelineno-0-81" href="#__codelineno-0-81"></a><span class="w">    </span><span class="sd">"""Print the station's fault current peak and κ against IEC's formula for several R/X."""</span>
+<a id="__codelineno-0-82" name="__codelineno-0-82" href="#__codelineno-0-82"></a>    <span class="n">s</span> <span class="o">=</span> <span class="n">station</span><span class="p">()</span>
+<a id="__codelineno-0-83" name="__codelineno-0-83" href="#__codelineno-0-83"></a>    <span class="nb">print</span><span class="p">(</span>
+<a id="__codelineno-0-84" name="__codelineno-0-84" href="#__codelineno-0-84"></a>        <span class="sa">f</span><span class="s1">'Vm = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s2">"vm_v"</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kV, R = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s2">"r_ohm"</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> ohm, L = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s2">"l_h"</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> mH, '</span>
+<a id="__codelineno-0-85" name="__codelineno-0-85" href="#__codelineno-0-85"></a>        <span class="sa">f</span><span class="s1">'tau = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s2">"tau_s"</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> ms, phi = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s2">"phi_deg"</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> deg'</span>
+<a id="__codelineno-0-86" name="__codelineno-0-86" href="#__codelineno-0-86"></a>    <span class="p">)</span>
+<a id="__codelineno-0-87" name="__codelineno-0-87" href="#__codelineno-0-87"></a>    <span class="nb">print</span><span class="p">(</span>
+<a id="__codelineno-0-88" name="__codelineno-0-88" href="#__codelineno-0-88"></a>        <span class="sa">f</span><span class="s2">"I''k = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'ik_ka'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kA; closing at 0 deg: i_p = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'ip_ka'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kA, kappa = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s1">'kappa'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> "</span>
+<a id="__codelineno-0-89" name="__codelineno-0-89" href="#__codelineno-0-89"></a>        <span class="sa">f</span><span class="s1">'(IEC </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s2">"kappa_iec"</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">); closing at phi: i_p = </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="s2">"ip_no_offset_ka"</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> kA'</span>
+<a id="__codelineno-0-90" name="__codelineno-0-90" href="#__codelineno-0-90"></a>    <span class="p">)</span>
+<a id="__codelineno-0-91" name="__codelineno-0-91" href="#__codelineno-0-91"></a>    <span class="k">for</span> <span class="n">rx</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">):</span>
+<a id="__codelineno-0-92" name="__codelineno-0-92" href="#__codelineno-0-92"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'R/X = </span><span class="si">{</span><span class="n">rx</span><span class="si">:</span><span class="s1">4.2f</span><span class="si">}</span><span class="s1">: kappa = </span><span class="si">{</span><span class="n">peak_factor</span><span class="p">(</span><span class="n">rx</span><span class="p">)</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, IEC </span><span class="si">{</span><span class="n">kappa_iec</span><span class="p">(</span><span class="n">rx</span><span class="p">)</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-0-93" name="__codelineno-0-93" href="#__codelineno-0-93"></a>
+<a id="__codelineno-0-94" name="__codelineno-0-94" href="#__codelineno-0-94"></a>
+<a id="__codelineno-0-95" name="__codelineno-0-95" href="#__codelineno-0-95"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<a id="__codelineno-0-96" name="__codelineno-0-96" href="#__codelineno-0-96"></a>    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
+</li>
+<li>
+<p>Repeat with <code>case="min"</code>. Explain the extra paths (via L and G1–G2) that make the pandapower results
+   differ from the hand calculation, then remove them and match the hand calculation.</p>
+</li>
 <li>Run <code>pandapower.runpp</code> in both states and record the voltage angle difference between S1 and S2 with the
    coupler open: the angle a synchro-check would see when recoupling.</li>
 <li>Choose a breaker rating and a minimum fault current for protection and state, for each busbar, whether
@@ -2493,6 +2677,8 @@ Simulator demo and the book's case files, problems 7.20–7.23, 7.26 and 9.47–
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2571,7 +2757,7 @@ Simulator demo and the book's case files, problems 7.20–7.23, 7.26 and 9.47–
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -2581,6 +2767,8 @@ Simulator demo and the book's case files, problems 7.20–7.23, 7.26 and 9.47–
         <script src="../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

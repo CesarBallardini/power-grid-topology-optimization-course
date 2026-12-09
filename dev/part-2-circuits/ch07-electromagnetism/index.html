@@ -59,6 +59,8 @@
     
       <link rel="stylesheet" href="../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2205,7 +2207,7 @@ over current, Ohm's law in its complex form
 <h2 id="lab">Lab<a class="headerlink" href="#lab" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Lab: from a rotating coil to RMS values</p>
-<p>Tools: GeoGebra Classic, then Jupyter + NumPy + matplotlib.</p>
+<p>Tools: GeoGebra Classic, then Jupyter + NumPy + matplotlib; ngspice in the browser to check steps 2–4.</p>
 <ol>
 <li>In GeoGebra, create sliders <code>ω</code> and <code>t</code>, draw a unit vector at angle <code>ω t</code> (the coil normal) and the point
    <code>(t, cos(ω t))</code> with trace on. The flux through a flat coil of area <span class="arithmatex">\(A\)</span> in a uniform field <span class="arithmatex">\(B\)</span> is
@@ -2220,6 +2222,46 @@ over current, Ohm's law in its complex form
 <li>Plot the instantaneous power <span class="arithmatex">\(p(t) = e(t)^2 / R\)</span> into a resistor and show that its mean equals
    <span class="arithmatex">\(E_{\text{RMS}}^2/R\)</span>: this is why RMS values are used for AC power.</li>
 </ol>
+<p>A circuit simulator can check steps 2–4. In the <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist below, Faraday's law is an inductor: a 1 H
+inductor carrying a current <span class="arithmatex">\(i(t)\)</span> has the flux linkage <span class="arithmatex">\(1\ \text{H} \times i(t)\)</span>, and its voltage is the rate
+of change of that linkage. Driven with <span class="arithmatex">\(i(t) = 0.5 \cos\omega t\)</span> A, numerically the coil's flux linkage
+<span class="arithmatex">\(NBA\cos\omega t\)</span> in Wb-turns, it shows the EMF <span class="arithmatex">\(NBA\omega\sin\omega t\)</span>, differentiated by the simulator as
+<code>np.gradient</code> does in step 2. The netlist simulates one period, and its <code>.meas</code> lines give the RMS of the EMF,
+111.072 V, and the mean power into 100 Ω, 123.37 W. Change the 150 Hz source's amplitude from 0 to 40 for
+step 3: its RMS is 28.2843 V, the total 114.617 V, and <span class="arithmatex">\(\sqrt{111.072^2 + 28.2843^2} = 114.617\)</span>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<pre class="language-spice"><code>Chapter 7, Lab: the EMF of a coil turning in a field, its RMS value and the power into a resistor
+* Ground is node 0. The coil has N = 100 turns of area A = 0.01 m2 in B = 0.5 T and turns at 50 Hz, so its flux
+* linkage is N B A cos(w t) = 0.5 cos(w t) Wb-turn.
+* Faraday's law with an inductor: a 1 H inductor carrying i(t) has the flux linkage 1 H x i(t), and its voltage
+* is the rate of change of that linkage. Iphi drives i(t) = 0.5 cos(w t) A (a sine of phase 90 degrees) through
+* Lc, so node f carries e(t) = -d(flux linkage)/dt = N B A w sin(w t), 157.08 V peak, computed by the simulator.
+* ("I name n+ n- value" pushes its current out of n-, so Iphi's current enters Lc at ground: the minus sign.)
+Iphi f 0 SIN(0 0.5 50 0 0 90)
+Lc f 0 1
+* Ecoil copies e(t) to node x, so that the load below draws nothing from the flux circuit.
+Ecoil x 0 f 0 1
+* Step 3: a 150 Hz component in series, 40 sin(3 w t). Change its amplitude 0 to 40 to add it.
+V3 e x SIN(0 0 150)
+* Step 4: the EMF at node e feeds R = 100 ohm.
+R e 0 100
+* One period, 20 ms, in steps of at most 20 us (1000 per period, as in the lab's sampling).
+.tran 20u 20m 0 20u
+* RMS of the fundamental (node x), of the harmonic (e - x) and of the total (node e), and the mean power in R.
+.meas tran e1_rms rms v(x) from=0 to=20m
+.meas tran e3_rms rms par('v(e)-v(x)') from=0 to=20m
+.meas tran e_rms rms v(e) from=0 to=20m
+.meas tran p_mean avg par('v(e)*v(e)/100') from=0 to=20m
+.end
+</code></pre>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch07-electromagnetism/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <p>Solutions: <a href="solutions/#lab">Lab</a> · Notebook: <a href="src/lab/">lab.ipynb</a>.</p>
 </div>
 <h2 id="exercises">Exercises<a class="headerlink" href="#exercises" title="Permanent link">&para;</a></h2>
@@ -2257,7 +2299,8 @@ over current, Ohm's law in its complex form
    the result show that such a pair of coils cannot exist, and what bound on <span class="arithmatex">\(M\)</span> follows? (e) At 50 Hz, compute
    the reactance of coil 1 alone and the reactance seen from coil 1 with coil 2 short-circuited,
    <span class="arithmatex">\(\omega(L_1 - M^2/L_2)\)</span>. What is left of it as <span class="arithmatex">\(k \to 1\)</span>? It is the seed of a transformer's series reactance
-   in <a href="../ch11-transformers-psts-hvdc/">Chapter 11</a>. See Alexander &amp; Sadiku §13.2 and
+   in <a href="../ch11-transformers-psts-hvdc/">Chapter 11</a>. You can check (b) and (e) by simulating the coils in
+   your browser (see the solution). See Alexander &amp; Sadiku §13.2 and
    §13.3. <em>(Pen and paper, then Jupyter: NumPy + matplotlib)</em></p>
 <p><strong>Solution:</strong> <a href="solutions/#exercise-6">Exercise 6</a>.</p>
 </li>
@@ -2288,6 +2331,8 @@ Practice problems 13.1–13.2 round their angles (−90° for −89.43°).</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2366,7 +2411,7 @@ Practice problems 13.1–13.2 round their angles (−90° for −89.43°).</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -2376,6 +2421,8 @@ Practice problems 13.1–13.2 round their angles (−90° for −89.43°).</p>
         <script src="../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

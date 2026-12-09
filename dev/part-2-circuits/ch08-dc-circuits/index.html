@@ -59,6 +59,8 @@
     
       <link rel="stylesheet" href="../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2267,7 +2269,7 @@ incidence matrix of the three branches over the nodes <span class="arithmatex">\
 <h2 id="lab">Lab<a class="headerlink" href="#lab" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Lab: a nodal solver you will reuse</p>
-<p>Tools: Jupyter + NumPy (+ pandas for the branch table), or Octave.</p>
+<p>Tools: Jupyter + NumPy (+ pandas for the branch table), or Octave; ngspice in the browser to check step 5.</p>
 <ol>
 <li>Write <code>nodal_solve(fr, to, g, inj, n, ground=0)</code> that builds <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(G = A^\top \operatorname{diag}(g) A\)</span>,
    deletes the ground row and column, solves for the node voltages and returns them with the branch
@@ -2279,14 +2281,58 @@ incidence matrix of the three branches over the nodes <span class="arithmatex">\
 <li>Thévenin: inject 1 A at node 5 and withdraw it at node 0; the voltage difference is the Thévenin
    resistance between those nodes. Compare with the effective resistance of
    <a href="../../part-1-math/ch03-graph-theory/">Chapter 3</a>.</li>
-<li>Split a node: in the same network, split node 2 into busbar A (keeping branches <code>(0, 2)</code>, <code>(1, 2)</code> and the
+<li>
+<p>Split a node: in the same network, split node 2 into busbar A (keeping branches <code>(0, 2)</code>, <code>(1, 2)</code> and the
    0.5 A injection) and busbar B (a new node 6 that takes branch <code>(2, 4)</code>), joined by a coupler branch
    <code>(2, 6)</code> with a very large conductance (<span class="arithmatex">\(10^6\)</span> S). Solve the split network and read the coupler current.
    Compare it with the imbalance at A computed from the <strong>unsplit</strong> solution: flows into A over its
    branches plus the injection at A (expected: both about 0.766 A). This is the quantity computed in
-   <code>dc_solver/jax/cross_coupler_flow.py</code>.</li>
-<li>Keep <code>nodal_solve</code>: it becomes the DC power flow in
-   <a href="../../part-3-power-systems/ch16-dc-power-flow/">Chapter 16</a> by replacing conductances with susceptances.</li>
+   <code>dc_solver/jax/cross_coupler_flow.py</code>.</p>
+<p>To check your solve, simulate the split network: the ammeter <code>Vc</code> reads the coupler current, and the
+ammeters <code>V02</code> and <code>V12</code> read the flows into busbar A over its two branches, which add up to it with the
+0.5 A injection. Change the coupler's <code>1e-6</code> Ω to <code>1e12</code> to open it: the two busbars become two buses and
+the coupler current drops to zero.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<pre class="language-spice"><code>Chapter 8, Lab step 5: node 2 split into busbars A and B, joined by a coupler
+* The Chapter 2 lab network, ground is node 0. Each branch is its conductance g, written as R = 1/g.
+* Node 2 is split: busbar A keeps node number 2, with branches (0, 2), (1, 2) and the 0.5 A injection;
+* busbar B is the new node 6, which takes branch (2, 4), now (6, 4).
+R01 0 1 {1/10}
+* V02 and V12 are 0 V ammeters: i(v02) and i(v12) are the currents flowing into busbar A over its two branches.
+V02 0 a02 DC 0
+R02 a02 2 {1/5}
+V12 1 a12 DC 0
+R12 a12 2 {1/8}
+R13 1 3 {1/4}
+R64 6 4 {1/6}
+R34 3 4 {1/3}
+R45 4 5 {1/2}
+* Injections: 0.5 A enter busbar A (node 2) and 1 A leave node 5; ground supplies the balance.
+* "I name n+ n- value" pushes its current out of n-.
+I2 0 2 DC 0.5
+I5 5 0 DC 1
+* The coupler: 1e6 S, written as 1e-6 ohm. Vc is a 0 V ammeter in series with it: i(vc) is the coupler
+* current, positive from busbar A to busbar B. KCL at A makes it i(v02) + i(v12) + 0.5; with a near-ideal
+* coupler, every node keeps its unsplit voltage, so this is the imbalance at A of the unsplit network.
+* To open the coupler, change 1e-6 to 1e12: A and B become two buses and the coupler carries nothing.
+Vc 2 c DC 0
+Rc c 6 1e-6
+.op
+.end
+</code></pre>
+<p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch08-dc-circuits/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
+</li>
+<li>
+<p>Keep <code>nodal_solve</code>: it becomes the DC power flow in
+   <a href="../../part-3-power-systems/ch16-dc-power-flow/">Chapter 16</a> by replacing conductances with susceptances.</p>
+</li>
 </ol>
 <p>Solutions: <a href="solutions/#lab">Lab</a> · Notebook: <a href="src/lab/">lab.ipynb</a>.</p>
 </div>
@@ -2358,6 +2404,8 @@ Practice problems 3.4 and 3.7 truncate the last printed digit.</p>
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -2436,7 +2484,7 @@ Practice problems 3.4 and 3.7 truncate the last printed digit.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -2446,6 +2494,8 @@ Practice problems 3.4 and 3.7 truncate the last printed digit.</p>
         <script src="../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

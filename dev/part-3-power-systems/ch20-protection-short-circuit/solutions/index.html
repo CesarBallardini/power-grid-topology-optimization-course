@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../../css/print-site-material.css">
     
+      <link rel="stylesheet" href="../../../assets/stylesheets/spice-embed.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2122,6 +2124,7 @@
 <p>Solutions of the Lab and the Exercises of <a href="../">Chapter 20</a>. Try each task before reading its solution.
 The code is in the chapter's <code>src</code> folder: <a href="../src/fault_levels.py"><code>fault_levels.py</code></a> (the hand calculation,
 sequence networks and <span class="arithmatex">\(Z_\text{bus}\)</span>), <a href="../src/station_sc.py"><code>station_sc.py</code></a> (Lab Part A with pandapower),
+<a href="../src/dc_offset.py"><code>dc_offset.py</code></a> (the DC offset behind the peak current of Lab Part A, step 2),
 <a href="../src/rx_plane.py"><code>rx_plane.py</code></a> (Lab Part B and Exercise 5), <a href="../src/case9_sc.py"><code>case9_sc.py</code></a> (Exercise 3),
 <a href="../src/switching_sequence.py"><code>switching_sequence.py</code></a> (Exercise 4), <a href="../src/va_diff_toop.py"><code>va_diff_toop.py</code></a>
 (Exercise 6, ToOp), <a href="../src/zbus_outages.py"><code>zbus_outages.py</code></a> (Exercise 7), <a href="../src/zero_sequence.py"><code>zero_sequence.py</code></a>
@@ -2291,7 +2294,8 @@ give the same figures and numbers.</p>
 </tbody>
 </table>
 <p>With the coupler closed both busbars are one node and see the same current; <code>skss_mw</code> is <span class="arithmatex">\(\sqrt 3\,U_n I''_k\)</span>
-(3 962 MVA closed) and <code>ip_ka</code> is <span class="arithmatex">\(\kappa\sqrt 2\,I''_k\)</span>, about 2.5 times <span class="arithmatex">\(I''_k\)</span> here. The coupler
+(3 962 MVA closed) and <code>ip_ka</code> is <span class="arithmatex">\(\kappa\sqrt 2\,I''_k\)</span>, about 2.5 times <span class="arithmatex">\(I''_k\)</span> here (the <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist
+of <a href="../#lab">step 2</a> shows the DC offset behind it: <span class="arithmatex">\(\kappa = 1.737\)</span> for <span class="arithmatex">\(R/X = 0.1\)</span>). The coupler
 lowers the fault level of each busbar once open, by less than the hand calculation predicts: see step 3.</p>
 </li>
 <li>
@@ -3529,6 +3533,54 @@ for that reason; the module silences only that warning).</p>
 while the earth-fault current at bus 2 changes by 81 %. Earth-fault levels need the zero-sequence
 <span class="arithmatex">\(Z_\text{bus}\)</span>, built with its own rules (vector groups, grounding, <span class="arithmatex">\(z_0 \approx 3 z_1\)</span> on lines), and a split
 that separates a grounded transformer from a line changes it in ways the positive sequence does not show.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist is (b) as a circuit, at <span class="arithmatex">\(\omega = 1\)</span> rad/s, where an inductance of <span class="arithmatex">\(X\)</span> henry has a reactance of
+<span class="arithmatex">\(X\ \Omega\)</span>: the source <span class="arithmatex">\(E = 139.7\)</span> kV drives <span class="arithmatex">\(Z_1\)</span>, <span class="arithmatex">\(Z_2\)</span> and <span class="arithmatex">\(Z_0\)</span> in series, the ammeter <code>Vf</code> reads the
+sequence current <span class="arithmatex">\(I_1 = I_2 = I_0 = 1.008\)</span> kA, and <code>v(ia)</code> shows the fault current <span class="arithmatex">\(3 I_1 = 3.02\)</span> kA (a
+current-controlled source feeds <span class="arithmatex">\(3 I_1\)</span> into <span class="arithmatex">\(1\ \Omega\)</span>). Along the chain, <code>v(p)</code> is <span class="arithmatex">\(V_1 = 110.17\)</span> kV and
+<code>v(n)</code> is <span class="arithmatex">\(V_1 + V_2 = -V_0 = 80.62\)</span> kV, so the three sequence voltages add up to zero at the fault, the
+condition <span class="arithmatex">\(V_a = 0\)</span> of <a href="#exercise-1">Exercise 1</a>. Change the transformer branch's <code>1e12</code> to <code>1e-6</code> to switch the
+YNd transformer in: <span class="arithmatex">\(I_1\)</span> rises to 1.823 kA and the fault current to 5.47 kA, while <span class="arithmatex">\(Z_1\)</span>, and with it the
+three-phase level, stays where it was.</p>
+<div class="admonition tip">
+<p class="admonition-title">Simulate it in your browser</p>
+<p>The <strong><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></strong> tab is a netlist you can edit and run on this page with ngspice, compiled to WebAssembly: there
+is nothing to install. Press <strong>Simulate</strong> (or Ctrl+Enter); the results come as a table of node voltages and
+source currents, a plot for sweeps and transients, and ngspice's console. The engine, about 1.6 MB, downloads
+the first time you press Simulate. A line that starts with <code>*</code> is a comment, and <code>{1/3}</code> is an expression.
+Choosing <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr>, Python or Octave in one block switches every block on the page.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_1_2">Python</label><label for="__tabbed_1_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 20, Exercise 8: a single line-to-ground fault at bus 2, the sequence networks in series
+* Reactances in ohm at 220 kV. The circuit runs at omega = 1 rad/s (f = 1/(2 pi) Hz), where an inductance of
+* X henry has a reactance of X ohm (and every current lags E by 90 degrees).
+* The circuit is linear: skip the DC operating point, where the inductors would be short circuits.
+.options noopac
+* E = c Un / sqrt(3) = 1.1 * 220 kV / sqrt(3) = 139.7 kV (rms phasor) drives the positive-, negative- and
+* zero-sequence networks seen from bus 2, in series (Exercise 1).
+Ve e 0 DC 0 AC {1.1 * 220e3 / sqrt(3)}
+* Positive sequence: feeder Z_Q = c Un^2 / S''kQ = 5.324 ohm plus 60 km * 0.4 = 24 ohm, Z1 = 29.32 ohm.
+* v(p) is the positive-sequence voltage V1 at bus 2.
+L1 e p {1.1 * 220 * 220 / 10000 + 60 * 0.4}
+* Negative sequence: Z2 = Z1. v(n) = V1 + V2.
+L2 p n {1.1 * 220 * 220 / 10000 + 60 * 0.4}
+* Zero sequence: 8 ohm of external grid plus 60 km * 1.2 = 72 ohm of line, Z0 = 80 ohm to the reference.
+L0 n z {8 + 60 * 1.2}
+* The YNd transformer's path to ground, its leakage reactance 0.12 * 220^2 / 250 = 23.232 ohm, in parallel
+* with L0. It is out of service as written (1e12 ohm in series): change 1e12 to 1e-6 to switch it in.
+Lt n t {0.12 * 220 * 220 / 250}
+Rt t z 1e12
+* The fault: a 0 V ammeter closing the loop, so i(vf) is the sequence current I1 = I2 = I0.
+Vf z 0 DC 0 AC 0
+* Fa feeds 3 i(vf) into a 1 ohm resistor: v(ia) in volts is the fault current Ia = 3 I1 in amperes.
+Fa 0 ia Vf 3
+Ria ia 0 1
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">zero_sequence.py</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="sd">"""The zero-sequence network under topology changes (Chapter 20, Exercise 8).</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="sd">A 220 kV bus 2 is fed from an external grid at bus 1 over a 60 km line; at bus 2 a 250 MVA, 220/20 kV transformer</span>
@@ -3673,6 +3725,8 @@ that separates a grounded transformer from a line changes it in ways the positiv
 <a id="__codelineno-8-142" name="__codelineno-8-142" href="#__codelineno-8-142"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-8-143" name="__codelineno-8-143" href="#__codelineno-8-143"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">zero_sequence.m</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>ik3, ik1, z1, z0<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">zero_sequence</span><span class="p">(</span>state<span class="p">)</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  <span class="c">% Three-phase and single line-to-ground I''k (kA) at bus 2 of Chapter 20, Exercise 8, and |Z1|, |Z0| (ohm).</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  <span class="c">% state: 'out' (transformer out of service), 'YNd' or 'YNyn' (LV neutral ungrounded).</span>
@@ -3706,6 +3760,9 @@ that separates a grounded transformer from a line changes it in ways the positiv
 <a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a><span class="c">%! [~, ik1_out] = zero_sequence('out');</span>
 <a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a><span class="c">%! assert(ik1, ik1_out)</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 <h2 id="exercise-9">Exercise 9<a class="headerlink" href="#exercise-9" title="Permanent link">&para;</a></h2>
 <p><strong>(a) Retained voltages.</strong> With no load current every bus is at <span class="arithmatex">\(V_\text{pre}\)</span> before the fault, and the fault
@@ -3787,6 +3844,47 @@ zone (0.35 to 0.76), and buses 1 and 5 recover as well (0.76 to 0.88, 0.82 to 0.
 voltage dip, which spares customers and generators near bus 4, but it rearranges which relays carry fault
 current and in which direction: protection settings, and the busbar protection zones of the split station,
 have to be checked for the new topology, which is what Exercise 5 showed for a distance relay.</p>
+<p>The <abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr> netlist is the five-bus grid at <span class="arithmatex">\(\omega = 1\)</span> rad/s, where an inductance of <span class="arithmatex">\(X\)</span> henry has a reactance of
+<span class="arithmatex">\(X\ \Omega\)</span>: each branch is an inductor <code>Lij</code>, so the results list every branch current <code>I(Lij)</code>, positive from
+bus <span class="arithmatex">\(i\)</span> to bus <span class="arithmatex">\(j\)</span>, next to every bus voltage, and the fault is a 0 V ammeter <code>Vf</code> at bus 3. The voltages are in
+phase with the 69.86 kV sources and the currents lag them by <span class="arithmatex">\(90°\)</span>, so a current at <span class="arithmatex">\(-90°\)</span> flows from bus <span class="arithmatex">\(i\)</span> to
+bus <span class="arithmatex">\(j\)</span> and one at <span class="arithmatex">\(+90°\)</span> the other way. <code>i(vf)</code> is <span class="arithmatex">\(I''_k = 12.37\)</span> kA, the branch currents are those of (b)
+(<code>I(L24)</code> only 0.10 kA, from bus 4 to bus 2), and the bus voltages of 53.41, 23.24, 0, 24.26 and 57.42 kV are
+the retained voltages of (a) times 69.86 kV. To split bus 3 as in (c), change <code>L34 3 4</code> to <code>L34 6 4</code> and
+<code>L13 1 3</code> to <code>L13 1 6</code>: <code>i(vf)</code> falls to 5.55 kA, all of it through <code>L23</code>, <code>I(L24)</code> grows to 1.99 kA, and
+bus 4 recovers to 53.21 kV.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1"><abbr title="Simulation Program with Integrated Circuit Emphasis">SPICE</abbr></label><label for="__tabbed_2_2">Python</label><label for="__tabbed_2_3">Octave</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="language-spice"><code>Chapter 20, Exercise 9: what the relays see during a bolted fault at bus 3 of the five-bus grid
+* The 110 kV grid of Exercise 2, reactances in ohm. The circuit runs at omega = 1 rad/s (f = 1/(2 pi) Hz),
+* where an inductance of X henry has a reactance of X ohm: each inductor below is a branch of the page, and
+* I(Lij) is the current in branch i-j, positive from bus i to bus j (every current lags the sources by 90
+* degrees, the voltages are in phase with them).
+* The circuit is linear: skip the DC operating point, where the inductors would be short circuits.
+.options noopac
+* The infeeds: the prefault voltage c Un / sqrt(3) = 1.1 * 110 kV / sqrt(3) = 69.86 kV (rms phasor) behind
+* 2 ohm at bus 1 and 3 ohm at bus 5. A bus voltage divided by 69.86 kV is its retained voltage.
+V1 e1 0 DC 0 AC {1.1 * 110e3 / sqrt(3)}
+Ls1 e1 1 2
+V5 e5 0 DC 0 AC {1.1 * 110e3 / sqrt(3)}
+Ls5 e5 5 3
+* The six branches.
+L12 1 2 8
+L23 2 3 6
+L34 3 4 6
+L45 4 5 8
+L24 2 4 10
+L13 1 3 12
+* To split bus 3 as in (c), move branches 3-4 and 1-3 to a new node 6: change "L34 3 4" to "L34 6 4"
+* and "L13 1 3" to "L13 1 6". The fault stays on the half of bus 3 that keeps branch 2-3.
+* The fault: a 0 V ammeter from bus 3 to ground; i(vf) is I''k.
+Vf 3 0 DC 0 AC 0
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end
+</code></pre>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">fault_voltages.py</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="sd">"""What the relays see: bus voltages and branch currents during a fault, before and after a split (Exercise 9).</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="sd">With no load current before the fault, every bus is at the prefault voltage V_pre = c Un / sqrt(3), and a bolted</span>
@@ -3862,6 +3960,8 @@ have to be checked for the new topology, which is what Exercise 5 showed for a d
 <a id="__codelineno-10-73" name="__codelineno-10-73" href="#__codelineno-10-73"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-10-74" name="__codelineno-10-74" href="#__codelineno-10-74"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><span class="filename">fault_voltages.m</span><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">function</span><span class="w"> </span><span class="p">[</span>r, ib, ik<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">fault_voltages</span><span class="p">(</span>br, src, n, k, un, c<span class="p">)</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  <span class="c">% Bolted three-phase fault at bus k (Chapter 20, Exercise 9): retained voltages r = 1 - Z(:, k) / Z(k, k),</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  <span class="c">% branch currents ib (kA, from br(:, 1) to br(:, 2)) and I''k (kA). br = [from to x_ohm], src = [bus x_ohm].</span>
@@ -3896,6 +3996,9 @@ have to be checked for the new topology, which is what Exercise 5 showed for a d
 <a id="__codelineno-11-32" name="__codelineno-11-32" href="#__codelineno-11-32"></a><span class="c">%! assert(r', [0.88 0.48 0 0.76 0.93 0.80], 0.005)</span>
 <a id="__codelineno-11-33" name="__codelineno-11-33" href="#__codelineno-11-33"></a><span class="c">%! assert(find(r &lt; 0.5)', [2 3])</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p><a href="https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src" target="_blank">Open the <code>src/</code> folder on GitHub</a> to see or download all the files of this chapter.</p>
 
 
@@ -3914,6 +4017,8 @@ have to be checked for the new topology, which is what Exercise 5 showed for a d
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -3954,7 +4059,7 @@ have to be checked for the new topology, which is what Exercise 5 showed for a d
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -3964,6 +4069,8 @@ have to be checked for the new topology, which is what Exercise 5 showed for a d
         <script src="../../../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+        <script src="../../../assets/js/spice-embed.js" type="module"></script>
       
     
   <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">

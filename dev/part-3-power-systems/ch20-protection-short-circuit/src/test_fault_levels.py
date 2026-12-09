@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pytest
 from fault_levels import (
@@ -11,6 +13,9 @@ from fault_levels import (
     three_phase_current,
     worked_example,
 )
+from station_sc import station_table
+
+from spice import run_netlist, run_spice
 
 
 def test_worked_example_numbers_of_the_chapter():
@@ -48,3 +53,49 @@ def test_split_changes_the_split_bus_and_its_neighbour_most():
     assert np.all(after[: FIVE_BUS.n_bus] <= before + 1e-9)  # removing paths never raises a fault level
     assert set(np.flatnonzero(np.abs(change) > 10).tolist()) == {1, 2}
     assert abs(change[0]) < 1 and abs(change[4]) < 1  # the infeed buses barely notice
+
+
+# The page's SPICE netlist of the worked example, simulated in the browser's engine. It runs at omega = 1 rad/s
+# with L = X, so its currents are those of the hand calculation; the 1 micro-ohm coupler adds a resistive drop in
+# quadrature with the reactive ones, which changes the magnitudes by about 1e-15.
+NETLIST = Path(__file__).resolve().parent / 'busbar_coupler.cir'
+CLOSED_LINE, FAULT_S1 = 'Rc S1 S2 1e-6', 'Vf S1'
+
+
+def _ka(result, name: str) -> float:
+    return abs(result.value(name)) / 1e3
+
+
+def test_spice_coupler_closed_gives_the_parallel_fault_level():
+    result = run_netlist(NETLIST)
+    hand = worked_example()
+    assert _ka(result, 'vf#branch') == pytest.approx(hand['ik_closed_ka'], rel=1e-9)
+    # both busbars sit at zero volts, so each infeed delivers exactly its split-station current
+    assert _ka(result, 'l1#branch') == pytest.approx(hand['ik_open_busbar1_ka'], rel=1e-9)
+    assert _ka(result, 'l2#branch') == pytest.approx(hand['ik_open_busbar2_ka'], rel=1e-9)
+
+
+def test_spice_coupler_open_gives_each_busbar_its_own_fault_level():
+    text = NETLIST.read_text(encoding='utf-8')
+    assert CLOSED_LINE in text and FAULT_S1 in text
+    hand = worked_example()
+    opened = text.replace(CLOSED_LINE, 'Rc S1 S2 1e12')
+    assert _ka(run_spice(opened), 'vf#branch') == pytest.approx(hand['ik_open_busbar1_ka'], rel=1e-9)
+    assert _ka(run_spice(opened.replace(FAULT_S1, 'Vf S2')), 'vf#branch') == pytest.approx(
+        hand['ik_open_busbar2_ka'], rel=1e-9
+    )
+    # with the coupler closed a fault on S2 is the same as one on S1
+    moved = run_spice(text.replace(FAULT_S1, 'Vf S2'))
+    assert _ka(moved, 'vf#branch') == pytest.approx(hand['ik_closed_ka'], rel=1e-9)
+
+
+def test_spice_agrees_with_pandapower_on_the_hand_calculation_grid():
+    # pandapower's external grids carry R/X = 0.1, which the netlist (reactances only, as the page) omits: with the
+    # same |Z_Q| their reactance is smaller by 1/sqrt(1.01), so pandapower's currents are up to 0.011 kA higher.
+    table = station_table(extra_paths=False, r_ohm_per_km=0.0)
+    text = NETLIST.read_text(encoding='utf-8')
+    opened = text.replace(CLOSED_LINE, 'Rc S1 S2 1e12')
+    assert _ka(run_netlist(NETLIST), 'vf#branch') == pytest.approx(table.loc[('max', 'closed'), 'S1'], abs=0.02)
+    assert _ka(run_spice(opened), 'vf#branch') == pytest.approx(table.loc[('max', 'open'), 'S1'], abs=0.02)
+    s2 = run_spice(opened.replace(FAULT_S1, 'Vf S2'))
+    assert _ka(s2, 'vf#branch') == pytest.approx(table.loc[('max', 'open'), 'S2'], abs=0.02)
