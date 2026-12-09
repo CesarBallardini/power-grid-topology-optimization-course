@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-09T15:17:30.655740Z",
+      "created": "2026-12-09T15:25:02.162568Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-09T15:17:30.655740Z",
+      "last_modified": "2026-12-09T15:25:02.162568Z",
       "mimetype": null,
       "name": "src",
       "path": "part-5-computing/ch30-scientific-python/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-09T15:17:30.653897Z",
+  "created": "2026-12-09T15:25:02.161534Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-09T15:17:30.653897Z",
+  "last_modified": "2026-12-09T15:25:02.161534Z",
   "mimetype": null,
   "name": "ch30-scientific-python",
   "path": "part-5-computing/ch30-scientific-python",

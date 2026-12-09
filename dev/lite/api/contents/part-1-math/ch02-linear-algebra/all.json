@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-09T15:17:30.572795Z",
+      "created": "2026-12-09T15:25:02.116942Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-09T15:17:30.572795Z",
+      "last_modified": "2026-12-09T15:25:02.116942Z",
       "mimetype": null,
       "name": "src",
       "path": "part-1-math/ch02-linear-algebra/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-09T15:17:30.570005Z",
+  "created": "2026-12-09T15:25:02.115325Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-09T15:17:30.570005Z",
+  "last_modified": "2026-12-09T15:25:02.115325Z",
   "mimetype": null,
   "name": "ch02-linear-algebra",
   "path": "part-1-math/ch02-linear-algebra",

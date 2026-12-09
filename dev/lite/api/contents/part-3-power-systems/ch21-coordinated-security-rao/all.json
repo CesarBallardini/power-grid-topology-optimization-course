@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-09T15:17:30.634133Z",
+      "created": "2026-12-09T15:25:02.151515Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-09T15:17:30.634133Z",
+      "last_modified": "2026-12-09T15:25:02.151515Z",
       "mimetype": null,
       "name": "src",
       "path": "part-3-power-systems/ch21-coordinated-security-rao/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-09T15:17:30.632399Z",
+  "created": "2026-12-09T15:25:02.150465Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-09T15:17:30.632399Z",
+  "last_modified": "2026-12-09T15:25:02.150465Z",
   "mimetype": null,
   "name": "ch21-coordinated-security-rao",
   "path": "part-3-power-systems/ch21-coordinated-security-rao",

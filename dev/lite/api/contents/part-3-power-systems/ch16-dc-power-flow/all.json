@@ -2,11 +2,11 @@
   "content": [
     {
       "content": null,
-      "created": "2026-12-09T15:17:30.617726Z",
+      "created": "2026-12-09T15:25:02.142981Z",
       "format": null,
       "hash": null,
       "hash_algorithm": null,
-      "last_modified": "2026-12-09T15:17:30.617726Z",
+      "last_modified": "2026-12-09T15:25:02.142981Z",
       "mimetype": null,
       "name": "src",
       "path": "part-3-power-systems/ch16-dc-power-flow/src",
@@ -15,11 +15,11 @@
       "writable": true
     }
   ],
-  "created": "2026-12-09T15:17:30.614278Z",
+  "created": "2026-12-09T15:25:02.141143Z",
   "format": "json",
   "hash": null,
   "hash_algorithm": null,
-  "last_modified": "2026-12-09T15:17:30.614278Z",
+  "last_modified": "2026-12-09T15:25:02.141143Z",
   "mimetype": null,
   "name": "ch16-dc-power-flow",
   "path": "part-3-power-systems/ch16-dc-power-flow",
