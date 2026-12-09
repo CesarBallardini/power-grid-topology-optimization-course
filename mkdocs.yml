@@ -58,9 +58,12 @@ extra_javascript:
   # downloaded only when the reader first presses Simulate.
   - path: assets/js/spice-embed.js
     type: module
+  # Header buttons that hide or show the navigation (left) and the table of contents (right).
+  - javascripts/sidebar-toggle.js
 
 extra_css:
   - assets/stylesheets/spice-embed.css
+  - stylesheets/sidebar-toggle.css
 
 plugins:
   - search

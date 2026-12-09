@@ -1,0 +1,41 @@
+/* Header buttons that hide or show the navigation (left) and the table of contents (right):
+   docs/javascripts/sidebar-toggle.js. Each button appears only at the widths where Material shows its side as a
+   sidebar; below them the side is a drawer and the button would do nothing. */
+
+.md-header__button.pgto-sidebar-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.md-header__button.pgto-sidebar-toggle[aria-pressed="true"] {
+  opacity: 0.6;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-header__button.pgto-sidebar-toggle--left:not([hidden]) {
+    display: inline-block;
+  }
+
+  .pgto-hide-left .md-sidebar--primary {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 60em) {
+  .md-header__button.pgto-sidebar-toggle--right:not([hidden]) {
+    display: inline-block;
+  }
+
+  .pgto-hide-right .md-sidebar--secondary {
+    display: none;
+  }
+}
+
+@media print {
+  .md-header__button.pgto-sidebar-toggle {
+    display: none;
+  }
+}
