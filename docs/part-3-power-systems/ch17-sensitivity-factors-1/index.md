@@ -132,9 +132,31 @@ With the matrix $\mathcal H = H\,(C_f - C_t)^\top$ of all $h_{\ell k}$, the full
 $\text{LODF} = \mathcal H\,\operatorname{diag}(1 - h_{kk})^{-1}$ with the diagonal set to $-1$ (MATPOWER manual,
 eqs. 4.38–4.39). Because $\mathbf 1^\top (e_f - e_t) = 0$, the LODF does not depend on the slack either.
 
-```python title="lodf.py"
---8<-- "docs/part-3-power-systems/ch17-sensitivity-factors-1/src/lodf.py"
-```
+`lodf.py` computes the N-1 flows of a four-bus grid with 100 MW sent from bus 0 to bus 3. Since the DC power
+flow is a resistor network, the same grid can be simulated as a circuit: bus angles are node voltages (radians
+read as volts), reactances are resistances (pu as ohms), injections are current sources (pu as amperes), the
+slack is ground and line flows are branch currents. In the SPICE netlist, 1 A stands for 1 pu, or 100 MW. Its
+ammeters read the base flows $0.6$, $0.4$, $0.2$, $0.4$ and $0.6$ pu (60, 40, 20, 40, 60 MW). An outage is a
+resistance of `1e12` instead of the branch's reactance. Opening branch 2 (bus 1 to bus 2) gives $0.5$ on the four
+others, and opening branch 0 gives $(0, 1, -0.25, 0.25, 0.75)$: branch 2 reverses. Each change divided by
+the outaged branch's base flow is that branch's LODF column, here $(-1, 1, -0.75, -0.25, 0.25)$ for branch 0.
+Delete the generator's line `Igen` and no flow changes. The ground wire `vslack` now supplies the 1 A, because an
+injection at the slack bus flows straight to ground ($H_{:,s} = 0$). By superposition the flows are the sum of
+each source's contribution, so they are the load's alone: its PTDF column times its $-1$ pu, $-H_{:,3}$.
+
+--8<-- "includes/spice-tip.md"
+
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-3-power-systems/ch17-sensitivity-factors-1/src/lodf.cir"
+    ```
+
+=== "Python"
+
+    ```python title="lodf.py"
+    --8<-- "docs/part-3-power-systems/ch17-sensitivity-factors-1/src/lodf.py"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch17-sensitivity-factors-1/src){ target="_blank" } to see or download all the files of this chapter.
 

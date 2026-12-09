@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 from nodal import thevenin_resistance
 from switch_closing import (
@@ -12,6 +14,8 @@ from switch_closing import (
     closed_solve,
     exercise,
 )
+
+from spice import run_netlist, run_spice
 
 
 def test_injections_are_balanced():
@@ -48,3 +52,35 @@ def test_ideal_coupler():
     # a very stiff switch approaches it from below
     _, i_stiff = closed_solve(1e-9)
     assert abs(i_stiff[-1] - s['i_ideal']) < 1e-6
+
+
+# The page's SPICE netlist of the same network, simulated in the browser's engine
+NETLIST = Path(__file__).resolve().parent / 'switch_closing.cir'
+CLOSED_LINE = 'Rsw sw 3 0.5'
+
+
+def _node_voltages(result) -> np.ndarray:
+    return np.array([0.0] + [result.value(str(k)) for k in range(1, SW_N)])
+
+
+def test_spice_closed_switch_matches_the_closed_solve():
+    result = run_netlist(NETLIST)
+    v_closed, i_closed = closed_solve()
+    np.testing.assert_allclose(_node_voltages(result), v_closed, atol=1e-9)
+    # i(vsw) runs from node 2 to node 3, the sign of the Python switch current
+    assert abs(result.value('vsw#branch') - i_closed[-1]) < 1e-9
+
+
+def test_spice_open_switch_gives_the_thevenin_voltage():
+    text = NETLIST.read_text(encoding='utf-8')
+    assert CLOSED_LINE in text
+    result = run_spice(text.replace(CLOSED_LINE, 'Rsw sw 3 1e12'))
+    s = exercise()
+    np.testing.assert_allclose(_node_voltages(result), s['v_open'], atol=1e-9)
+    assert abs(result.value('2') - result.value('3') - s['voc']) < 1e-9
+
+
+def test_spice_stiff_switch_gives_the_ideal_coupler_current():
+    text = NETLIST.read_text(encoding='utf-8')
+    result = run_spice(text.replace(CLOSED_LINE, 'Rsw sw 3 1e-9'))
+    assert abs(result.value('vsw#branch') - exercise()['i_ideal']) < 1e-6

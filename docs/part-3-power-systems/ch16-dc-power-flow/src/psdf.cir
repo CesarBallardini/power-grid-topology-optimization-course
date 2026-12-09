@@ -1,0 +1,29 @@
+Chapter 16, Exercise 5: a 5-degree phase shifter on branch 0 of the four-bus ring
+* Resistor network of the DC power flow: node voltage = bus angle (V as rad), resistance = reactance
+* (ohm as pu), current source = injection (A as pu), ground = the slack (bus 0), branch current = flow.
+* A phase shifter is a voltage source in series with its branch.
+* Buses 0-3 are nodes b0-b3; i(vbr0)-i(vbr3) are the flows of branches 0-3, from bus to bus as listed.
+* Branch 0, bus 0 to bus 1, with the shifter: Vpst raises the angle by phi = 5 degrees in radians
+* (0.08727 V) on its way from bus 0 to the reactance, ToOp's sign: flow = (theta_0 - theta_1 + phi) / x.
+* Change phideg to try another angle (0 gives the flows without the shifter).
+.param phideg = 5
+Vpst p0 b0 DC {phideg*3.141592653589793/180}
+Vbr0 p0 m0 DC 0
+R0 m0 b1 0.1
+Vbr1 b0 m1 DC 0
+R1 m1 b2 0.2
+Vbr2 b1 m2 DC 0
+R2 m2 b3 0.1
+Vbr3 b2 m3 DC 0
+R3 m3 b3 0.2
+* Injections P = (0.8, 0.2, -0.5, -0.5) pu; "I name n+ n- value" pushes its current out of n-.
+I0 0 b0 DC 0.8
+I1 0 b1 DC 0.2
+I2 b2 0 DC 0.5
+I3 b3 0 DC 0.5
+Vslack b0 0 DC 0
+* To sweep the angle from -10 to +10 degrees (in radians, the volts of Vpst) and plot every flow
+* against it, replace .op with: .dc Vpst -0.17453 0.17453 0.017453
+* Each flow is a straight line of slope +-1/(0.1 + 0.2 + 0.1 + 0.2) = +-1.6667 pu per radian, the PSDF.
+.op
+.end

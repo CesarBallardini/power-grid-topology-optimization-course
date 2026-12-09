@@ -1,0 +1,16 @@
+Chapter 1, worked example: a load Z = 40 + j30 ohm on V = 230 V at 0 degrees
+* Ground is node 0. V feeds node 1; the load is R1 (node 2 to 3) in series with L1 (node 3 to ground).
+* The phasor V = 230 at 0 degrees (an RMS phasor, as on the page).
+V 1 0 DC 0 AC 230 0
+* Vi is a 0 V ammeter: i(vi) is the load current I, from node 1 into the load.
+Vi 1 2 DC 0
+* Z = R + jX with R = 40 ohm and X = 30 ohm at 50 Hz, so L1 = X / (2 pi f) = 95.49 mH.
+* ngspice's expressions have no pi, so it is defined here.
+.param pi = {4*atan(1)}
+* Change R1's 40 to 30 and the current lags by 45 degrees; make L1 1e-12 and it is in phase with V.
+* For a capacitive load, replace L1 with C1 3 0 {1/(2*pi*50*30)}: the same 30 ohm, and I leads V.
+R1 2 3 40
+L1 3 0 {30/(2*pi*50)}
+* One frequency, 50 Hz: the table shows each node voltage and source current as a phasor.
+.ac lin 1 50 50
+.end

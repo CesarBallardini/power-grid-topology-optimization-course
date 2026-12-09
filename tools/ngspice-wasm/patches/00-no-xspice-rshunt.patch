@@ -1,0 +1,27 @@
+Fix needed to compile ngspice-47 without XSPICE (--disable-xspice).
+
+In ngspice-47, src/spicelib/analysis/cktsopt.c uses OPT_ENH_RSHUNT in the
+"#else" branch of "#ifdef XSPICE", but src/include/ngspice/optdefs.h only
+declares that value when XSPICE is enabled, so the build fails with
+"use of undeclared identifier 'OPT_ENH_RSHUNT'". This patch declares it
+without XSPICE too, with the same value (108) it has in the XSPICE
+enumeration. The WebAssembly build disables XSPICE because its code models
+(.cm) are loaded with dlopen() and need tools on the host.
+
+The Dockerfile applies this file automatically (patches/*.patch, in order).
+
+--- a/src/include/ngspice/optdefs.h
++++ b/src/include/ngspice/optdefs.h
+@@ -153,6 +153,12 @@
+ };
+ 
+ /* gtri - end   - wbk - add new options */
++#else
++/* Without XSPICE, cktsopt.c still uses OPT_ENH_RSHUNT to warn that the
++   rshunt option is unavailable: define it with the same value. */
++enum {
++    OPT_ENH_RSHUNT = 108,
++};
+ #endif
+ 
+ #define OPT_TOTALDEV 200 /* Total devices in the netlist */

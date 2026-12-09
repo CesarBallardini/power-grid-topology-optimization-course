@@ -117,6 +117,22 @@ The sign of $\alpha$ here is a modeling choice; ToOp's sign conventions are cove
 [17](../../part-3-power-systems/ch17-sensitivity-factors-1/index.md) and
 [18](../../part-3-power-systems/ch18-sensitivity-factors-2/index.md).
 
+The DC model is a resistive circuit in disguise: angles are node voltages, reactances are resistances and
+active powers are currents. The SPICE netlist builds the two paths that way, with the PST as a voltage source
+`Valpha` of $\alpha$ volts in series with line $a$, and sweeps $\alpha$ from $-10^\circ$ to $10^\circ$ in radians.
+The plot shows $F_a$ = `i(vma)` and $F_b$ = `i(vmb)` as two straight lines, and the `.meas` lines give
+$F_a = 0.75$ at $\alpha = 0$, a slope of $0.0436$ per degree, $F_b = 0$ at $\alpha = 0.1$ rad ($5.73^\circ$) and
+$F_b = -0.1863$ at $10^\circ$: past $5.73^\circ$ line $b$ flows backwards. Change `Rb` to `1e12` to remove the
+parallel path, and $F_a$ stays at 1 whatever the angle.
+
+--8<-- "includes/spice-tip.md"
+
+```spice
+--8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/pst_flows.cir"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch11-transformers-psts-hvdc/src){ target="_blank" } to see or download all the files of this chapter.
+
 ## Lab
 
 !!! example "Lab: phase shifters as phasors and as loop flows"

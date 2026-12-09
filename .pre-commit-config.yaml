@@ -10,6 +10,9 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
+        # ngspice.wasm (4.7 MiB) is the engine of the book's SPICE widget, committed on purpose; it is rebuilt with
+        # tools/ngspice-wasm/build.sh, which needs Docker and a 3.3 GB image, too much for every build.
+        exclude: ^docs/assets/js/ngspice/ngspice\.wasm$
       - id: check-ast
       - id: check-case-conflict
       - id: check-docstring-first
@@ -28,6 +31,8 @@ repos:
       - id: trailing-whitespace
         # Two trailing spaces are a hard line break in Markdown.
         args: [--markdown-linebreak-ext=md]
+        # In a patch an empty context line is a single space: stripping it stops the patch from applying.
+        exclude: \.patch$
       - id: mixed-line-ending
 
       # Work lands on a branch and through a PR, which is what the CI gates

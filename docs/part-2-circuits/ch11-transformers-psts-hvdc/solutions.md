@@ -283,13 +283,32 @@ coupling that puts two units of different vector groups in parallel breaks that 
 without the shifts sees two harmless parallel reactances. Such a coupling must therefore be excluded by rule
 from the actions a topology optimizer may propose, not left to a flow check that cannot see it.
 
-```python title="vector_group_loop.py"
---8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/vector_group_loop.py"
-```
+The SPICE netlist is the loop of (b). The reactances are given in per unit, so it runs at $\omega = 1$ rad/s,
+where $x = 0.12$ pu is an inductance of 0.12 H. Two sources, $1\angle 0^\circ$ and $1\angle -30^\circ$, are the
+internal voltages of the two units, each behind its reactance, and they meet at the 110 kV bus `lv`. The table
+gives the circulating current `i(vm1)` $= 2.157$ pu, with `i(vm2)` the same current coming back through the
+other unit, and the bus at `v(lv)` $= 0.9659\angle -15^\circ$ pu. Change `-30` to `-150` for the shift of (d): the
+current rises to 8.049 pu and the bus drops to 0.2588 pu.
 
-```octave title="vector_group_loop.m"
---8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/vector_group_loop.m"
-```
+--8<-- "includes/spice-tip.md"
+
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/vector_group_loop.cir"
+    ```
+
+=== "Python"
+
+    ```python title="vector_group_loop.py"
+    --8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/vector_group_loop.py"
+    ```
+
+=== "Octave"
+
+    ```octave title="vector_group_loop.m"
+    --8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/vector_group_loop.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch11-transformers-psts-hvdc/src){ target="_blank" } to see or download all the files of this chapter.
 
@@ -341,13 +360,31 @@ series reactance are the same transformer to within a few tenths of a percent at
 only $x_{sc}$ (divided by the ratio, Exercise 2), and what it gives up are the 0.13 % voltage drop and the
 1 % magnetizing current, both reactive-power effects.
 
-```python title="coupled_coil_transformer.py"
---8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/coupled_coil_transformer.py"
-```
+The SPICE netlist is the loaded transformer of (d): the coils $L_1$ and $L_2$ coupled by `K1` $= 0.99977$, 10 kV
+applied and $1.6\ \Omega$ on the 400 V side. Its table gives `i(vm1)` $= I_1 = 9.989\angle -3.27^\circ$ A,
+`i(vm2)` $= I_2 = 249.664\angle -2.70^\circ$ A and `v(2)` $= V_2 = 399.463\angle -2.70^\circ$ V. Change the load to
+`1u` to short-circuit the 400 V side: 10 kV drives 212.2 A, so $|V_1/I_1| = X_{sc} = 47.12\ \Omega$, as in (c).
+Change it to `1e12` to open the 400 V side: $I_1$ is the no-load current, 0.0995 A at $-90^\circ$. Change `K1` to
+1: $V_2$ becomes exactly 400 V, but $I_1 = 10.0005\angle -0.57^\circ$ A. Perfect coupling removes the leakage, not
+the magnetizing current; only an infinite $L_1$ removes that too, which is the ideal transformer of Exercise 1.
 
-```octave title="coupled_coil_transformer.m"
---8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/coupled_coil_transformer.m"
-```
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/coupled_coil_transformer.cir"
+    ```
+
+=== "Python"
+
+    ```python title="coupled_coil_transformer.py"
+    --8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/coupled_coil_transformer.py"
+    ```
+
+=== "Octave"
+
+    ```octave title="coupled_coil_transformer.m"
+    --8<-- "docs/part-2-circuits/ch11-transformers-psts-hvdc/src/coupled_coil_transformer.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch11-transformers-psts-hvdc/src){ target="_blank" } to see or download all the files of this chapter.
 

@@ -126,6 +126,23 @@ Numerically (`dc_approximation.main`), on the four-bus ring with $P = (0.8, 0.2,
 slack 3 give the same flows $(0.3333, 0.4667, 0.5333, -0.0333)$ pu while the angles move from
 $(0, -1.910, -5.348, -4.966)^\circ$ to $(4.966, 3.056, -0.382, 0)^\circ$: a shift of $4.966^\circ$ on every bus.
 
+The same argument holds for any resistor network, because the DC power flow is one: bus angles are node voltages
+(radians read as volts), branch reactances are resistances (pu as ohms), injections are current sources (pu as
+amperes), the slack is ground and line flows are branch currents. The SPICE netlist is the four-bus ring built
+that way, with bus 0 tied to ground. The ammeters `vbr0`–`vbr3` read the flows $0.3333$, $0.4667$, $0.5333$ and
+$-0.0333$, and the node voltages `b0`–`b3` are the angles in radians, $(0, -0.0333, -0.0933, -0.0867)$. The ground
+wire `vslack` carries no current, since the injections balance. Move the ground to bus 3 (change `b0` to `b3` in
+the `Vslack` line): every node voltage rises by $0.08667$ V ($4.966^\circ$), and no ammeter reading changes.
+Grounding a circuit at another node only shifts the voltages it measures.
+
+--8<-- "includes/spice-tip.md"
+
+```spice
+--8<-- "docs/part-3-power-systems/ch16-dc-power-flow/src/dc_approximation.cir"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch16-dc-power-flow/src){ target="_blank" } to see or download all the files of this chapter.
+
 ## Exercise 3
 
 `dc_sparse_solve.susceptance_matrices` assembles $A$ as a sparse `(20, 14)` incidence matrix from the branch
@@ -187,8 +204,24 @@ for a positive `SHIFT`). If the grid model reports its angle in that convention,
 `powsybl_backend.py` under its `TODO`. The minus would be unnecessary only if the model's angle already followed
 the "positive shift increases the from-to flow" convention.
 
-```python title="psdf.py"
---8<-- "docs/part-3-power-systems/ch16-dc-power-flow/src/psdf.py"
-```
+In the resistor network of [Exercise 2](#exercise-2) a phase shifter is a voltage source in series with its
+branch. The SPICE netlist puts `Vpst`, $5^\circ = 0.08727$ V, between bus 0 and the reactance of branch 0, raised
+towards bus 1, which is ToOp's sign. The ammeters read the shifted flows $0.4788$, $0.3212$, $0.6788$ and
+$-0.1788$; set `phideg` to 0 and they return to $0.3333$, $0.4667$, $0.5333$ and $-0.0333$. To see the PSDF as a
+slope, replace `.op` with the `.dc` line of the comment, which sweeps the shifter from $-10^\circ$ to $+10^\circ$:
+every flow is a straight line, rising or falling by $1/0.6 = 1.6667$ pu per radian, the same on every branch of
+the single loop.
+
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-3-power-systems/ch16-dc-power-flow/src/psdf.cir"
+    ```
+
+=== "Python"
+
+    ```python title="psdf.py"
+    --8<-- "docs/part-3-power-systems/ch16-dc-power-flow/src/psdf.py"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch16-dc-power-flow/src){ target="_blank" } to see or download all the files of this chapter.

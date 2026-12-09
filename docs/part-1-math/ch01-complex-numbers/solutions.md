@@ -184,12 +184,40 @@ of about a third of the phase voltage across the network between the two halves,
 ([Chapter 20](../../part-3-power-systems/ch20-protection-short-circuit/index.md)) blocks the closing above such an
 angle.
 
-```python title="coupler_voltage.py"
---8<-- "docs/part-1-math/ch01-complex-numbers/src/coupler_voltage.py"
-```
+**In a circuit simulator.** The SPICE netlist sets the two halves as phasor sources at 50 Hz, $V_1$ at node 1
+and $V_2$ at node 2, with the open coupler as a 1 GΩ resistor between them. Two voltage-controlled sources act as
+voltmeters across it: node `cb` is $V_1 - V_2 = 0.09748 + j0.29975$ pu, magnitude 0.3152 pu, and node `kv` the
+same on the kV base, 72.79 kV. Set both magnitudes to 1 and $V_2$'s angle to $-20$ for part (d): `kv` becomes
+80.2 kV. With $-60$, `cb` reaches 1 pu, the phase voltage of part (c).
 
-```octave title="coupler_voltage.m"
---8<-- "docs/part-1-math/ch01-complex-numbers/src/coupler_voltage.m"
+--8<-- "includes/spice-tip.md"
+
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-1-math/ch01-complex-numbers/src/coupler_voltage.cir"
+    ```
+
+=== "Python"
+
+    ```python title="coupler_voltage.py"
+    --8<-- "docs/part-1-math/ch01-complex-numbers/src/coupler_voltage.py"
+    ```
+
+=== "Octave"
+
+    ```octave title="coupler_voltage.m"
+    --8<-- "docs/part-1-math/ch01-complex-numbers/src/coupler_voltage.m"
+    ```
+
+Part (b) in the time domain: the second netlist drives the two halves with the waveforms $\sqrt2\,|V_k|
+\cos(\omega t + \theta_k)$ themselves (sine sources whose phase is advanced by $90^\circ$ to make them cosines),
+simulates one 20 ms period in steps of at most 20 µs, and measures the RMS of $v_1(t) - v_2(t)$ with `.meas`:
+`vcb_rms` = 0.315197 pu, the magnitude of the phasor of (a), and `v1_rms` = 1.02 pu. The plot shows the
+difference as a sinusoid of the same 50 Hz.
+
+```spice
+--8<-- "docs/part-1-math/ch01-complex-numbers/src/coupler_voltage_tran.cir"
 ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-1-math/ch01-complex-numbers/src){ target="_blank" } to see or download all the files of this chapter.

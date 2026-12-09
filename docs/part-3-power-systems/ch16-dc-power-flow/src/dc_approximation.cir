@@ -1,0 +1,26 @@
+Chapter 16, Exercise 2: the four-bus ring as a resistor network, slack at bus 0
+* The DC power flow is a resistor network: node voltage = bus angle (V as rad), resistance = reactance
+* (ohm as pu), current source = injection (A as pu), ground = the slack, branch current = line flow.
+* Buses 0-3 are nodes b0-b3. Each branch is an ammeter (a 0 V source) in series with its reactance:
+* i(vbr0) is the flow of branch 0 from bus 0 to bus 1, and so on.
+Vbr0 b0 m0 DC 0
+R0 m0 b1 0.1
+Vbr1 b0 m1 DC 0
+R1 m1 b2 0.2
+Vbr2 b1 m2 DC 0
+R2 m2 b3 0.1
+Vbr3 b2 m3 DC 0
+R3 m3 b3 0.2
+* Injections P = (0.8, 0.2, -0.5, -0.5) pu. "I name n+ n- value" pushes its current out of n-:
+* I0 and I1 feed buses 0 and 1, I2 and I3 draw from buses 2 and 3.
+I0 0 b0 DC 0.8
+I1 0 b1 DC 0.2
+I2 b2 0 DC 0.5
+I3 b3 0 DC 0.5
+* The slack: bus 0 tied to ground through an ammeter. i(vslack), positive from the bus into ground, is
+* what the slack picks up, zero here because the injections balance. To make bus 3 the slack, change b0 to b3 in this line: every node
+* voltage rises by 0.08667 V (4.966 degrees) and every branch current stays the same.
+* (The nodes m0-m3 only join each ammeter to its resistor.)
+Vslack b0 0 DC 0
+.op
+.end

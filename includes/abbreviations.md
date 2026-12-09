@@ -50,6 +50,7 @@
 *[SDP]: Semidefinite programming
 *[SLD]: Single-line diagram
 *[SOCP]: Second-order cone programming
+*[SPICE]: Simulation Program with Integrated Circuit Emphasis
 *[SVC]: Static var compensator
 *[SVD]: Singular value decomposition
 *[SpPS]: Special protection scheme

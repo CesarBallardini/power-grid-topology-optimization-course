@@ -1,0 +1,39 @@
+Chapter 10, Exercise 2: the instantaneous power of a balanced three-phase load
+* Ground (node 0) is the neutral; a, b, c are the phase terminals of a balanced 50 Hz source of Vrms = 230 V per
+* phase, and each phase draws Irms = 10 A lagging its voltage by phi = 30 degrees: a load of 23 ohm at 30 degrees.
+* kc scales the impedance of phase c: kc = 1 is the balanced load of the exercise.
+.param Vrms=230 Irms=10 phi=30 kc=1
+.param pi={4*atan(1)}
+.param Z={Vrms/Irms}
+* SIN(offset amplitude frequency delay damping phase) is a sine with its phase in degrees: 90 makes v_a a cosine,
+* and b and c lag it by 120 and 240 degrees.
+Va a 0 SIN(0 {Vrms*sqrt(2)} 50 0 0 90)
+Vb b 0 SIN(0 {Vrms*sqrt(2)} 50 0 0 -30)
+Vc c 0 SIN(0 {Vrms*sqrt(2)} 50 0 0 -150)
+* Ammeters (0 V sources): i(vma), i(vmb), i(vmc) are the phase currents, from the source into the load.
+Vma a la DC 0
+Vmb b lb DC 0
+Vmc c lc DC 0
+* Each phase is R = Z cos(phi) in series with L = Z sin(phi) / (2 pi 50), its star point on the neutral. IC= starts
+* each inductor at its steady-state current, so the simulation shows the steady state from t = 0.
+Ra la xa {Z*cos(phi*pi/180)}
+La xa 0 {Z*sin(phi*pi/180)/(2*pi*50)} IC={Irms*sqrt(2)*cos(-phi*pi/180)}
+Rb lb xb {Z*cos(phi*pi/180)}
+Lb xb 0 {Z*sin(phi*pi/180)/(2*pi*50)} IC={Irms*sqrt(2)*cos((-120-phi)*pi/180)}
+Rc lc xc {kc*Z*cos(phi*pi/180)}
+Lc xc 0 {kc*Z*sin(phi*pi/180)/(2*pi*50)} IC={Irms/kc*sqrt(2)*cos((-240-phi)*pi/180)}
+* The instantaneous powers, in watts, as node voltages: pa, pb, pc of each phase and p, their sum.
+Bpa pa 0 V=v(a)*i(vma)
+Bpb pb 0 V=v(b)*i(vmb)
+Bpc pc 0 V=v(c)*i(vmc)
+Bp p 0 V=v(pa)+v(pb)+v(pc)
+* One period, 20 ms, in steps of 2 us; uic starts from the IC= values instead of an operating point.
+.tran 2u 20m 0 2u uic
+* Each phase power pulsates at 100 Hz; the total does not: its min and max are both 3 Vrms Irms cos(phi).
+* Change phi to 60 and the total drops to 3450 W, still constant. Change kc to 2 (phase c draws half the
+* current) and the total pulsates too: a constant total needs a balanced load.
+.meas tran pa_min min v(pa)
+.meas tran pa_max max v(pa)
+.meas tran p_min min v(p)
+.meas tran p_max max v(p)
+.end

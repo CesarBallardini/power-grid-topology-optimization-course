@@ -101,18 +101,35 @@ I = \frac{V}{Z} = 4.6\angle -36.87^\circ\ \text{A} = 3.68 - j2.76\ \text{A},
 S = V I^* = 1058\angle 36.87^\circ\ \text{VA} = 846.4 + j634.8\ \text{VA}.
 $$
 
-The current lags the voltage by the impedance angle, and $P = 846.4$ W, $Q = 634.8$ var. In plain Python (no
-libraries) and in Octave:
+The current lags the voltage by the impedance angle, and $P = 846.4$ W, $Q = 634.8$ var. The Python (no libraries)
+and Octave tabs below compute these numbers.
 
-```python title="phasor_power.py"
---8<-- "docs/part-1-math/ch01-complex-numbers/src/phasor_power.py"
-```
+A circuit simulator does the same complex arithmetic. The SPICE netlist builds the load from parts: a 40 Ω
+resistor and, since an inductor's reactance is $X = \omega L$
+([Chapter 9](../../part-2-circuits/ch09-ac-steady-state/index.md)), an inductor $L = 30 / (2\pi \cdot 50) = 95.49$ mH, fed at 50 Hz. Its
+`i(vi)` is the current $I = 3.68 - j2.76$ A $= 4.6\angle -36.87^\circ$ A. Edit the parts and watch the angle
+move: with R1 at 30 Ω the current lags by $45^\circ$; with L1 at `1e-12` it is in phase with $V$; with the
+capacitor of the same 30 Ω given in the comments it leads by $36.87^\circ$.
 
-[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-1-math/ch01-complex-numbers/src){ target="_blank" } to see or download all the files of this chapter.
+--8<-- "includes/spice-tip.md"
 
-```octave title="phasor_power.m"
---8<-- "docs/part-1-math/ch01-complex-numbers/src/phasor_power.m"
-```
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-1-math/ch01-complex-numbers/src/phasor_power.cir"
+    ```
+
+=== "Python"
+
+    ```python title="phasor_power.py"
+    --8<-- "docs/part-1-math/ch01-complex-numbers/src/phasor_power.py"
+    ```
+
+=== "Octave"
+
+    ```octave title="phasor_power.m"
+    --8<-- "docs/part-1-math/ch01-complex-numbers/src/phasor_power.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-1-math/ch01-complex-numbers/src){ target="_blank" } to see or download all the files of this chapter.
 
@@ -182,7 +199,8 @@ All statements, each followed by its runnable solution, are also in [exercises.i
    small-angle value $\Delta\theta$ in radians. At which angle is the voltage across the breaker as large as the
    phase voltage itself? (d) ToOp flags an angle difference above $20^\circ$ (`critical_va_diff_degree`,
    [Chapter 20](../../part-3-power-systems/ch20-protection-short-circuit/index.md)). How many kV stand across the
-   open breaker at that limit? *(Pen and paper, Jupyter: NumPy, or Octave; GeoGebra for the phasor diagram)* See
+   open breaker at that limit? You can check (a), (b) and (d) by simulating the circuit in your browser (see the
+   solution). *(Pen and paper, Jupyter: NumPy, or Octave; GeoGebra for the phasor diagram)* See
    Alexander & Sadiku [§9.3](book:as/9.3), [Example 9.6](book:as/ex9.6) and [§B.2](book:as/B.2).
 
     **Solution:** [Exercise 6](solutions.md#exercise-6).

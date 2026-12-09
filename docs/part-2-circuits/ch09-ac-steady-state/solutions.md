@@ -83,11 +83,27 @@ C = \frac{Q_C}{\omega V^2} = \frac{1895}{314.16 \times 230^2} = 114.0\ \mu\text{
 $$
 
 `rl_load.py` prints these numbers and checks them by recomputing $S$ with the capacitor in parallel: $1526 + j501$
-VA, pf $0.950$ (the capacitor leaves $P$ untouched). The Octave version is `rl_load.m`:
+VA, pf $0.950$ (the capacitor leaves $P$ untouched). The Octave version is `rl_load.m`.
 
-```octave title="rl_load.m"
---8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/rl_load.m"
-```
+The SPICE netlist runs one `.ac` point at 50 Hz with the capacitor in place, its value computed from the
+formula above. The load current `i(vil)` is $12.35$ A at $-57.5^\circ$, while the source current `i(vis)` drops
+to $6.98$ A at $-18.2^\circ$, and $\cos 18.2^\circ = 0.95$. Comment out the capacitor line and the source
+current is the load's again, with $\cos 57.5^\circ = 0.537$; set `pf=1` and it shrinks to $6.63$ A, in phase
+with the voltage.
+
+--8<-- "includes/spice-tip.md"
+
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/rl_load.cir"
+    ```
+
+=== "Octave"
+
+    ```octave title="rl_load.m"
+    --8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/rl_load.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src){ target="_blank" } to see or download all the files of this chapter.
 
@@ -117,6 +133,19 @@ and a swing $(\max - \min)/2$ of 2300.0 VA (against $VI = 2300$ VA). The minimum
 period the load returns energy to the source, which is what a non-unity power factor means in the time domain.
 The test also checks that the spectrum of $p(t) - P$ peaks at the second harmonic. A plot of $p(t)$ with the mean
 drawn as a horizontal line shows the 100 Hz ripple around $P$ (figure in `examples.ipynb`, not saved).
+
+The SPICE netlist builds the same signals from a circuit: the load that draws 10 A at $36.87^\circ$ from 230 V is
+$Z = 23\angle 36.87^\circ = 18.4 + j13.8\ \Omega$, and a behavioural source multiplies $v(t)$ by the load current
+to give $p(t)$ as the voltage of node `p`. The `.tran` run plots $p(t)$ over three periods, and its `.meas` lines
+give the mean $1840.0$ W, the minimum $-460.0$ W and the maximum $4140.0$ W over the last two, so the swing is
+$(4140 + 460)/2 = 2300$ VA. Make the load a pure resistor, as the comments describe, and the minimum rises to
+0 W: at power factor 1 no energy returns to the source.
+
+```spice
+--8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/instantaneous_power.cir"
+```
+
+[Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src){ target="_blank" } to see or download all the files of this chapter.
 
 ## Exercise 4
 
@@ -151,11 +180,26 @@ The power balance is Tellegen's theorem in complex form: $\sum_k V_k I_k^* = \su
 $4927.9 - j351.9$ VA: the sources deliver 4 928 W, all dissipated in the two resistors, and the circuit as a whole
 is slightly capacitive (the RC branch's $-j4\ \Omega$ with its larger current outweighs the $+j5\ \Omega$ of the
 RL branch). The test checks the balance to $10^{-9}$. The same circuit in Octave, with `Y \ I` replaced by the
-one-unknown division, is `ac_nodal.m`:
+one-unknown division, is `ac_nodal.m`.
 
-```octave title="ac_nodal.m"
---8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/ac_nodal.m"
-```
+The SPICE netlist is the same circuit. Since it is given as impedances, it runs at $\omega = 1$ rad/s, where
+$+j5\ \Omega$ is a 5 H inductor and $-j4\ \Omega$ a $1/4$ F capacitor. Its `.ac` point gives
+$V_2 = 225.14\angle{-22.8^\circ}$ V at node 2, the source current `i(vi1)` $= I_1 = 16.71\angle 7.4^\circ$ A
+and the RC branch current `i(vrc)` $= 20.90\angle{-1.0^\circ}$ A. Set the current source to `AC 0` and node 2
+falls to $205.72\angle{-26.6^\circ}$ V, the share of $V_1$ alone; the difference, $24.08\angle 11.6^\circ$ V, is
+the share of $I_2$, as superposition says.
+
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/ac_nodal.cir"
+    ```
+
+=== "Octave"
+
+    ```octave title="ac_nodal.m"
+    --8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/ac_nodal.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src){ target="_blank" } to see or download all the files of this chapter.
 
@@ -274,12 +318,39 @@ whatever the phases, so the cross term vanishes and the powers add: $1\,254.0 + 
 as the sampled mean of $R_L\, i_L^2$ over 20 000 points. Superposition of powers holds for sources at different
 frequencies, never for sources at the same frequency, which is the case of every generator in a power system.
 
-```python title="power_superposition.py"
---8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/power_superposition.py"
-```
+The SPICE netlist of (a)–(c) runs the circuit at 50 Hz, each reactance written as an inductance. With both
+sources the load current `i(vil)` is $19.773\angle -30.74^\circ$ A and the current through $Z_1$, `i(vi1)`, is
+$18.653\angle -16.65^\circ$ A. Switch one source off by setting its `AC` value to `AC 0`: the load current
+becomes $11.198\angle -28.00^\circ$ A with $E_1$ alone and $8.604\angle -34.29^\circ$ A with $E_2$ alone, whose
+phasor sum is the current with both, while $10\,|I_L|^2$ gives $1\,254.0$ W, $740.3$ W and $3\,909.7$ W.
 
-```octave title="power_superposition.m"
---8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/power_superposition.m"
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/power_superposition.cir"
+    ```
+
+=== "Python"
+
+    ```python title="power_superposition.py"
+    --8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/power_superposition.py"
+    ```
+
+=== "Octave"
+
+    ```octave title="power_superposition.m"
+    --8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/power_superposition.m"
+    ```
+
+The second netlist is (d) in the time domain: $E_2$ runs at 150 Hz, and the same inductances show three times
+their 50 Hz reactance by themselves. A behavioural source gives the load's instantaneous power $v(t)\,i_L(t)$,
+and the `.meas` lines average it over two 50 Hz periods once the start-up transient has died out: the mean
+load power is $1\,546.2$ W, the sum of the two partial powers, and the RMS load current is
+$12.43$ A $= \sqrt{11.198^2 + 5.405^2}$ A. Change $E_2$'s frequency from 150 to 50 and the cross term comes back:
+the mean power becomes the $3\,909.7$ W of (b).
+
+```spice
+--8<-- "docs/part-2-circuits/ch09-ac-steady-state/src/power_superposition_tran.cir"
 ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-2-circuits/ch09-ac-steady-state/src){ target="_blank" } to see or download all the files of this chapter.

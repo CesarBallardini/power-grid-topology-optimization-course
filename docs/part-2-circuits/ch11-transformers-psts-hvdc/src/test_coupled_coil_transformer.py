@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pytest
 from coupled_coil_transformer import (
@@ -15,6 +17,8 @@ from coupled_coil_transformer import (
     short_circuit_reactance,
     t_equivalent,
 )
+
+from spice import run_netlist, run_spice
 
 
 def deg(z: complex) -> float:
@@ -72,3 +76,57 @@ def test_ideal_limit():
     scale = 1e6
     i1, i2, v2 = mesh_solution(V1_V, L1_H * scale, L2_H * scale, np.sqrt(L1_H * L2_H) * scale, R_LOAD)
     np.testing.assert_allclose([i1, i2, v2], [10.0, 250.0, 400.0], rtol=1e-6)
+
+
+# The page's SPICE netlist of the same coils, simulated in the browser's engine
+NETLIST = Path(__file__).resolve().parent / 'coupled_coil_transformer.cir'
+LOAD_LINE = 'Rload 2 0 1.6'
+COUPLING_LINE = 'K1 L1 L2 {12.797/sqrt(320*0.512)}'
+# R1 = 1 micro-ohm in series with L1 (for the operating point) is 2e-8 of the 47 ohm short-circuit reactance
+RTOL = 1e-7
+
+
+def _variant(old: str, new: str):
+    text = NETLIST.read_text(encoding='utf-8')
+    assert old in text
+    return run_spice(text.replace(old, new))
+
+
+def test_spice_loaded_matches_the_mesh_solution():
+    result = run_netlist(NETLIST)
+    i1, i2, v2 = mesh_solution(V1_V, L1_H, L2_H, M_H, R_LOAD)
+    np.testing.assert_allclose(result.value('vm1#branch'), i1, rtol=RTOL)
+    np.testing.assert_allclose(result.value('vm2#branch'), i2, rtol=RTOL)
+    np.testing.assert_allclose(result.value('2'), v2, rtol=RTOL)
+    assert abs(result.value('vm1#branch')) == pytest.approx(9.989, abs=5e-4)
+    assert deg(result.value('vm1#branch')) == pytest.approx(-3.27, abs=5e-3)
+    assert abs(result.value('2')) == pytest.approx(399.463, abs=5e-4)
+    assert deg(result.value('2')) == pytest.approx(-2.70, abs=5e-3)
+
+
+def test_spice_short_circuit_reactance():
+    result = _variant(LOAD_LINE, 'Rload 2 0 1u')
+    z_in = V1_V / result.value('vm1#branch')
+    # the 1 micro-ohm short adds a resistance of a² x 1e-6 = 6e-4 ohm, 1e-5 of X_sc; the reactance itself agrees
+    np.testing.assert_allclose(z_in.imag, short_circuit_reactance(L1_H, L2_H, M_H), rtol=RTOL)
+    assert abs(z_in) == pytest.approx(47.12, abs=5e-3)
+    assert abs(result.value('vm1#branch')) == pytest.approx(212.2, abs=0.05)
+
+
+def test_spice_no_load_current():
+    result = _variant(LOAD_LINE, 'Rload 2 0 1e12')
+    i1 = result.value('vm1#branch')
+    np.testing.assert_allclose(i1, -1j * no_load_current(V1_V, L1_H), rtol=1e-9)
+    assert abs(i1) == pytest.approx(0.0995, abs=5e-5)
+
+
+def test_spice_perfect_coupling_keeps_the_magnetizing_current():
+    result = _variant(COUPLING_LINE, 'K1 L1 L2 1')
+    i1, _, v2 = mesh_solution(V1_V, L1_H, L2_H, np.sqrt(L1_H * L2_H), R_LOAD)
+    np.testing.assert_allclose(result.value('2'), v2, rtol=RTOL)
+    np.testing.assert_allclose(result.value('2'), 400.0, rtol=RTOL)
+    np.testing.assert_allclose(result.value('vm1#branch'), i1, rtol=RTOL)
+    # the load's 10 A plus the magnetizing current, 0.0995 A at -90 degrees
+    np.testing.assert_allclose(i1, 10.0 - 1j * no_load_current(V1_V, L1_H))
+    assert abs(i1) == pytest.approx(10.0005, abs=5e-5)
+    assert deg(i1) == pytest.approx(-0.57, abs=5e-3)

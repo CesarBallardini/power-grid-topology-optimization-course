@@ -3,6 +3,7 @@
 Solutions of the Lab and the Exercises of [Chapter 20](index.md). Try each task before reading its solution.
 The code is in the chapter's `src` folder: [`fault_levels.py`](src/fault_levels.py) (the hand calculation,
 sequence networks and $Z_\text{bus}$), [`station_sc.py`](src/station_sc.py) (Lab Part A with pandapower),
+[`dc_offset.py`](src/dc_offset.py) (the DC offset behind the peak current of Lab Part A, step 2),
 [`rx_plane.py`](src/rx_plane.py) (Lab Part B and Exercise 5), [`case9_sc.py`](src/case9_sc.py) (Exercise 3),
 [`switching_sequence.py`](src/switching_sequence.py) (Exercise 4), [`va_diff_toop.py`](src/va_diff_toop.py)
 (Exercise 6, ToOp), [`zbus_outages.py`](src/zbus_outages.py) (Exercise 7), [`zero_sequence.py`](src/zero_sequence.py)
@@ -41,7 +42,8 @@ give the same figures and numbers.
     | min | open | 7.456 kA | 6.311 kA |
 
     With the coupler closed both busbars are one node and see the same current; `skss_mw` is $\sqrt 3\,U_n I''_k$
-    (3 962 MVA closed) and `ip_ka` is $\kappa\sqrt 2\,I''_k$, about 2.5 times $I''_k$ here. The coupler
+    (3 962 MVA closed) and `ip_ka` is $\kappa\sqrt 2\,I''_k$, about 2.5 times $I''_k$ here (the SPICE netlist
+    of [step 2](index.md#lab) shows the DC offset behind it: $\kappa = 1.737$ for $R/X = 0.1$). The coupler
     lowers the fault level of each busbar once open, by less than the hand calculation predicts: see step 3.
 
 3. **Minimum case and the hand calculation.** The minimum case (rows `min` above) uses $c_\text{min} = 1.0$, the
@@ -398,13 +400,34 @@ while the earth-fault current at bus 2 changes by 81 %. Earth-fault levels need 
 $Z_\text{bus}$, built with its own rules (vector groups, grounding, $z_0 \approx 3 z_1$ on lines), and a split
 that separates a grounded transformer from a line changes it in ways the positive sequence does not show.
 
-```python title="zero_sequence.py"
---8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/zero_sequence.py"
-```
+The SPICE netlist is (b) as a circuit, at $\omega = 1$ rad/s, where an inductance of $X$ henry has a reactance of
+$X\ \Omega$: the source $E = 139.7$ kV drives $Z_1$, $Z_2$ and $Z_0$ in series, the ammeter `Vf` reads the
+sequence current $I_1 = I_2 = I_0 = 1.008$ kA, and `v(ia)` shows the fault current $3 I_1 = 3.02$ kA (a
+current-controlled source feeds $3 I_1$ into $1\ \Omega$). Along the chain, `v(p)` is $V_1 = 110.17$ kV and
+`v(n)` is $V_1 + V_2 = -V_0 = 80.62$ kV, so the three sequence voltages add up to zero at the fault, the
+condition $V_a = 0$ of [Exercise 1](#exercise-1). Change the transformer branch's `1e12` to `1e-6` to switch the
+YNd transformer in: $I_1$ rises to 1.823 kA and the fault current to 5.47 kA, while $Z_1$, and with it the
+three-phase level, stays where it was.
 
-```octave title="zero_sequence.m"
---8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/zero_sequence.m"
-```
+--8<-- "includes/spice-tip.md"
+
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/zero_sequence.cir"
+    ```
+
+=== "Python"
+
+    ```python title="zero_sequence.py"
+    --8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/zero_sequence.py"
+    ```
+
+=== "Octave"
+
+    ```octave title="zero_sequence.m"
+    --8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/zero_sequence.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src){ target="_blank" } to see or download all the files of this chapter.
 
@@ -456,12 +479,32 @@ voltage dip, which spares customers and generators near bus 4, but it rearranges
 current and in which direction: protection settings, and the busbar protection zones of the split station,
 have to be checked for the new topology, which is what Exercise 5 showed for a distance relay.
 
-```python title="fault_voltages.py"
---8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/fault_voltages.py"
-```
+The SPICE netlist is the five-bus grid at $\omega = 1$ rad/s, where an inductance of $X$ henry has a reactance of
+$X\ \Omega$: each branch is an inductor `Lij`, so the results list every branch current `I(Lij)`, positive from
+bus $i$ to bus $j$, next to every bus voltage, and the fault is a 0 V ammeter `Vf` at bus 3. The voltages are in
+phase with the 69.86 kV sources and the currents lag them by $90°$, so a current at $-90°$ flows from bus $i$ to
+bus $j$ and one at $+90°$ the other way. `i(vf)` is $I''_k = 12.37$ kA, the branch currents are those of (b)
+(`I(L24)` only 0.10 kA, from bus 4 to bus 2), and the bus voltages of 53.41, 23.24, 0, 24.26 and 57.42 kV are
+the retained voltages of (a) times 69.86 kV. To split bus 3 as in (c), change `L34 3 4` to `L34 6 4` and
+`L13 1 3` to `L13 1 6`: `i(vf)` falls to 5.55 kA, all of it through `L23`, `I(L24)` grows to 1.99 kA, and
+bus 4 recovers to 53.21 kV.
 
-```octave title="fault_voltages.m"
---8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/fault_voltages.m"
-```
+=== "SPICE"
+
+    ```spice
+    --8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/fault_voltages.cir"
+    ```
+
+=== "Python"
+
+    ```python title="fault_voltages.py"
+    --8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/fault_voltages.py"
+    ```
+
+=== "Octave"
+
+    ```octave title="fault_voltages.m"
+    --8<-- "docs/part-3-power-systems/ch20-protection-short-circuit/src/fault_voltages.m"
+    ```
 
 [Open the `src/` folder on GitHub](https://github.com/CesarBallardini/power-grid-topology-optimization-course/tree/main/docs/part-3-power-systems/ch20-protection-short-circuit/src){ target="_blank" } to see or download all the files of this chapter.
