@@ -1,0 +1,24 @@
+Chapter 20, Exercise 5: the infeed effect on a distance relay, fault at 90 % of a 100 km line
+* The line runs from bus a, where the relay sits, to bus b: 100 km of z = 0.03 + j0.3 ohm/km, so
+* Z_L = 3 + j30 ohm. The circuit runs at omega = 1 rad/s (f = 1/(2 pi) Hz), where an inductance of X henry
+* has a reactance of X ohm. The fault is at point f, 90 % of the way from a, with R_f = 5 ohm to ground.
+* Each end feeds the fault as a current source, so the shares of the fault current are set directly
+* ("I name n+ n- value" pushes its current out of n-). The relay end feeds 1 A, so v(a) in volts is the
+* apparent impedance V/I in ohm the relay computes: 12.7 + j27.0 with the remote end feeding another 1 A,
+* half the fault current.
+* Change the AC value of Ib to 0 to remove the infeed: v(a) becomes 7.7 + j27.0, the true 0.9 Z_L + R_f.
+* AC 3 gives the remote end 75 % of the fault current, and R_f appears four times as large.
+Ia 0 a DC 0 AC 1
+Ib 0 b DC 0 AC 1
+* The relay's current transformer: a 0 V ammeter, i(vrelay) positive from bus a into the line.
+Vrelay a a1 DC 0 AC 0
+* From a to the fault, 90 % of the line: 2.7 ohm and 27 ohm of reactance.
+Raf a1 m1 {0.9 * 3}
+Laf m1 f {0.9 * 30}
+* From the fault to b, the remaining 10 %: 0.3 ohm and 3 ohm.
+Rfb f m2 {0.1 * 3}
+Lfb m2 b {0.1 * 30}
+* The fault resistance carries both currents.
+Rf f 0 5
+.ac lin 1 0.15915494309189535 0.15915494309189535
+.end
