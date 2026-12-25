@@ -43,7 +43,7 @@ doc = [
     "jupyterlite-core==0.8.7",
     "jupyterlite-pyodide-kernel==0.8.7",
     # jupyter lite build needs it to index the notebooks it serves
-    "jupyter-server==2.21.1",
+    "jupyter-server==2.21.2",
 ]
 labs = [
     "beartype>=0.23.1",
